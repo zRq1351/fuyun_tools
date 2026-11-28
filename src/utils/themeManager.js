@@ -10,6 +10,27 @@ import {IPC_COMMANDS} from '../services/ipc.js'
 import {invoke} from '@tauri-apps/api/core'
 
 const THEME_KEY = 'fuyun-theme'
+// 本地主题最后修改时间：用于阻止「新窗口初始化时用后端旧值覆盖 localStorage」，
+// 该竞态会让用户刚选的主题被其它窗口的 fetchTheme 写回旧值（表现为开关功能后主题色突变）
+const THEME_TS_KEY = 'fuyun-theme-ts'
+const THEME_TS_GUARD_MS = 8000
+
+function markThemeTouched() {
+    try {
+        localStorage.setItem(THEME_TS_KEY, String(Date.now()))
+    } catch {
+        /* 忽略存储异常 */
+    }
+}
+
+function isThemeRecentlyTouched() {
+    try {
+        const ts = Number(localStorage.getItem(THEME_TS_KEY) || 0)
+        return Date.now() - ts < THEME_TS_GUARD_MS
+    } catch {
+        return false
+    }
+}
 const THEMES = ['dark', 'light', 'eye-care']
 const THEME_LABELS = {
     dark: '暗色',
@@ -31,11 +52,19 @@ export async function fetchTheme() {
             if (pendingThemeSave) {
                 return getTheme()
             }
-            localStorage.setItem(THEME_KEY, theme)
+            // 其它窗口刚切换过主题：本窗口读到的后端值可能是旧值，
+            // 绝不能写回 localStorage（会通过 storage 事件把别的窗口也带偏）
+            if (theme !== getTheme() && isThemeRecentlyTouched()) {
+                return getTheme()
+            }
+            if (theme !== getTheme()) {
+                localStorage.setItem(THEME_KEY, theme)
+            }
             return theme
         }
     } catch (e) {
         // 后端不可用时使用 localStorage 缓存
+        // eslint-disable-next-line no-console
         console.debug('[ThemeManager] 从后端获取主题失败，使用缓存:', e?.message || e)
     }
     return getTheme()
@@ -59,6 +88,7 @@ export function setTheme(theme) {
         return
     }
     localStorage.setItem(THEME_KEY, theme)
+    markThemeTouched()
     applyTheme(theme)
     // 带重试的后端保存（序列号防止过期主题覆盖新主题）
     const seq = ++themeSaveSeq
@@ -87,6 +117,13 @@ export function setTheme(theme) {
 export function applyTheme(theme) {
     const validTheme = THEMES.includes(theme) ? theme : 'dark'
     const html = document.documentElement
+    if (
+        html.classList.contains(validTheme) &&
+        html.getAttribute('data-theme') === validTheme &&
+        html.classList.length === 1
+    ) {
+        return
+    }
     html.classList.remove('dark', 'light', 'eye-care')
     html.removeAttribute('data-theme')
     html.classList.add(validTheme)
@@ -97,9 +134,11 @@ export function applyTheme(theme) {
 
 export function resetToSystemTheme() {
     localStorage.removeItem(THEME_KEY)
+    markThemeTouched()
     applyTheme(getSystemTheme())
     invoke(IPC_COMMANDS.SET_THEME, {theme: getSystemTheme()}).catch(err => {
-        console.debug('[ThemeManager] 重置主题到系统主题失败:', err?.message || err)
+        // eslint-disable-next-line no-console
+    console.debug('[ThemeManager] 重置主题到系统主题失败:', err?.message || err)
     })
 }
 
@@ -124,6 +163,9 @@ export function watchThemeStorage(callback) {
     const handler = (e) => {
         if (e.key === THEME_KEY) {
             const theme = e.newValue || getSystemTheme()
+            if (theme === getTheme() && document.documentElement.classList.contains(theme)) {
+                return
+            }
             applyTheme(theme)
             callback?.(theme)
         }
@@ -155,6 +197,7 @@ export function initTheme() {
             window.dispatchEvent(new CustomEvent('theme-change', {detail: {theme: backendTheme}}))
         }
     }).catch(err => {
+        // eslint-disable-next-line no-console
         console.debug('[ThemeManager] 从后端同步主题失败:', err?.message || err)
     })
     return theme

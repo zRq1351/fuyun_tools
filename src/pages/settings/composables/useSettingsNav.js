@@ -11,7 +11,6 @@ import {
     Operation,
     Setting,
     VideoCamera,
-    WarningFilled
 } from '@element-plus/icons-vue'
 
 /**
@@ -83,12 +82,6 @@ export function useSettingsNav() {
                 description: t('settings.nav.backupDesc'),
                 icon: FolderOpened
             },
-            {
-                key: 'diagnostic',
-                label: t('settings.nav.diagnostic'),
-                description: t('settings.nav.diagnosticDesc'),
-                icon: WarningFilled
-            }
         ]
         if (SYNC_PANEL_ENABLED) {
             baseSections.push({
@@ -119,7 +112,7 @@ export function useSettingsNav() {
     const NAV_GROUPS = [
         {titleKey: 'settings.navGroups.common', keys: ['clipboard', 'screenshot', 'recording']},
         {titleKey: 'settings.navGroups.collect', keys: ['selection', 'launcher', 'doc_manager', 'ai']},
-        {titleKey: 'settings.navGroups.system', keys: ['sync', 'backup', 'diagnostic', 'developer', 'about']},
+        {titleKey: 'settings.navGroups.system', keys: ['sync', 'backup', 'developer', 'about']},
     ]
 
     const navGroups = computed(() => {

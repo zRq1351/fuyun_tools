@@ -156,13 +156,6 @@
               <div v-else-if="activeTab === 'backup'">
                 <BackupSettings />
               </div>
-              <div v-else-if="activeTab === 'diagnostic'">
-                <DiagnosticSettings
-                  :logging-enabled="form.loggingEnabled"
-                  @navigate="handleNavigateTab"
-                  @toggle-logging="handleLoggingToggle"
-                />
-              </div>
               <div v-else-if="activeTab === 'sync'">
                 <SyncSettings
                   :form="form"
@@ -253,7 +246,6 @@ import LauncherSettings from './components/LauncherSettings.vue'
 import DocumentManagerSettings from './components/DocumentManagerSettings.vue'
 import AISettings from './components/AISettings.vue'
 import BackupSettings from './components/BackupSettings.vue'
-import DiagnosticSettings from './components/DiagnosticSettings.vue'
 import SyncSettings from './components/SyncSettings.vue'
 import AboutSettings from './components/AboutSettings.vue'
 import DeveloperSettings from '@dev/DeveloperSettings'
@@ -291,7 +283,7 @@ const themeLabel = computed(() => {
   return labels[currentTheme.value] || t('theme.dark')
 })
 
-const {activeTab, isDevMode, sections, navGroups, currentSection, handleNavigateTab} = useSettingsNav()
+const {activeTab, isDevMode, sections, navGroups, currentSection} = useSettingsNav()
 
 // 右侧说明栏：按页面给出 1~4 条要点（中文/英文各一份，避免半中半英）
 const ASIDE_POINTS = {
@@ -305,7 +297,6 @@ const ASIDE_POINTS = {
     ai: ['配置好服务商后才能使用划词翻译与解释', '密钥仅保存在本机设置文件中', '不同模型可分别设置温度与提示词'],
     sync: ['扫码即完成设备授权，随后在手机 App 内分别开启能力', '剪贴板同步需要手机 App；投屏走 adb，不需要 App', '手机端关闭投屏开关后，电脑端入口会被禁用'],
     backup: ['备份包含设置、历史与文档索引', '恢复前会先做校验与预览', '自动备份可设定周期与保留份数'],
-    diagnostic: ['诊断会检查核心服务、数据库与资源占用', '异常日志可一键导出用于排查'],
     about: ['版本更新会在此提示并可一键跳转下载', '问题反馈请附上诊断页导出的信息'],
     developer: ['仅开发模式可见，修改后重启生效'],
   },
@@ -315,11 +306,10 @@ const ASIDE_POINTS = {
     recording: ['The toolbar can be summoned anytime with its shortcut', 'Quitting is blocked while recording'],
     selection: ['The toolbar appears shortly after you select text', 'The wand follows the selection end to avoid overlap'],
     launcher: ['Open with a shortcut; supports search and quick actions'],
-    doc_manager: ['Full-text search and tag filtering are supported', 'Rebuild the index from Diagnostics if it breaks'],
+    doc_manager: ['Full-text search and tag filtering are supported', 'Use Backup to export data before bulk changes'],
     ai: ['Configure a provider before using translate/explain', 'API keys stay in the local settings file'],
     sync: ['One QR scan authorizes the device', 'Clipboard sync needs the app; mirroring uses adb', 'Disabling mirroring blocks the desktop entry'],
     backup: ['Backups include settings, history and index', 'Restore validates and previews first'],
-    diagnostic: ['Checks core services, database and resource usage'],
     about: ['Update prompts appear here'],
     developer: ['Visible in dev mode only'],
   },
@@ -387,10 +377,6 @@ const form = reactive({
 })
 
 // 日志开关：写入 form 后由深度 watch 自动保存，Rust 侧保存后即时生效
-const handleLoggingToggle = (val) => {
-  form.loggingEnabled = val
-}
-
 const openExternal = async (url) => {
   try {
     await openUrl(url)
