@@ -478,6 +478,11 @@ html.light,
     --fy-scrollbar-thumb: rgba(24, 24, 27, 0.16);
     --fy-scrollbar-thumb-hover: rgba(24, 24, 27, 0.28);
 
+    /* 墨色主按钮（设置页 / 通用） */
+    --set-ink-btn-bg: #18181B;
+    --set-ink-btn-bg-hover: #2C2C31;
+    --set-ink-btn-fg: #FFFFFF;
+
     /* Element Plus 对齐 */
     --el-color-primary: #2C5BD6;
     --el-color-primary-light-3: #6E8BE8;
@@ -560,6 +565,11 @@ html.dark,
     --fy-scrollbar-thumb: rgba(255, 255, 255, 0.14);
     --fy-scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
 
+    /* 墨色主按钮（设置页 / 通用） */
+    --set-ink-btn-bg: #ECECEF;
+    --set-ink-btn-bg-hover: #FFFFFF;
+    --set-ink-btn-fg: #0D0D0F;
+
     /* Element Plus 对齐 */
     --el-color-primary: #6E86E8;
     --el-color-primary-light-3: #8FA6FF;
@@ -641,6 +651,11 @@ html.eye-care,
 
     --fy-scrollbar-thumb: rgba(122, 92, 62, 0.18);
     --fy-scrollbar-thumb-hover: rgba(122, 92, 62, 0.3);
+
+    /* 墨色主按钮（设置页 / 通用） */
+    --set-ink-btn-bg: #3F382E;
+    --set-ink-btn-bg-hover: #2E2921;
+    --set-ink-btn-fg: #FBF8F2;
 
     /* Element Plus 对齐 */
     --el-color-primary: #7A5C3E;
