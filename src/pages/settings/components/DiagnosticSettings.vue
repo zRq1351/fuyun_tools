@@ -487,7 +487,7 @@ onUnmounted(() => {
 .overview-card,
 .diagnostic-card,
 .result-card {
-  border-radius: 16px;
+  border-radius: 8px;
 }
 
 .card-header {
@@ -522,7 +522,7 @@ onUnmounted(() => {
 
 .overview-item {
   padding: 12px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--el-fill-color-light);
 }
 

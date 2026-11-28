@@ -409,7 +409,7 @@ const renderUsageItem = (key, shortcut, defaultShortcut) => {
 }
 
 .update-message-box {
-  border-radius: 14px !important;
+  border-radius: 8px !important;
   overflow: hidden;
 }
 

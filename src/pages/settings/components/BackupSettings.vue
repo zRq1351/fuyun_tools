@@ -629,7 +629,7 @@ onUnmounted(() => {
 }
 
 .section-card {
-  border-radius: 16px;
+  border-radius: 8px;
 }
 
 .card-header {
@@ -648,7 +648,7 @@ onUnmounted(() => {
 
 .metric-item {
   padding: 12px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--el-fill-color-light);
 }
 
@@ -696,7 +696,7 @@ onUnmounted(() => {
   justify-content: space-between;
   gap: 16px;
   padding: 12px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--el-fill-color-light);
 }
 

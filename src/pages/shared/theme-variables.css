@@ -414,3 +414,255 @@ html.eye-care * {
         scroll-behavior: auto !important;
     }
 }
+
+/* =========================================================================
+   设计系统 v2 · Quiet Ink（2026-11-29 重制）
+   原则：中性灰阶为主、单一克制的强调色、1px 发丝线、小圆角、无玻璃/无渐变/无弹跳
+   说明：这里通过同名变量覆盖上游"深邃玻璃风"的取值，组件无需改动
+   ========================================================================= */
+
+/* ---------- 亮色：纸面 ---------- */
+html.light,
+[data-theme="light"] {
+    --fy-bg-primary: #F6F6F7;
+    --fy-bg-secondary: #FFFFFF;
+    --fy-bg-surface: #FFFFFF;
+    --fy-bg-overlay: #F1F1F3;
+    --fy-bg-hover: rgba(24, 24, 27, 0.045);
+    --fy-bg-active: rgba(24, 24, 27, 0.07);
+    --fy-bg-input: #FFFFFF;
+    --fy-bg-card: #FFFFFF;
+
+    --fy-mask-bg: rgba(24, 24, 27, 0.32);
+
+    --fy-text-primary: #1A1A1C;
+    --fy-text-secondary: #55555D;
+    --fy-text-muted: #8A8A93;
+    --fy-text-inverse: #FFFFFF;
+    --fy-text-accent: #2C5BD6;
+
+    --fy-border: #E4E4E8;
+    --fy-border-light: #EDEDF0;
+    --fy-border-hover: #C9C9D0;
+    --fy-border-active: #9BA9D8;
+
+    --fy-accent: #2C5BD6;
+    --fy-accent-hover: #2349B0;
+    --fy-accent-light: #6E8BE8;
+    --fy-accent-bg: rgba(44, 91, 214, 0.07);
+    --fy-accent-bg-hover: rgba(44, 91, 214, 0.12);
+
+    --fy-success: #16794A;
+    --fy-success-bg: rgba(22, 121, 74, 0.08);
+    --fy-warning: #A86412;
+    --fy-warning-bg: rgba(168, 100, 18, 0.08);
+    --fy-danger: #B4322C;
+    --fy-danger-bg: rgba(180, 50, 44, 0.07);
+    --fy-info: #6B6B74;
+
+    --fy-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --fy-shadow-lg: 0 4px 16px rgba(24, 24, 27, 0.06);
+    --fy-shadow-xs: 0 1px 1px rgba(24, 24, 27, 0.03);
+
+    --fy-content-bg: #FFFFFF;
+    --fy-content-border: #EDEDF0;
+    --fy-container-bg: #FFFFFF;
+    --fy-container-border: #EDEDF0;
+
+    --fy-glass-bg: #FFFFFF;
+    --fy-glass-border: #EDEDF0;
+    --fy-glass-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --fy-backdrop-blur: none;
+    --fy-backdrop-blur-light: none;
+
+    --fy-scrollbar-thumb: rgba(24, 24, 27, 0.16);
+    --fy-scrollbar-thumb-hover: rgba(24, 24, 27, 0.28);
+
+    /* Element Plus 对齐 */
+    --el-color-primary: #2C5BD6;
+    --el-color-primary-light-3: #6E8BE8;
+    --el-color-primary-light-5: #9BA9D8;
+    --el-color-primary-light-7: #C9D2EE;
+    --el-color-primary-light-8: #DEE4F5;
+    --el-color-primary-light-9: #EEF2FB;
+    --el-color-primary-dark-2: #2349B0;
+    --el-bg-color: #FFFFFF;
+    --el-bg-color-overlay: #FFFFFF;
+    --el-bg-color-page: #F6F6F7;
+    --el-text-color-primary: #1A1A1C;
+    --el-text-color-regular: #3F3F46;
+    --el-text-color-secondary: #8A8A93;
+    --el-text-color-placeholder: #A8A8B0;
+    --el-border-color: #E4E4E8;
+    --el-border-color-light: #EDEDF0;
+    --el-border-color-lighter: #F2F2F4;
+    --el-fill-color: #F2F2F4;
+    --el-fill-color-light: #F6F6F7;
+    --el-fill-color-blank: #FFFFFF;
+    --el-border-radius-base: 6px;
+    --el-border-radius-small: 4px;
+}
+
+/* ---------- 暗色：石墨 ---------- */
+html.dark,
+[data-theme="dark"] {
+    --fy-bg-primary: #0D0D0F;
+    --fy-bg-secondary: #131316;
+    --fy-bg-surface: #131316;
+    --fy-bg-overlay: #1A1A1F;
+    --fy-bg-hover: rgba(255, 255, 255, 0.05);
+    --fy-bg-active: rgba(255, 255, 255, 0.08);
+    --fy-bg-input: #101013;
+    --fy-bg-card: #131316;
+
+    --fy-mask-bg: rgba(0, 0, 0, 0.62);
+
+    --fy-text-primary: #ECECEF;
+    --fy-text-secondary: #A8A8B1;
+    --fy-text-muted: #8A8A93;
+    --fy-text-inverse: #0D0D0F;
+    --fy-text-accent: #8FA6FF;
+
+    --fy-border: #26262B;
+    --fy-border-light: #1D1D21;
+    --fy-border-hover: #3A3A42;
+    --fy-border-active: #4C5B8A;
+
+    --fy-accent: #6E86E8;
+    --fy-accent-hover: #8FA6FF;
+    --fy-accent-light: #A9BAFF;
+    --fy-accent-bg: rgba(110, 134, 232, 0.14);
+    --fy-accent-bg-hover: rgba(110, 134, 232, 0.2);
+
+    --fy-success: #4CAF7D;
+    --fy-success-bg: rgba(76, 175, 125, 0.12);
+    --fy-warning: #D9A45B;
+    --fy-warning-bg: rgba(217, 164, 91, 0.12);
+    --fy-danger: #E06C63;
+    --fy-danger-bg: rgba(224, 108, 99, 0.12);
+    --fy-info: #6E6E78;
+
+    --fy-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --fy-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --fy-shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.4);
+
+    --fy-content-bg: #0D0D0F;
+    --fy-content-border: #1D1D21;
+    --fy-container-bg: #0D0D0F;
+    --fy-container-border: #1D1D21;
+
+    --fy-glass-bg: #131316;
+    --fy-glass-border: #1D1D21;
+    --fy-glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --fy-backdrop-blur: none;
+    --fy-backdrop-blur-light: none;
+
+    --fy-scrollbar-thumb: rgba(255, 255, 255, 0.14);
+    --fy-scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+
+    /* Element Plus 对齐 */
+    --el-color-primary: #6E86E8;
+    --el-color-primary-light-3: #8FA6FF;
+    --el-color-primary-light-5: #4C5B8A;
+    --el-color-primary-light-7: #2E3550;
+    --el-color-primary-light-8: #232840;
+    --el-color-primary-light-9: #1A1D2E;
+    --el-color-primary-dark-2: #8FA6FF;
+    --el-bg-color: #131316;
+    --el-bg-color-overlay: #17171B;
+    --el-bg-color-page: #0D0D0F;
+    --el-text-color-primary: #ECECEF;
+    --el-text-color-regular: #C9C9D0;
+    --el-text-color-secondary: #A2A2AB;
+    --el-text-color-placeholder: #6A6A73;
+    --el-border-color: #26262B;
+    --el-border-color-light: #1F1F24;
+    --el-border-color-lighter: #1A1A1E;
+    --el-fill-color: #1A1A1F;
+    --el-fill-color-light: #16161A;
+    --el-fill-color-blank: #131316;
+    --el-border-radius-base: 6px;
+    --el-border-radius-small: 4px;
+}
+
+/* ---------- 护眼：暖纸 ---------- */
+html.eye-care,
+[data-theme="eye-care"] {
+    --fy-bg-primary: #F4EFE6;
+    --fy-bg-secondary: #FAF6EF;
+    --fy-bg-surface: #FBF8F2;
+    --fy-bg-overlay: #EFE9DD;
+    --fy-bg-hover: rgba(90, 70, 45, 0.05);
+    --fy-bg-active: rgba(90, 70, 45, 0.08);
+    --fy-bg-input: #FBF8F2;
+    --fy-bg-card: #FBF8F2;
+
+    --fy-mask-bg: rgba(61, 52, 41, 0.36);
+
+    --fy-text-primary: #2E2A24;
+    --fy-text-secondary: #565043;
+    --fy-text-muted: #8B8271;
+    --fy-text-inverse: #FBF8F2;
+    --fy-text-accent: #7A5C3E;
+
+    --fy-border: #E2D8C8;
+    --fy-border-light: #ECE4D6;
+    --fy-border-hover: #C9B99F;
+    --fy-border-active: #B39C7B;
+
+    --fy-accent: #7A5C3E;
+    --fy-accent-hover: #63492F;
+    --fy-accent-light: #A98B68;
+    --fy-accent-bg: rgba(122, 92, 62, 0.08);
+    --fy-accent-bg-hover: rgba(122, 92, 62, 0.14);
+
+    --fy-success: #4A7C59;
+    --fy-success-bg: rgba(74, 124, 89, 0.1);
+    --fy-warning: #94651C;
+    --fy-warning-bg: rgba(148, 101, 28, 0.1);
+    --fy-danger: #A6473C;
+    --fy-danger-bg: rgba(166, 71, 60, 0.09);
+    --fy-info: #857C6D;
+
+    --fy-shadow: 0 1px 2px rgba(60, 48, 32, 0.06);
+    --fy-shadow-lg: 0 4px 16px rgba(60, 48, 32, 0.08);
+    --fy-shadow-xs: 0 1px 1px rgba(60, 48, 32, 0.05);
+
+    --fy-content-bg: #FAF6EF;
+    --fy-content-border: #ECE4D6;
+    --fy-container-bg: #F4EFE6;
+    --fy-container-border: #ECE4D6;
+
+    --fy-glass-bg: #FBF8F2;
+    --fy-glass-border: #ECE4D6;
+    --fy-glass-shadow: 0 1px 2px rgba(60, 48, 32, 0.06);
+    --fy-backdrop-blur: none;
+    --fy-backdrop-blur-light: none;
+
+    --fy-scrollbar-thumb: rgba(122, 92, 62, 0.18);
+    --fy-scrollbar-thumb-hover: rgba(122, 92, 62, 0.3);
+
+    /* Element Plus 对齐 */
+    --el-color-primary: #7A5C3E;
+    --el-color-primary-light-3: #A98B68;
+    --el-color-primary-light-5: #C9B99F;
+    --el-color-primary-light-7: #E2D8C8;
+    --el-color-primary-light-8: #EAE2D6;
+    --el-color-primary-light-9: #F2ECE1;
+    --el-color-primary-dark-2: #63492F;
+    --el-bg-color: #FBF8F2;
+    --el-bg-color-overlay: #FBF8F2;
+    --el-bg-color-page: #F4EFE6;
+    --el-text-color-primary: #2E2A24;
+    --el-text-color-regular: #4A4438;
+    --el-text-color-secondary: #8B8271;
+    --el-text-color-placeholder: #A79C89;
+    --el-border-color: #E2D8C8;
+    --el-border-color-light: #ECE4D6;
+    --el-border-color-lighter: #F1EBE1;
+    --el-fill-color: #EFE9DD;
+    --el-fill-color-light: #F4EFE6;
+    --el-fill-color-blank: #FBF8F2;
+    --el-border-radius-base: 6px;
+    --el-border-radius-small: 4px;
+}

@@ -14,8 +14,6 @@
       </template>
       <el-form-item :label="$t('settings.docManager.enabled')">
         <el-switch
-          :active-text="pendingToggles.docManager === 'disabling' ? $t('common.disabling') : $t('common.enable')"
-          :inactive-text="pendingToggles.docManager === 'enabling' ? $t('common.enabling') : $t('common.close')"
           :loading="!!pendingToggles.docManager"
           :model-value="form.docManagerEnabled"
           @update:model-value="(val) => toggleFeature('docManagerEnabled', val)"

@@ -9,8 +9,6 @@
       <el-switch
         :model-value="form.phoneEnabled"
         :loading="!!pendingToggles.phoneEnabled"
-        :active-text="pendingToggles.phoneEnabled === 'enabling' ? $t('common.enabling') : $t('common.enable')"
-        :inactive-text="pendingToggles.phoneEnabled === 'disabling' ? $t('common.disabling') : $t('common.disable')"
         @update:model-value="(val) => toggleFeature('phoneEnabled', val)"
       />
     </div>
@@ -163,7 +161,7 @@
         </div>
       </template>
       <div
-        v-else
+        v-else-if="status.paired"
         class="device-empty"
       >
         {{ form.phoneEnabled ? '打开下方「剪贴板同步」开关后显示授权二维码' : '打开上方「手机连接」开关后即可授权新手机' }}
@@ -861,7 +859,7 @@ onUnmounted(() => {
   padding: 14px 16px;
   margin-bottom: 12px;
   border: 1px solid var(--el-border-color-lighter);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--fy-bg-card, transparent);
 }
 
@@ -885,17 +883,15 @@ onUnmounted(() => {
   font-size: 13px;
   color: var(--el-text-color-secondary);
   border: 1px dashed var(--el-border-color);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 /* 分区小标题：剪贴板同步 / 手机投屏 */
 .sub-title {
   margin: 4px 0 12px;
-  padding-left: 8px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
-  border-left: 3px solid var(--el-color-primary);
+  color: var(--fy-text-secondary);
   line-height: 1.2;
 }
 
@@ -1047,7 +1043,7 @@ onUnmounted(() => {
 .mode-card {
   flex: 1 1 240px;
   border: 1px solid var(--el-border-color-lighter);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 14px 16px;
   background: var(--fy-bg-card, transparent);
   display: flex;
@@ -1080,7 +1076,7 @@ onUnmounted(() => {
 /* 画质模式块 */
 .quality-block {
   border: 1px solid var(--el-border-color-lighter);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 14px 16px;
   background: var(--fy-bg-card, transparent);
   display: flex;
@@ -1164,7 +1160,7 @@ onUnmounted(() => {
   font-size: 11px;
   color: var(--el-color-success);
   border: 1px solid var(--el-color-success);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 0 8px;
   line-height: 18px;
 }
@@ -1177,9 +1173,35 @@ onUnmounted(() => {
 .section-card {
   padding: 14px 16px;
   border: 1px solid var(--el-border-color-lighter);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--fy-bg-card, transparent);
   margin-bottom: 12px;
+}
+
+.link-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--fy-border-light);
+  border-radius: 8px;
+  background: var(--fy-bg-surface);
+}
+
+.ls-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ls-label {
+  font-size: 12px;
+  color: var(--fy-text-muted);
+}
+
+.link-status .el-button {
+  margin-left: auto;
 }
 
 .section-head {
@@ -1191,10 +1213,10 @@ onUnmounted(() => {
 }
 
 .section-title {
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding-left: 8px;
-  border-left: 3px solid var(--el-color-primary);
+  letter-spacing: 0.01em;
+  color: var(--fy-text-secondary);
   line-height: 1.2;
 }
 
@@ -1210,7 +1232,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 12px;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--el-fill-color-lighter, rgba(128, 128, 128, 0.06));
   margin-bottom: 12px;
 }
@@ -1218,7 +1240,7 @@ onUnmounted(() => {
 .device-avatar {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1282,11 +1304,13 @@ onUnmounted(() => {
 
 .device-empty {
   padding: 14px;
-  border: 1px dashed var(--el-border-color);
-  border-radius: 10px;
-  text-align: center;
+  border: 1px solid var(--fy-border-light);
+  border-radius: 8px;
+  background: var(--fy-bg-primary);
+  text-align: left;
   font-size: 12px;
-  color: var(--el-text-color-secondary);
+  line-height: 1.6;
+  color: var(--fy-text-muted);
   margin-bottom: 12px;
 }
 
@@ -1305,7 +1329,7 @@ onUnmounted(() => {
   gap: 16px;
   padding: 12px;
   border: 1px solid var(--el-border-color-lighter);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .pair-side {
@@ -1362,16 +1386,28 @@ onUnmounted(() => {
 .mode-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0;
 }
 
 .mode-item {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--el-border-color-lighter);
-  border-radius: 10px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 0;
+}
+
+.mode-item:first-child {
+  padding-left: 0;
+}
+
+.mode-item:last-child {
+  padding-right: 0;
+}
+
+.mode-item + .mode-item {
+  border-left: 1px solid var(--fy-border-light);
 }
 
 .mode-title {
@@ -1394,7 +1430,10 @@ onUnmounted(() => {
 }
 
 .mode-btn {
-  min-width: 110px;
+  width: auto;
+  min-width: 132px;
+  flex: 0 0 auto;
+  align-self: flex-start;
   margin-left: 0;
 }
 

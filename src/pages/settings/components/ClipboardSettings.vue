@@ -16,8 +16,6 @@
         <div class="group-grid cols-2">
           <el-form-item :label="$t('settings.clipboard.textEnabled')">
             <el-switch
-              :active-text="pendingToggles.textClipboard === 'disabling' ? $t('common.disabling') : $t('common.enable')"
-              :inactive-text="pendingToggles.textClipboard === 'enabling' ? $t('common.enabling') : $t('common.disable')"
               :loading="!!pendingToggles.textClipboard"
               :model-value="form.textClipboardEnabled"
               @update:model-value="(val) => toggleFeature('textClipboardEnabled', val)"
@@ -28,8 +26,6 @@
           </el-form-item>
           <el-form-item :label="$t('settings.clipboard.imageEnabled')">
             <el-switch
-              :active-text="pendingToggles.imageClipboard === 'disabling' ? $t('common.disabling') : $t('common.enable')"
-              :inactive-text="pendingToggles.imageClipboard === 'enabling' ? $t('common.enabling') : $t('common.disable')"
               :loading="!!pendingToggles.imageClipboard"
               :model-value="form.imageClipboardEnabled"
               @update:model-value="(val) => toggleFeature('imageClipboardEnabled', val)"
@@ -161,8 +157,6 @@
           <el-form-item :label="$t('settings.clipboard.limitPolicy')">
             <el-switch
               v-model="form.groupedItemsProtectedFromLimit"
-              :active-text="$t('settings.clipboard.limitUngrouped')"
-              :inactive-text="$t('settings.clipboard.limitAll')"
             />
             <div class="form-hint">
               {{ $t('settings.clipboard.limitPolicyHint') }}
@@ -625,7 +619,7 @@ onUnmounted(() => {
 
 .management-item {
   border: 1px solid var(--fy-border-light);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 10px 12px;
 }
 
@@ -647,10 +641,10 @@ onUnmounted(() => {
 }
 
 .setting-group {
-  border: 1px solid var(--fy-border-light);
-  border-radius: 10px;
-  padding: 12px 12px 6px;
-  background: var(--fy-bg-card);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .group-grid {

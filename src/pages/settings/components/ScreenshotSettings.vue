@@ -14,8 +14,6 @@
       </template>
       <el-form-item :label="$t('settings.screenshot.enabled')">
         <el-switch
-          :active-text="pendingToggles.screenshot === 'disabling' ? $t('common.disabling') : $t('common.enable')"
-          :inactive-text="pendingToggles.screenshot === 'enabling' ? $t('common.enabling') : $t('common.disable')"
           :loading="!!pendingToggles.screenshot"
           :model-value="form.screenshotEnabled"
           @update:model-value="(val) => toggleFeature('screenshotEnabled', val)"

@@ -14,8 +14,6 @@
       </template>
       <el-form-item :label="$t('settings.launcher.enabled')">
         <el-switch
-          :active-text="pendingToggles.launcher === 'disabling' ? $t('common.disabling') : $t('common.enable')"
-          :inactive-text="pendingToggles.launcher === 'enabling' ? $t('common.enabling') : $t('common.close')"
           :loading="!!pendingToggles.launcher"
           :model-value="form.launcherEnabled"
           @update:model-value="(val) => toggleFeature('launcherEnabled', val)"

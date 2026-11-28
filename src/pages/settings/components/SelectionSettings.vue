@@ -14,8 +14,6 @@
       </template>
       <el-form-item :label="$t('settings.selection.enabled')">
         <el-switch
-          :active-text="pendingToggles.selection === 'disabling' ? $t('common.disabling') : $t('common.enable')"
-          :inactive-text="pendingToggles.selection === 'enabling' ? $t('common.enabling') : $t('common.close')"
           :loading="!!pendingToggles.selection"
           :model-value="form.selectionEnabled"
           @update:model-value="(val) => toggleFeature('selectionEnabled', val)"

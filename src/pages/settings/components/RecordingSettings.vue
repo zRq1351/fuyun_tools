@@ -18,8 +18,6 @@
         </div>
         <el-form-item :label="$t('settings.recording.enabled')">
           <el-switch
-            :active-text="pendingToggles.recording === 'disabling' ? $t('common.disabling') : $t('common.enable')"
-            :inactive-text="pendingToggles.recording === 'enabling' ? $t('common.enabling') : $t('common.disable')"
             :loading="!!pendingToggles.recording"
             :model-value="form.recordingEnabled"
             @update:model-value="(val) => toggleFeature('recordingEnabled', val)"
@@ -151,8 +149,6 @@
           <el-form-item :label="$t('settings.recording.autoOpenDir')">
             <el-switch
               v-model="form.recordingAutoOpenFolder"
-              :active-text="$t('common.open')"
-              :inactive-text="$t('common.close')"
             />
           </el-form-item>
         </div>
@@ -283,10 +279,10 @@ onMounted(async () => {
 }
 
 .setting-group {
-  border: 1px solid var(--fy-border-light);
-  border-radius: 10px;
-  padding: 12px 12px 6px;
-  background: var(--fy-bg-primary);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .group-title {
