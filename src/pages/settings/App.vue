@@ -68,21 +68,30 @@
 
       <div class="settings-layout">
         <aside class="settings-nav">
-          <button
-            v-for="section in sections"
-            :key="section.key"
-            :class="['section-nav-item', {active: activeTab === section.key}]"
-            @click="activeTab = section.key"
+          <div
+            v-for="group in navGroups"
+            :key="group.title"
+            class="nav-group"
           >
-            <el-icon>
-              <component :is="section.icon" />
-            </el-icon>
-            <span>{{ section.label }}</span>
-            <span
-              v-if="section.key === 'about' && updateAvailable"
-              class="update-badge"
-            >v{{ updateAvailable.version }}</span>
-          </button>
+            <div class="nav-group-title">
+              {{ group.title }}
+            </div>
+            <button
+              v-for="section in group.items"
+              :key="section.key"
+              :class="['section-nav-item', {active: activeTab === section.key}]"
+              @click="activeTab = section.key"
+            >
+              <el-icon>
+                <component :is="section.icon" />
+              </el-icon>
+              <span>{{ section.label }}</span>
+              <span
+                v-if="section.key === 'about' && updateAvailable"
+                class="update-badge"
+              >v{{ updateAvailable.version }}</span>
+            </button>
+          </div>
         </aside>
         <div class="content">
           <el-alert
@@ -96,79 +105,104 @@
             <h2>{{ currentSection.label }}</h2>
             <p>{{ currentSection.description }}</p>
           </div>
-          <div v-if="activeTab === 'clipboard'">
-            <ClipboardSettings
-              :form="form"
-              :on-feature-toggle="handleFeatureToggle"
-            />
-          </div>
-          <div v-else-if="activeTab === 'screenshot'">
-            <ScreenshotSettings
-              :form="form"
-              :on-feature-toggle="handleFeatureToggle"
-            />
-          </div>
-          <div v-else-if="activeTab === 'recording'">
-            <RecordingSettings
-              :form="form"
-              :on-feature-toggle="handleFeatureToggle"
-            />
-          </div>
+          <div class="content-body">
+            <div class="content-main">
+              <div v-if="activeTab === 'clipboard'">
+                <ClipboardSettings
+                  :form="form"
+                  :on-feature-toggle="handleFeatureToggle"
+                />
+              </div>
+              <div v-else-if="activeTab === 'screenshot'">
+                <ScreenshotSettings
+                  :form="form"
+                  :on-feature-toggle="handleFeatureToggle"
+                />
+              </div>
+              <div v-else-if="activeTab === 'recording'">
+                <RecordingSettings
+                  :form="form"
+                  :on-feature-toggle="handleFeatureToggle"
+                />
+              </div>
 
-          <div v-else-if="activeTab === 'selection'">
-            <SelectionSettings
-              :form="form"
-              :on-feature-toggle="handleFeatureToggle"
-            />
-          </div>
+              <div v-else-if="activeTab === 'selection'">
+                <SelectionSettings
+                  :form="form"
+                  :on-feature-toggle="handleFeatureToggle"
+                />
+              </div>
 
-          <div v-else-if="activeTab === 'launcher'">
-            <LauncherSettings
-              :form="form"
-              :on-feature-toggle="handleFeatureToggle"
-            />
-          </div>
+              <div v-else-if="activeTab === 'launcher'">
+                <LauncherSettings
+                  :form="form"
+                  :on-feature-toggle="handleFeatureToggle"
+                />
+              </div>
 
-          <div v-else-if="activeTab === 'doc_manager'">
-            <DocumentManagerSettings
-              :form="form"
-              :on-feature-toggle="handleFeatureToggle"
-            />
-          </div>
+              <div v-else-if="activeTab === 'doc_manager'">
+                <DocumentManagerSettings
+                  :form="form"
+                  :on-feature-toggle="handleFeatureToggle"
+                />
+              </div>
 
-          <div v-else-if="activeTab === 'ai'">
-            <AISettings
-              ref="aiSettingsRef"
-              :form="form"
-            />
-          </div>
-          <div v-else-if="activeTab === 'backup'">
-            <BackupSettings />
-          </div>
-          <div v-else-if="activeTab === 'diagnostic'">
-            <DiagnosticSettings
-              :logging-enabled="form.loggingEnabled"
-              @navigate="handleNavigateTab"
-              @toggle-logging="handleLoggingToggle"
-            />
-          </div>
-          <div v-else-if="activeTab === 'sync'">
-            <SyncSettings
-              :form="form"
-              :on-feature-toggle="handleFeatureToggle"
-            />
-          </div>
+              <div v-else-if="activeTab === 'ai'">
+                <AISettings
+                  ref="aiSettingsRef"
+                  :form="form"
+                />
+              </div>
+              <div v-else-if="activeTab === 'backup'">
+                <BackupSettings />
+              </div>
+              <div v-else-if="activeTab === 'diagnostic'">
+                <DiagnosticSettings
+                  :logging-enabled="form.loggingEnabled"
+                  @navigate="handleNavigateTab"
+                  @toggle-logging="handleLoggingToggle"
+                />
+              </div>
+              <div v-else-if="activeTab === 'sync'">
+                <SyncSettings
+                  :form="form"
+                  :on-feature-toggle="handleFeatureToggle"
+                />
+              </div>
 
-          <div v-else-if="isDevMode && activeTab === 'developer'">
-            <DeveloperSettings />
-          </div>
-          <div v-else-if="activeTab === 'about'">
-            <AboutSettings
-              :current-version="currentVersion"
-              :image-toggle-shortcut="form.imageToggleShortcut"
-              :screenshot-toggle-shortcut="form.screenshotToggleShortcut"
-              :toggle-shortcut="form.toggleShortcut"
-            />
+              <div v-else-if="isDevMode && activeTab === 'developer'">
+                <DeveloperSettings />
+              </div>
+              <div v-else-if="activeTab === 'about'">
+                <AboutSettings
+                  :current-version="currentVersion"
+                  :image-toggle-shortcut="form.imageToggleShortcut"
+                  :screenshot-toggle-shortcut="form.screenshotToggleShortcut"
+                  :toggle-shortcut="form.toggleShortcut"
+                />
+              </div>
+            </div>
+            <aside class="content-aside">
+              <div class="aside-title">
+                {{ $t('settings.asideTitle') }}
+              </div>
+              <p class="aside-desc">
+                {{ currentSection.description }}
+              </p>
+              <template v-if="asidePoints.length">
+                <div class="aside-subtitle">
+                  {{ $t('settings.asideTips') }}
+                </div>
+                <ul class="aside-list">
+                  <li
+                    v-for="(point, i) in asidePoints"
+                    :key="i"
+                  >
+                    {{ point }}
+                  </li>
+                </ul>
+              </template>
+            </aside>
           </div>
         </div>
       </div>
@@ -257,7 +291,41 @@ const themeLabel = computed(() => {
   return labels[currentTheme.value] || t('theme.dark')
 })
 
-const {activeTab, isDevMode, sections, currentSection, handleNavigateTab} = useSettingsNav()
+const {activeTab, isDevMode, sections, navGroups, currentSection, handleNavigateTab} = useSettingsNav()
+
+// 右侧说明栏：按页面给出 1~4 条要点（中文/英文各一份，避免半中半英）
+const ASIDE_POINTS = {
+  'zh-CN': {
+    clipboard: ['历史记录有上限，超出后按策略自动清理', '快捷键修改保存后立即生效，无需重启', '图片模式会额外占用磁盘，建议按需开启'],
+    screenshot: ['选区截图、长截图、贴图共用一套快捷键体系', '保存目录与图片格式在下方设置', '长截图依赖 OpenCV 拼接，首次启动稍慢'],
+    recording: ['开始录制后，工具栏可从快捷键随时唤出', '录制中退出应用会被阻止，避免录制中断', '输出目录与文件名模板可自定义'],
+    selection: ['划词工具栏在选中文本后短暂延迟出现', '魔法棒位置跟随选区末尾，避免遮挡', '可与 AI 服务联动做翻译与解释'],
+    launcher: ['启动器用快捷键唤起，支持搜索与快捷动作', '可自定义唤出位置与失焦行为'],
+    doc_manager: ['文档索引支持全文检索与标签筛选', '批量打标后可在搜索页组合筛选', '索引损坏时可在诊断页重建'],
+    ai: ['配置好服务商后才能使用划词翻译与解释', '密钥仅保存在本机设置文件中', '不同模型可分别设置温度与提示词'],
+    sync: ['扫码即完成设备授权，随后在手机 App 内分别开启能力', '剪贴板同步需要手机 App；投屏走 adb，不需要 App', '手机端关闭投屏开关后，电脑端入口会被禁用'],
+    backup: ['备份包含设置、历史与文档索引', '恢复前会先做校验与预览', '自动备份可设定周期与保留份数'],
+    diagnostic: ['诊断会检查核心服务、数据库与资源占用', '异常日志可一键导出用于排查'],
+    about: ['版本更新会在此提示并可一键跳转下载', '问题反馈请附上诊断页导出的信息'],
+    developer: ['仅开发模式可见，修改后重启生效'],
+  },
+  'en-US': {
+    clipboard: ['History is capped; older entries are pruned automatically', 'Shortcut changes take effect immediately after saving', 'Image mode uses extra disk space'],
+    screenshot: ['Selection, long screenshot and pin share one shortcut system', 'Output folder and format are configured below'],
+    recording: ['The toolbar can be summoned anytime with its shortcut', 'Quitting is blocked while recording'],
+    selection: ['The toolbar appears shortly after you select text', 'The wand follows the selection end to avoid overlap'],
+    launcher: ['Open with a shortcut; supports search and quick actions'],
+    doc_manager: ['Full-text search and tag filtering are supported', 'Rebuild the index from Diagnostics if it breaks'],
+    ai: ['Configure a provider before using translate/explain', 'API keys stay in the local settings file'],
+    sync: ['One QR scan authorizes the device', 'Clipboard sync needs the app; mirroring uses adb', 'Disabling mirroring blocks the desktop entry'],
+    backup: ['Backups include settings, history and index', 'Restore validates and previews first'],
+    diagnostic: ['Checks core services, database and resource usage'],
+    about: ['Update prompts appear here'],
+    developer: ['Visible in dev mode only'],
+  },
+}
+
+const asidePoints = computed(() => (ASIDE_POINTS[currentLocale.value] || ASIDE_POINTS['zh-CN'])[activeTab.value] || [])
 
 const currentVersion = ref('0.0.0')
 const aiSettingsRef = ref(null)

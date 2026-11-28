@@ -536,7 +536,14 @@
       "docManagerEnabled": "文档管理",
       "phoneEnabled": "手机连接"
     },
-    "enablingFeature": "正在{action}{feature}..."
+    "enablingFeature": "正在{action}{feature}...",
+    "navGroups": {
+      "common": "常用",
+      "collect": "采集",
+      "system": "系统"
+    },
+    "asideTitle": "本页说明",
+    "asideTips": "要点"
   },
   "shortcut": {
     "pressKeys": "请按下快捷键...",

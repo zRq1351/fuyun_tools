@@ -115,6 +115,21 @@ export function useSettingsNav() {
         return baseSections
     })
 
+    // 侧栏分组（2026-11-29）：按使用频率与心智模型分三组
+    const NAV_GROUPS = [
+        {titleKey: 'settings.navGroups.common', keys: ['clipboard', 'screenshot', 'recording']},
+        {titleKey: 'settings.navGroups.collect', keys: ['selection', 'launcher', 'doc_manager', 'ai']},
+        {titleKey: 'settings.navGroups.system', keys: ['sync', 'backup', 'diagnostic', 'developer', 'about']},
+    ]
+
+    const navGroups = computed(() => {
+        const byKey = new Map(sections.value.map((s) => [s.key, s]))
+        return NAV_GROUPS.map((group) => ({
+            title: t(group.titleKey),
+            items: group.keys.map((key) => byKey.get(key)).filter(Boolean),
+        })).filter((group) => group.items.length > 0)
+    })
+
     const currentSection = computed(() => sections.value.find((section) => section.key === activeTab.value) || sections.value[0])
 
     const handleNavigateTab = (tab) => {
@@ -127,6 +142,7 @@ export function useSettingsNav() {
         activeTab,
         isDevMode,
         sections,
+        navGroups,
         currentSection,
         handleNavigateTab
     }

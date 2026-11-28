@@ -21,9 +21,11 @@
         "alwaysOnTop": false,
         "skipTaskbar": false,
         "focus": true,
-        "width": 940,
-        "height": 720,
-        "center": true
+        "width": 1160,
+        "height": 780,
+        "center": true,
+        "minWidth": 1040,
+        "minHeight": 640
       }
     ],
     "security": {

@@ -301,36 +301,42 @@
 
         <div class="mode-grid">
           <div class="mode-item">
-            <div class="mode-title">
-              USB 投屏
-              <el-tag
-                size="small"
-                type="success"
+            <div class="mode-text">
+              <div class="mode-title">
+                USB 投屏
+                <el-tag
+                  size="small"
+                  type="success"
+                >
+                  推荐
+                </el-tag>
+              </div>
+              <div class="mode-desc">
+                数据线连接，延迟最低
+              </div>
+            </div>
+            <div class="mode-actions">
+              <el-button
+                class="mode-btn"
+                type="primary"
+                :disabled="mirrorLocked"
+                :loading="mirrorStarting"
+                @click="onStartMirror"
               >
-                推荐
-              </el-tag>
+                开启 USB 投屏
+              </el-button>
             </div>
-            <div class="mode-desc">
-              数据线连接，延迟最低
-            </div>
-            <el-button
-              class="mode-btn"
-              type="primary"
-              :disabled="mirrorLocked"
-              :loading="mirrorStarting"
-              @click="onStartMirror"
-            >
-              开启 USB 投屏
-            </el-button>
           </div>
           <div class="mode-item">
-            <div class="mode-title">
-              WiFi 投屏
+            <div class="mode-text">
+              <div class="mode-title">
+                WiFi 投屏
+              </div>
+              <div class="mode-desc">
+                同一 Wi-Fi 下无线投屏
+              </div>
             </div>
-            <div class="mode-desc">
-              同一 Wi-Fi 下无线投屏
-            </div>
-            <div class="mode-btn-row">
+            <div class="mode-actions mode-btn-row">
               <el-button
                 class="mode-btn"
                 type="primary"
@@ -358,6 +364,7 @@
           <div class="quality-label">
             画质模式
           </div>
+          <div class="quality-control">
           <el-radio-group
             v-model="qualityMode"
             size="small"
@@ -377,6 +384,7 @@
             </el-radio-button>
           </el-radio-group>
           <span class="quality-hint">{{ qualityHint }}</span>
+          </div>
         </div>
 
         <!-- 当前投屏会话（停止投屏 / 注销） -->
@@ -1075,14 +1083,19 @@ onUnmounted(() => {
 
 /* 画质模式块 */
 .quality-block {
-  border: 1px solid var(--el-border-color-lighter);
-  border-radius: 8px;
-  padding: 14px 16px;
-  background: var(--fy-bg-card, transparent);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  margin-top: 0;
+  border-bottom: 1px solid var(--fy-border-light);
+}
+
+.quality-control {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 .quality-block .mode-title {
@@ -1182,11 +1195,10 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 20px;
-  margin-bottom: 14px;
-  padding: 8px 12px;
-  border: 1px solid var(--fy-border-light);
-  border-radius: 8px;
-  background: var(--fy-bg-surface);
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .ls-item {
@@ -1384,30 +1396,32 @@ onUnmounted(() => {
 }
 
 .mode-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
+  display: block;
 }
 
 .mode-item {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 16px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
   border: none;
-  border-radius: 0;
+  border-bottom: 1px solid var(--fy-border-light);
 }
 
-.mode-item:first-child {
-  padding-left: 0;
+.mode-item:last-of-type {
+  border-bottom: none;
 }
 
-.mode-item:last-child {
-  padding-right: 0;
+.mode-text {
+  flex: 1;
+  min-width: 0;
 }
 
-.mode-item + .mode-item {
-  border-left: 1px solid var(--fy-border-light);
+.mode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
 }
 
 .mode-title {
@@ -1447,8 +1461,11 @@ onUnmounted(() => {
 }
 
 .quality-label {
-  font-size: 13px;
-  font-weight: 600;
+  flex: 0 0 168px;
+  line-height: 32px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fy-text-secondary);
 }
 
 /* 当前投屏会话 */
@@ -1456,10 +1473,10 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--el-border-color-lighter);
+  gap: 16px;
+  margin-top: 0;
+  padding: 12px 0;
+  border-top: none;
 }
 
 .session-info {

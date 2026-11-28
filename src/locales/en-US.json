@@ -536,7 +536,14 @@
       "docManagerEnabled": "Document Manager",
       "phoneEnabled": "Phone Link"
     },
-    "enablingFeature": "{action}ing {feature}..."
+    "enablingFeature": "{action}ing {feature}...",
+    "navGroups": {
+      "common": "Essentials",
+      "collect": "Capture",
+      "system": "System"
+    },
+    "asideTitle": "About this page",
+    "asideTips": "Key points"
   },
   "shortcut": {
     "pressKeys": "Press shortcut keys...",
