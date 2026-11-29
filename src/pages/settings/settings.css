@@ -647,9 +647,64 @@ body {
 
 .content .el-input-group__append {
   flex: 0 0 auto;
-  border-radius: 0 6px 6px 0;
   display: flex;
   align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 0 6px 6px 0;
+}
+
+/* 输入框尾部图标按钮：幽灵按钮 + 图标居中
+   （EP 自带 margin: -10px -20px 与分组分隔边，这里全部压掉） */
+.content .el-input-group__append .el-button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.content .el-input-group__append .el-button,
+.content .el-input-group__append .el-button-group > .el-button {
+  height: 22px !important;
+  min-width: 22px;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--fy-text-secondary) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.content .el-input-group__append .el-button:hover,
+.content .el-input-group__append .el-button-group > .el-button:hover {
+  background: var(--fy-bg-hover) !important;
+  color: var(--fy-text-primary) !important;
+}
+
+.content .el-input-group__append .el-button--primary,
+.content .el-input-group__append .el-button--primary:hover {
+  background: transparent !important;
+  color: var(--fy-text-secondary) !important;
+}
+
+.content .el-input-group__append .el-button--danger,
+.content .el-input-group__append .el-button--danger:hover {
+  background: transparent !important;
+  color: var(--fy-danger) !important;
+}
+
+.content .el-input-group__append .el-button .el-icon {
+  margin: 0 !important;
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .content .el-input-group__prepend {
