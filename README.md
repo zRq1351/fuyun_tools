@@ -8,7 +8,7 @@
 
 把剪贴板、AI 划词、截图 OCR、屏幕录制、手机投屏、应用启动与文档管理，收进同一套常驻系统托盘的工作流。
 
-![Version](https://img.shields.io/badge/version-0.8.53-blue?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.8.58-blue?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%20%2F%2011-0078D6?style=flat-square&logo=windows)
 ![License](https://img.shields.io/badge/license-GPL--2.0-green?style=flat-square)
 ![Tauri](https://img.shields.io/badge/Tauri-2.x-FFC131?style=flat-square&logo=tauri)
@@ -18,6 +18,41 @@
 [English](README_EN.md) · [Releases](https://github.com/zRq1351/fuyun_tools/releases) · [Gitee 镜像](https://gitee.com/zrq1351/fuyun_tools)
 
 </div>
+
+---
+
+## 0.8.58 全新界面
+
+这一版把散落在各个窗口里的界面收进了同一套视觉语言：**中性灰阶底、1px 发丝线分层、墨色主按钮**，去掉毛玻璃、渐变与弹跳动效。不再有"每个窗口一个样"的割裂感。
+
+<img src="docs/screenshots/0.8.58-settings.png" alt="0.8.58 设置中心" width="880" />
+
+**设置中心**
+
+- 三栏结构：左侧分组导航（常用 / 采集 / 系统）、中间设置项、右侧本页说明
+- 设置项改为行式排布：标签在左、控件右对齐，说明文字回到标签下方，扫读时视线只走一列
+- 控件规格统一：按钮 28px、输入 30px、开关 34×18、圆角 6~8px；主按钮改墨色，品牌蓝只留给开关与焦点
+
+**其他窗口同步收口**
+
+| 窗口 | 变化 |
+|------|------|
+| 剪贴板 / 图片剪贴板 | 类目筛选改分段式，选中为墨色；底部状态文字去蓝 |
+| 截图编辑器 | 工具栏按钮 28px、选中墨色，去掉缩放缓动与毛玻璃浮层 |
+| 录屏工具栏 | 停止按钮改「中性圆 + 红方块」，悬浮胶囊不再是彩色圆球 |
+| 划词工具栏 | 去掉毛玻璃与四种彩色动作按钮，悬停改为图标上移、文字淡入 |
+| 手机投屏 | 自有深蓝调色板并入统一色板，图标按钮改幽灵样式、去发光 |
+| 启动器 | 无边框搜索栏 + 发丝线分隔，命令面板式排版 |
+| 文档管理 | 侧栏改分组列表、页签分段化、空状态去掉 3D 插图 |
+
+**同版本一并修复**
+
+- 开关功能后有概率跳到别的主题（跨窗口主题竞态）
+- 覆盖安装报 `AdbWinApi.dll` 占用：退出应用与安装前都会清理 adb 守护进程
+- 录屏工具栏唤不出 / 快捷键按住后闪现即消失
+- 设置页「手机同步」整页变暗无法点击
+
+> 完整变更见 [Release v0.8.58](https://github.com/zRq1351/fuyun_tools/releases/tag/v0.8.58)。
 
 ---
 

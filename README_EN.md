@@ -8,7 +8,7 @@
 
 A keyboard-first Windows productivity hub: clipboard, AI selection, screenshot OCR, screen recording, phone mirroring, app launcher, and document management — always one shortcut deep.
 
-![Version](https://img.shields.io/badge/version-0.8.53-blue?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.8.58-blue?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%20%2F%2011-0078D6?style=flat-square&logo=windows)
 ![License](https://img.shields.io/badge/license-GPL--2.0-green?style=flat-square)
 ![Tauri](https://img.shields.io/badge/Tauri-2.x-FFC131?style=flat-square&logo=tauri)
@@ -18,6 +18,41 @@ A keyboard-first Windows productivity hub: clipboard, AI selection, screenshot O
 [中文](README.md) · [Releases](https://github.com/zRq1351/fuyun_tools/releases) · [Gitee mirror](https://gitee.com/zrq1351/fuyun_tools)
 
 </div>
+
+---
+
+## New in 0.8.58: a unified interface
+
+Every window now follows one visual language: **neutral gray surfaces, 1px hairline dividers, ink-black primary buttons** — no frosted glass, no gradients, no bouncy micro-animations.
+
+<img src="docs/screenshots/0.8.58-settings.png" alt="Settings in 0.8.58" width="880" />
+
+**Settings**
+
+- Three columns: grouped navigation (Essentials / Capture / System), the settings rows, and a per-page explanation panel
+- Rows read left-to-right: label on the left, control aligned right, hint text directly under its label
+- One control scale everywhere: 28px buttons, 30px inputs, 34×18 switches, 6–8px radii. Primary actions are ink-colored; accent color is reserved for switches and focus
+
+**The rest of the app**
+
+| Window | Change |
+|--------|--------|
+| Clipboard / image clipboard | Category filter became a segmented control with an ink selected state |
+| Screenshot editor | 28px tool buttons, ink active state, no scale animation or glass overlays |
+| Recording toolbar | Stop button is a neutral circle with a red square; no more colored balls |
+| Selection toolbar | No frosted glass; four colored action buttons collapsed into one neutral style |
+| Phone mirroring | Its own blue-gray palette merged into the shared one; ghost icon buttons |
+| Launcher | Borderless search bar with a hairline divider, command-palette layout |
+| Document manager | Sidebar list, segmented tabs, empty state without the 3D illustration |
+
+**Also fixed**
+
+- The theme occasionally switching after toggling a feature (cross-window race)
+- Install failing with `AdbWinApi.dll` in use — adb is now cleaned up on exit and before install
+- Recording toolbar not appearing / flashing away on key repeat
+- Settings page turning dim and unclickable on the phone-link tab
+
+> Full changelog: [Release v0.8.58](https://github.com/zRq1351/fuyun_tools/releases/tag/v0.8.58).
 
 ---
 
