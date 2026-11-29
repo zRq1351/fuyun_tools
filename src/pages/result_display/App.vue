@@ -650,7 +650,7 @@ body {
   height: 100%;
   overflow: hidden;
   background: var(--fy-container-bg);
-  border-radius: var(--fy-radius-xl);
+  border-radius: 8px;
 }
 </style>
 
@@ -659,29 +659,30 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
-  gap: 10px;
+  gap: 8px;
   min-height: 0;
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: 10px;
+  padding: 12px;
   box-sizing: border-box;
 }
 
 .window-titlebar {
-  height: 34px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 10px 0 12px;
-  border-radius: 10px;
+  padding: 0 8px 0 10px;
+  border-radius: 6px;
   user-select: none;
-  background: var(--fy-bg-overlay);
-  border: 0.5px solid var(--fy-border-light);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--fy-border-light);
 }
 
 .window-title {
-  font-size: var(--fy-text-base);
-  color: var(--fy-text-primary);
-  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--fy-text-secondary);
+  font-weight: 500;
 }
 
 .window-controls {
@@ -721,7 +722,7 @@ body {
   padding: 12px;
   background: var(--fy-bg-overlay);
   border-radius: var(--fy-radius-lg);
-  border: 0.5px solid var(--fy-border-light);
+  border: 1px solid var(--fy-border-light);
   box-shadow: var(--fy-shadow);
 }
 
@@ -745,7 +746,7 @@ body {
   font-size: var(--fy-text-base);
   color: var(--fy-text-accent);
   background: var(--fy-accent-bg);
-  border: 0.5px solid var(--fy-border-active);
+  border: 1px solid var(--fy-border-active);
   border-radius: var(--fy-radius-sm);
   padding: 4px 8px;
 }
@@ -756,7 +757,7 @@ body {
   gap: 4px;
   margin-left: auto;
   padding-left: 8px;
-  border-left: 0.5px solid var(--fy-border-light);
+  border-left: 1px solid var(--fy-border-light);
 }
 
 .icon-btn {
@@ -810,7 +811,7 @@ body {
 .content-actions .action-btn {
   background: var(--fy-glass-bg);
   backdrop-filter: var(--fy-backdrop-blur-light);
-  border: 0.5px solid var(--fy-glass-border);
+  border: 1px solid var(--fy-glass-border);
 }
 
 .content-actions .action-btn:hover {
@@ -829,7 +830,7 @@ body {
   padding-top: 36px;
   background: var(--fy-content-bg);
   border-radius: var(--fy-radius-lg);
-  border: 0.5px solid var(--fy-content-border);
+  border: 1px solid var(--fy-content-border);
   min-height: 0;
   color: var(--fy-text-primary);
 }

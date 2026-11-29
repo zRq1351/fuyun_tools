@@ -251,7 +251,7 @@ const viewportStyle = computed(() => {
   height: 100%;
   background: var(--fy-bg-primary);
   border: none;
-  border-radius: var(--fy-radius-xl);
+  border-radius: 8px;
   box-sizing: border-box;
   padding: 8px;
   color: var(--fy-text-primary);

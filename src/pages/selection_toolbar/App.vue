@@ -614,34 +614,32 @@ html, body, #app {
   pointer-events: auto;
   position: static;
   -webkit-app-region: drag;
-  width: 32px;
-  height: 32px;
-  background: var(--fy-glass-bg);
-  border-radius: 50%;
-  box-shadow: var(--fy-glass-shadow);
+  width: 28px;
+  height: 28px;
+  background: var(--fy-bg-surface);
+  border: 1px solid var(--fy-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  border: 0.5px solid var(--fy-glass-border);
-  transition: transform var(--fy-duration-normal) var(--fy-ease-spring),
-  box-shadow var(--fy-duration-normal) ease,
-  background var(--fy-duration-normal) ease;
+  transition: background 120ms ease-out, border-color 120ms ease-out;
 }
 
 .mini-icon:hover {
-  transform: scale(1.1);
-  box-shadow: var(--fy-shadow-lg);
+  background: var(--fy-bg-hover);
+  border-color: var(--fy-border-hover);
 }
 
 .magic-icon {
-  font-size: 18px;
+  font-size: 16px;
   color: var(--fy-text-primary);
-  transition: transform var(--fy-duration-normal) ease;
+  transition: none;
 }
 
 .mini-icon:hover .magic-icon {
-  transform: rotate(15deg);
+  transform: none;
 }
 
 .toolbar {
@@ -653,12 +651,11 @@ html, body, #app {
 .toolbar.active {
   opacity: 1;
   pointer-events: auto;
-  background: var(--fy-glass-bg);
-  backdrop-filter: var(--fy-glass-blur);
-  border-radius: var(--fy-radius-xl);
-  padding: 6px;
-  box-shadow: var(--fy-glass-shadow);
-  border: 0.5px solid var(--fy-glass-border);
+  background: var(--fy-bg-surface);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--fy-border);
   display: flex;
   flex-direction: row;
   gap: 2px;
@@ -669,8 +666,7 @@ html, body, #app {
 }
 
 .pop-enter-active {
-  transition: opacity var(--fy-duration-slow) ease,
-  transform 0.4s var(--fy-ease-spring);
+  transition: opacity 120ms ease-out, transform 120ms ease-out;
 }
 
 .pop-leave-active {
@@ -686,13 +682,13 @@ html, body, #app {
 .toolbar-button {
   background: transparent;
   border: none;
-  color: var(--fy-text-primary);
-  width: 56px;
-  height: 42px;
-  border-radius: var(--fy-radius-lg);
+  color: var(--fy-text-secondary);
+  width: 54px;
+  height: 40px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 18px;
-  transition: all var(--fy-duration-normal) cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-size: 16px;
+  transition: background 120ms ease-out, color 120ms ease-out;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -702,8 +698,8 @@ html, body, #app {
 }
 
 .toolbar-button:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--fy-shadow);
+  background: var(--fy-bg-hover);
+  color: var(--fy-text-primary);
 }
 
 .toolbar-button:active {
@@ -723,9 +719,9 @@ html, body, #app {
 
 .btn-text {
   position: absolute;
-  font-size: var(--fy-text-xs);
-  font-weight: var(--fy-weight-semibold);
-  letter-spacing: 0.5px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
   opacity: 0;
   transform: translateY(12px);
   transition: all var(--fy-duration-normal) cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -741,46 +737,7 @@ html, body, #app {
   transform: translateY(0);
 }
 
-/* 按钮背景使用语义化变量 + 主题适配 */
-.translate-btn {
-  --btn-bg: var(--fy-success-bg);
-  --btn-bg-hover: var(--fy-success-bg-hover, rgba(74, 222, 128, 0.22));
-  color: var(--fy-success);
-  background: var(--btn-bg);
-}
-.translate-btn:hover {
-  background: var(--btn-bg-hover);
-}
-
-.explain-btn {
-  --btn-bg: var(--fy-accent-bg);
-  --btn-bg-hover: var(--fy-accent-bg-hover);
-  color: var(--fy-accent);
-  background: var(--btn-bg);
-}
-.explain-btn:hover {
-  background: var(--btn-bg-hover);
-}
-
-.copy-btn {
-  --btn-bg: var(--fy-warning-bg);
-  --btn-bg-hover: var(--fy-warning-bg-hover, rgba(251, 191, 36, 0.22));
-  color: var(--fy-warning);
-  background: var(--btn-bg);
-}
-.copy-btn:hover {
-  background: var(--btn-bg-hover);
-}
-
-.search-btn {
-  --btn-bg: var(--fy-bg-overlay);
-  --btn-bg-hover: var(--fy-bg-hover);
-  color: var(--fy-info);
-  background: var(--btn-bg);
-}
-.search-btn:hover {
-  background: var(--btn-bg-hover);
-}
+/* 四个动作按钮统一中性：不再用绿/蓝/黄语义底色（见 .toolbar-button 基础规则） */
 
 .custom-btn {
   /* 背景颜色通过 :style 动态设置 */

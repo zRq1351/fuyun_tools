@@ -369,7 +369,7 @@ onBeforeUnmount(() => {
 
 .viewer-action-btn {
   background: var(--fy-bg-overlay);
-  border: 0.5px solid var(--fy-border-light);
+  border: 1px solid var(--fy-border-light);
   color: var(--fy-text-primary);
   padding: 6px 16px;
   border-radius: var(--fy-radius-sm);
@@ -463,7 +463,7 @@ onBeforeUnmount(() => {
   width: calc(100vw - 32px);
   height: calc(100vh - 32px);
   background: var(--fy-container-bg);
-  border-radius: var(--fy-radius-xl);
+  border-radius: 8px;
   box-shadow: var(--fy-shadow-lg), 0 0 0 0.5px var(--fy-container-border);
   display: flex;
   flex-direction: column;
