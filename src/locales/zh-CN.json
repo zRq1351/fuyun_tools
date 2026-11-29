@@ -1021,7 +1021,8 @@
     "mergeModeLabel": "合并模式（保留现有记录）",
     "overwriteModeLabel": "覆盖模式（完全替换数据）",
     "reorderFailed": "排序失败: {error}",
-    "confirmDelete": "确定要删除该文件吗？"
+    "confirmDelete": "确定要删除该文件吗？",
+    "emptyHint": "拖拽文件到窗口，或点击右上角「添加文档」"
   },
   "errorHandler": {
     "configError": "{context}: 配置错误 - {message}",

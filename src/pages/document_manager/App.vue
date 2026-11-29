@@ -347,7 +347,11 @@
             v-if="items.length === 0 && !loading"
             class="dm-empty"
           >
-            <el-empty :description="t('documentManager.noDocs')" />
+            <el-empty :description="t('documentManager.noDocs')">
+              <p class="dm-empty-hint">
+                {{ t('documentManager.emptyHint') }}
+              </p>
+            </el-empty>
           </div>
           <div
             v-else-if="loading"

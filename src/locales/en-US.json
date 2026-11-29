@@ -1021,7 +1021,8 @@
     "mergeModeLabel": "Merge (keep existing records)",
     "overwriteModeLabel": "Overwrite (replace all data)",
     "reorderFailed": "Reorder failed: {error}",
-    "confirmDelete": "Are you sure you want to delete this file?"
+    "confirmDelete": "Are you sure you want to delete this file?",
+    "emptyHint": "Drop files here, or use \"Add Document\" at the top right"
   },
   "errorHandler": {
     "configError": "{context}: Configuration error - {message}",
