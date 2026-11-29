@@ -44,7 +44,6 @@
   justify-content: center;
   padding: 0;
   cursor: pointer;
-  backdrop-filter: blur(2px);
 }
 
 .region-icon-btn:hover {
@@ -52,9 +51,9 @@
 }
 
 .region-icon-btn.primary {
-  background: var(--fy-accent);
-  border-color: var(--fy-accent);
-  color: var(--fy-text-inverse);
+  background: var(--set-ink-btn-bg);
+  border-color: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .region-icon-btn.danger {
@@ -75,7 +74,6 @@
   line-height: 1.4;
   border-radius: 8px;
   padding: 8px 10px;
-  backdrop-filter: var(--fy-backdrop-blur-light);
   max-width: min(620px, calc(100vw - 32px));
 }
 
@@ -91,8 +89,7 @@
   line-height: 1.4;
   border-radius: 8px;
   padding: 10px 20px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   white-space: nowrap;
   pointer-events: auto;
 }
@@ -106,8 +103,7 @@
   padding: 8px 10px;
   border-radius: 8px;
   color: #fff;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
   z-index: 2101;
   user-select: text;
 }
@@ -339,14 +335,13 @@
   position: absolute;
   background: var(--fy-bg-surface);
   border: 1px solid var(--fy-border);
-  border-radius: var(--fy-radius-xl);
-  padding: 5px;
+  border-radius: 8px;
+  padding: 4px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   z-index: 1000;
-  box-shadow: var(--fy-shadow-lg);
-  backdrop-filter: var(--fy-backdrop-blur-light);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   max-width: calc(100vw - 20px);
 }
 
@@ -358,8 +353,8 @@
 }
 
 .tool-btn {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border: none;
   background: transparent;
   color: var(--fy-text-secondary);
@@ -369,18 +364,17 @@
   justify-content: center;
   align-items: center;
   font-size: 14px;
-  transition: all var(--fy-duration-fast) ease;
+  transition: background 100ms ease-out, color 100ms ease-out;
 }
 
 .tool-btn:hover {
   background: var(--fy-bg-hover);
   color: var(--fy-text-primary);
-  transform: scale(1.05);
 }
 
 .tool-btn.active {
-  background: var(--fy-accent);
-  color: var(--fy-text-inverse);
+  background: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .tool-btn:disabled {
@@ -397,7 +391,13 @@
 }
 
 .tool-btn.primary {
-  color: var(--fy-accent);
+  background: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
+}
+
+.tool-btn.primary:hover {
+  background: var(--set-ink-btn-bg-hover);
+  color: var(--set-ink-btn-fg);
 }
 
 .tool-btn.mini {
@@ -411,8 +411,8 @@
 }
 
 .tool-btn.danger:hover {
-  background: var(--fy-danger);
-  color: var(--fy-text-inverse);
+  background: var(--fy-danger-bg);
+  color: var(--fy-danger);
 }
 
 .tool-btn.confirm {
