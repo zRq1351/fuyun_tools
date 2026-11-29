@@ -304,9 +304,9 @@ const handleToggleReorder = () => {
   gap: 3px;
   height: 26px;
   padding: 0 10px;
-  border-radius: var(--fy-radius-full);
-  background: var(--fy-bg-hover);
-  border: 0.5px solid var(--fy-border);
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--fy-border);
   color: var(--fy-text-primary);
   font-size: var(--fy-text-sm);
   cursor: pointer;
@@ -323,15 +323,15 @@ const handleToggleReorder = () => {
 }
 
 .category-pill:hover {
-  background: var(--fy-accent-bg);
+  background: var(--fy-bg-hover);
   border-color: var(--fy-border-hover);
   color: var(--fy-text-primary);
 }
 
 .category-pill.active {
-  background: var(--fy-accent);
-  border-color: var(--fy-accent);
-  color: var(--fy-text-inverse);
+  background: var(--set-ink-btn-bg);
+  border-color: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .category-pill.drag-over {
@@ -341,15 +341,13 @@ const handleToggleReorder = () => {
 }
 
 .category-pill.add-category {
-  border-style: dashed;
   color: var(--fy-text-muted);
   padding: 0 8px;
 }
 
 .category-pill.add-category:hover {
-  color: var(--fy-accent);
-  border-color: var(--fy-accent);
-  border-style: solid;
+  color: var(--fy-text-primary);
+  border-color: var(--fy-border-hover);
 }
 
 .category-input {

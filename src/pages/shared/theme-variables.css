@@ -41,9 +41,9 @@
     --fy-radius-xs: 4px;
     --fy-radius-sm: 6px;
     --fy-radius-md: 8px;
-    --fy-radius-lg: 12px;
-    --fy-radius-xl: 16px;
-    --fy-radius-2xl: 20px;
+    --fy-radius-lg: 10px;
+    --fy-radius-xl: 12px;
+    --fy-radius-2xl: 16px;
     --fy-radius-full: 9999px;
 
     /* --- 过渡 --- */

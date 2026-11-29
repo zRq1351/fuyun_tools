@@ -775,12 +775,12 @@
 }
 
 .dm-guide-step-num {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--fy-accent);
-  color: var(--fy-text-primary);
-  font-size: var(--fy-text-base);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--fy-bg-active);
+  color: var(--fy-text-secondary);
+  font-size: 11.5px;
   font-weight: 600;
   display: flex;
   align-items: center;

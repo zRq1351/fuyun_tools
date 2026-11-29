@@ -1221,7 +1221,7 @@ onBeforeUnmount(() => {
 .status-meta {
   flex: 0 1 auto;
   min-width: 0;
-  color: var(--fy-accent);
+  color: var(--fy-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
