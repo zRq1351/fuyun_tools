@@ -349,8 +349,19 @@
 }
 
 .collapsed-stop-btn {
+  border-color: var(--fy-border);
+  background: var(--fy-bg-surface);
+}
+
+.collapsed-stop-btn:hover {
   border-color: var(--fy-danger);
-  background: var(--fy-danger-bg);
+}
+
+.collapsed-stop-icon {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--fy-danger);
 }
 
 .collapsed-stop-btn:hover:not(:disabled) {

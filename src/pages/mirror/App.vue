@@ -1394,69 +1394,69 @@ window.addEventListener('pagehide', cleanup)
 <style scoped>
 /* ---- 主题令牌（跟随设置页 dark / light / eye-care）---- */
 .mirror-page.dark {
-  --bg: #0b0e12;
-  --bg-hi: #1a222c;
-  --panel: rgba(20, 24, 30, 0.85);
-  --panel-border: #20262e;
-  --text: #dfe5ec;
-  --muted: #8a97a5;
-  --btn-bg: #1a2027;
-  --btn-border: #262f39;
-  --btn-hover-bg: #242d37;
-  --btn-hover-border: #3a4552;
-  --btn-text: #b7c2cd;
-  --accent: #4cd47c;
-  --danger-text: #ff8f8f;
-  --danger-border: #4a2c2c;
-  --danger-hover-bg: #33201f;
-  --danger-hover-text: #ffb3b3;
-  --divider: #2a323c;
-  --pill-bg: #171c22;
-  --pill-border: #242b33;
+  --bg: #0d0d0f;
+  --bg-hi: #131316;
+  --panel: #0d0d0f;
+  --panel-border: #1d1d21;
+  --text: #ececef;
+  --muted: #8a8a93;
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-hover-bg: rgba(255, 255, 255, 0.06);
+  --btn-hover-border: transparent;
+  --btn-text: #a8a8b1;
+  --accent: #4caf7d;
+  --danger-text: #e06c63;
+  --danger-border: transparent;
+  --danger-hover-bg: rgba(224, 108, 99, 0.14);
+  --danger-hover-text: #f08b83;
+  --divider: #1d1d21;
+  --pill-bg: #131316;
+  --pill-border: #26262b;
 }
 
 .mirror-page.light {
-  --bg: #eef1f5;
-  --bg-hi: #f8fafc;
-  --panel: rgba(255, 255, 255, 0.92);
-  --panel-border: #d9dfe6;
-  --text: #1f2730;
-  --muted: #6a7683;
-  --btn-bg: #f6f8fa;
-  --btn-border: #d9dfe6;
-  --btn-hover-bg: #e7ecf2;
-  --btn-hover-border: #b9c3ce;
-  --btn-text: #3c4653;
-  --accent: #21a35c;
-  --danger-text: #d34040;
-  --danger-border: #ecc9c9;
-  --danger-hover-bg: #f6dfdf;
-  --danger-hover-text: #b02c2c;
-  --divider: #d9dfe6;
+  --bg: #f6f6f7;
+  --bg-hi: #ffffff;
+  --panel: #ffffff;
+  --panel-border: #e4e4e8;
+  --text: #1a1a1c;
+  --muted: #8a8a93;
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-hover-bg: rgba(24, 24, 27, 0.06);
+  --btn-hover-border: transparent;
+  --btn-text: #55555d;
+  --accent: #16794a;
+  --danger-text: #b4322c;
+  --danger-border: transparent;
+  --danger-hover-bg: rgba(180, 50, 44, 0.1);
+  --danger-hover-text: #8f2723;
+  --divider: #ededf0;
   --pill-bg: #ffffff;
-  --pill-border: #e3e8ee;
+  --pill-border: #e4e4e8;
 }
 
 .mirror-page.eye-care {
-  --bg: #c9dcc2;
-  --bg-hi: #dcead6;
-  --panel: rgba(243, 248, 238, 0.9);
-  --panel-border: #adc2a5;
-  --text: #2f3a2d;
-  --muted: #62745c;
-  --btn-bg: #d8e6d1;
-  --btn-border: #b7c9af;
-  --btn-hover-bg: #c9dcc1;
-  --btn-hover-border: #a3b89b;
-  --btn-text: #3a4a36;
-  --accent: #2f9e5e;
-  --danger-text: #a94434;
-  --danger-border: #d4b3a8;
-  --danger-hover-bg: #e3c8bd;
-  --danger-hover-text: #8f3322;
-  --divider: #b7c9af;
-  --pill-bg: #e9f0e4;
-  --pill-border: #b7c9af;
+  --bg: #f4efe6;
+  --bg-hi: #fbf8f2;
+  --panel: #faf6ef;
+  --panel-border: #e2d8c8;
+  --text: #2e2a24;
+  --muted: #8b8271;
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-hover-bg: rgba(90, 70, 45, 0.08);
+  --btn-hover-border: transparent;
+  --btn-text: #565043;
+  --accent: #4a7c59;
+  --danger-text: #a6473c;
+  --danger-border: transparent;
+  --danger-hover-bg: rgba(166, 71, 60, 0.12);
+  --danger-hover-text: #8a382f;
+  --divider: #ece4d6;
+  --pill-bg: #fbf8f2;
+  --pill-border: #e2d8c8;
 }
 
 .mirror-page {
@@ -1519,7 +1519,7 @@ window.addEventListener('pagehide', cleanup)
 
 .status.connected .dot {
   background: var(--accent);
-  box-shadow: 0 0 6px var(--accent);
+  box-shadow: none;
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -1540,8 +1540,8 @@ window.addEventListener('pagehide', cleanup)
 .seg {
   display: flex;
   align-items: stretch;
-  border: 1px solid var(--btn-border);
-  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
   overflow: hidden;
   background: var(--btn-bg);
 }
@@ -1592,12 +1592,12 @@ window.addEventListener('pagehide', cleanup)
   align-items: center;
   justify-content: center;
   gap: 6px;
-  width: 34px;
-  height: 30px;
+  width: 30px;
+  height: 28px;
   background: var(--btn-bg);
   color: var(--btn-text);
   border: 1px solid var(--btn-border);
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }

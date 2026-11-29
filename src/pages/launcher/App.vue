@@ -683,22 +683,25 @@ onBeforeUnmount(() => {
 .launcher-box {
   width: 100%;
   height: 100%;
-  background: var(--fy-glass-bg);
-  border: 1px solid var(--fy-glass-border);
-  border-radius: var(--fy-radius-xl);
-  box-shadow: var(--fy-glass-shadow);
+  background: var(--fy-bg-surface);
+  border: 1px solid var(--fy-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
   backdrop-filter: var(--fy-glass-blur);
   -webkit-backdrop-filter: var(--fy-glass-blur);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   pointer-events: auto;
-  clip-path: inset(0 round var(--fy-radius-xl));
+  clip-path: inset(0 round 8px);
 }
 
 .search-wrapper {
   display: flex;
   align-items: center;
+  gap: 6px;
+  height: 52px;
+  padding: 0 10px 0 14px;
   cursor: move;
   border-bottom: 1px solid var(--fy-border-light);
   flex-shrink: 0;
@@ -727,7 +730,7 @@ onBeforeUnmount(() => {
 
 .mode-button:hover {
   background: var(--fy-bg-hover);
-  color: var(--fy-accent);
+  color: var(--fy-text-primary);
 }
 
 .mode-button.spinning .el-icon {

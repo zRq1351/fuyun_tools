@@ -97,27 +97,24 @@ watch(() => props.modelValue, (newVal) => {
 
 .search-input {
   flex: 1;
-  height: 32px;
-  border: 1px solid var(--fy-border);
-  border-radius: var(--fy-radius-sm);
+  height: 36px;
+  border: none;
+  border-radius: 6px;
   outline: none;
-  background: var(--fy-bg-card);
+  background: transparent;
   font-size: 14px;
   color: var(--fy-text-primary);
   caret-color: var(--fy-accent);
-  padding: 0 8px;
-  transition: border-color var(--fy-duration-normal) var(--fy-ease-out),
-              box-shadow var(--fy-duration-normal) var(--fy-ease-out);
+  padding: 0 6px;
+  transition: background var(--fy-duration-normal) var(--fy-ease-out);
 }
 
 .search-input:focus {
-  border-color: var(--fy-accent);
-  box-shadow: 0 0 0 2px var(--fy-accent-bg);
+  background: transparent;
 }
 
 .search-input:focus-visible {
-  outline: 2px solid var(--fy-accent);
-  outline-offset: 2px;
+  outline: none;
 }
 
 .search-input::placeholder {
