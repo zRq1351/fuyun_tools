@@ -114,6 +114,7 @@
       <el-empty
         v-if="!isLoadingPage"
         :image-size="100"
+        class="clipboard-empty"
       >
         <template #description>
           <p>{{ $t('clipboard.noRecords') }}</p>
@@ -1125,7 +1126,7 @@ onBeforeUnmount(() => {
   background: var(--fy-container-bg);
   backdrop-filter: var(--fy-backdrop-blur);
   -webkit-backdrop-filter: var(--fy-backdrop-blur);
-  border: 0.5px solid var(--fy-container-border);
+  border: 1px solid var(--fy-container-border);
   box-shadow: var(--fy-shadow-lg);
   overflow: visible;
   outline: none;
@@ -1170,7 +1171,7 @@ onBeforeUnmount(() => {
   padding: var(--fy-space-3);
   border-radius: var(--fy-radius-lg);
   background: var(--fy-glass-bg);
-  border: 0.5px solid var(--fy-glass-border);
+  border: 1px solid var(--fy-glass-border);
   box-shadow: var(--fy-glass-shadow);
   backdrop-filter: var(--fy-backdrop-blur-light);
   -webkit-backdrop-filter: var(--fy-backdrop-blur-light);
@@ -1194,7 +1195,7 @@ onBeforeUnmount(() => {
   left: 0;
   right: 0;
   z-index: 120;
-  border-top: 0.5px solid var(--fy-border-light);
+  border-top: 1px solid var(--fy-border-light);
 }
 
 .status-text {
@@ -1273,7 +1274,7 @@ onBeforeUnmount(() => {
   padding: var(--fy-space-1) var(--fy-space-2);
   border-radius: var(--fy-radius-md);
   background: transparent;
-  border: 0.5px solid var(--fy-border-light);
+  border: 1px solid var(--fy-border-light);
   flex: 0 0 auto;
 }
 
@@ -1323,4 +1324,24 @@ onBeforeUnmount(() => {
   font-size: var(--fy-text-sm);
 }
 
+
+/* 空状态：去掉 3D 插图，与设置页/文档管理一致 */
+:deep(.el-empty__image) {
+  display: none;
+}
+
+:deep(.el-empty__description p) {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--fy-text-muted);
+}
+
+.clipboard-empty :deep(.el-empty__image) {
+  display: none;
+}
+
+.clipboard-empty :deep(.el-empty__description p) {
+  font-size: 12px;
+  color: var(--fy-text-muted);
+}
 </style>

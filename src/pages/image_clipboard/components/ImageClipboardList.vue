@@ -594,7 +594,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(8px);
+  backdrop-filter: none;
 }
 
 .carousel-stage:hover .nav-arrow { opacity: 1; }
@@ -611,7 +611,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   height: 250px;
   white-space: normal;
   background: var(--fy-glass-bg);
-  border: 0.5px solid var(--fy-glass-border);
+  border: 1px solid var(--fy-glass-border);
   border-radius: 14px;
   padding: 0;
   cursor: pointer;
@@ -719,7 +719,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   display: flex; align-items: center; justify-content: center;
   gap: 6px; padding: 8px 0; flex-shrink: 0;
   color: var(--fy-text-muted); font-size: var(--fy-text-sm);
-  border-top: 0.5px solid var(--fy-border-light); cursor: pointer;
+  border-top: 1px solid var(--fy-border-light); cursor: pointer;
 }
 .load-more-text { font-size: 12px; }
 .load-more-text:hover { color: var(--fy-accent); }

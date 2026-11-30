@@ -258,7 +258,7 @@ const renderUsageItem = (key, shortcut, defaultShortcut) => {
   padding: 14px 16px;
   border-radius: var(--fy-radius-lg);
   background: var(--fy-content-bg);
-  border: 0.5px solid var(--fy-content-border);
+  border: 1px solid var(--fy-content-border);
   box-shadow: var(--fy-shadow);
   scrollbar-width: thin;
   scrollbar-color: var(--fy-border) transparent;
@@ -434,7 +434,7 @@ const renderUsageItem = (key, shortcut, defaultShortcut) => {
 
 .update-dialog__hero {
   border-radius: var(--fy-radius-lg);
-  border: 0.5px solid var(--fy-content-border);
+  border: 1px solid var(--fy-content-border);
   background: var(--fy-content-bg);
   padding: 12px 14px;
 }

@@ -410,7 +410,7 @@ const confirmEdit = async () => {
 }
 
 .command-item:hover {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .command-info {
@@ -592,11 +592,11 @@ input:checked + .slider:before {
 }
 
 .edit-dialog .form-input:focus {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .edit-dialog .form-input:focus-visible {
-  outline: 2px solid var(--fy-accent);
+  outline: 1.5px solid var(--fy-accent);
   outline-offset: 2px;
 }
 
@@ -648,11 +648,11 @@ input:checked + .slider:before {
 }
 
 .edit-dialog .dialog-btn.confirm {
-  background: var(--fy-accent);
-  color: white;
+  background: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .edit-dialog .dialog-btn.confirm:hover {
-  background: var(--fy-accent-hover);
+  background: var(--set-ink-btn-bg-hover);
 }
 </style>

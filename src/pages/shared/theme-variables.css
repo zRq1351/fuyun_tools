@@ -55,16 +55,16 @@
     --fy-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
     /* --- 阴影基准 (暗色) --- */
-    --fy-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
-    --fy-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
-    --fy-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
-    --fy-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.35);
-    --fy-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.4);
+    --fy-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.16);
+    --fy-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.18);
+    --fy-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --fy-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.24);
+    --fy-shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.28);
 
-    /* --- 玻璃效果 --- */
-    --fy-glass-blur: blur(22px) saturate(150%);
-    --fy-glass-blur-light: blur(12px);
-    --fy-glass-blur-heavy: blur(40px) saturate(180%);
+    /* --- 玻璃效果：已退化为实底（v0.8.58+ 去拟物化），保留变量名仅为兼容 --- */
+    --fy-glass-blur: none;
+    --fy-glass-blur-light: none;
+    --fy-glass-blur-heavy: none;
 
     /* --- 字体行高 --- */
     --fy-leading-tight: 1.25;
@@ -152,13 +152,13 @@ html.dark,
     --fy-danger-bg: rgba(248, 113, 113, 0.1);
     --fy-info: #636a7c;
 
-    --fy-backdrop-blur: blur(40px) saturate(180%);
-    --fy-backdrop-blur-light: blur(20px) saturate(150%);
+    --fy-backdrop-blur: none;
+    --fy-backdrop-blur-light: none;
 
     /* 阴影 */
-    --fy-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    --fy-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
-    --fy-shadow-inset: inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
+    --fy-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    --fy-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.24);
+    --fy-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
     /* 滚动条 */
     --fy-scrollbar-track: transparent;
@@ -170,12 +170,12 @@ html.dark,
     --fy-content-border: rgba(255, 255, 255, 0.06);
 
     /* 容器背景 */
-    --fy-container-bg: rgba(14, 16, 24, 0.82);
-    --fy-container-border: rgba(255, 255, 255, 0.06);
+    --fy-container-bg: #131316;
+    --fy-container-border: #26262b;
 
-    --fy-glass-bg: rgba(30, 34, 48, 0.72);
-    --fy-glass-border: rgba(255, 255, 255, 0.08);
-    --fy-glass-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    --fy-glass-bg: #131316;
+    --fy-glass-border: #26262b;
+    --fy-glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 /* ========== 亮色主题 ========== */
@@ -223,8 +223,8 @@ html.light,
     --fy-danger-bg: rgba(239, 68, 68, 0.08);
     --fy-info: #94a3b8;
 
-    --fy-backdrop-blur: blur(40px) saturate(180%);
-    --fy-backdrop-blur-light: blur(20px) saturate(150%);
+    --fy-backdrop-blur: none;
+    --fy-backdrop-blur-light: none;
 
     /* 阴影 */
     --fy-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
@@ -241,12 +241,12 @@ html.light,
     --fy-content-border: rgba(0, 0, 0, 0.04);
 
     /* 容器背景 */
-    --fy-container-bg: rgba(255, 255, 255, 0.72);
-    --fy-container-border: rgba(0, 0, 0, 0.06);
+    --fy-container-bg: #ffffff;
+    --fy-container-border: #e4e4e8;
 
-    --fy-glass-bg: rgba(255, 255, 255, 0.6);
-    --fy-glass-border: rgba(0, 0, 0, 0.06);
-    --fy-glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    --fy-glass-bg: #ffffff;
+    --fy-glass-border: #e4e4e8;
+    --fy-glass-shadow: 0 8px 24px rgba(16, 16, 20, 0.1);
 }
 
 /* ========== 护眼主题 ========== */
@@ -340,9 +340,9 @@ html.eye-care,
     --fy-danger-bg: rgba(212, 106, 74, 0.1);
     --fy-info: #8a7e6e;
 
-    /* 毛玻璃效果 */
-    --fy-backdrop-blur: blur(22px) saturate(140%);
-    --fy-backdrop-blur-light: blur(12px);
+    /* 毛玻璃效果（已退化为实底） */
+    --fy-backdrop-blur: none;
+    --fy-backdrop-blur-light: none;
 
     /* 阴影 */
     --fy-shadow: 0 2px 8px rgba(100, 80, 50, 0.06), 0 0 1px rgba(100, 80, 50, 0.08);
@@ -359,13 +359,13 @@ html.eye-care,
     --fy-content-border: rgba(180, 160, 130, 0.12);
 
     /* 容器背景 */
-    --fy-container-bg: linear-gradient(180deg, rgba(250, 245, 235, 0.98), rgba(245, 240, 230, 0.95));
-    --fy-container-border: rgba(180, 160, 130, 0.2);
+    --fy-container-bg: #faf6ef;
+    --fy-container-border: #e2d8c8;
 
-    /* 玻璃面板 */
-    --fy-glass-bg: rgba(255, 252, 245, 0.7);
-    --fy-glass-border: rgba(180, 160, 130, 0.15);
-    --fy-glass-shadow: 0 4px 16px rgba(100, 80, 50, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    /* 玻璃面板（已退化为实底） */
+    --fy-glass-bg: #fbf8f2;
+    --fy-glass-border: #e2d8c8;
+    --fy-glass-shadow: 0 8px 24px rgba(90, 70, 45, 0.1);
 }
 
 /* ========== 全局滚动条样式覆盖 ========== */

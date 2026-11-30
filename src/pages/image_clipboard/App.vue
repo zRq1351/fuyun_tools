@@ -43,7 +43,10 @@
       v-else-if="filteredHistory.length === 0"
       class="empty-state"
     >
-      <el-empty :image-size="100">
+      <el-empty
+        :image-size="100"
+        class="image-empty"
+      >
         <template #description>
           <p>{{ $t('imageClipboard.noRecords') }}</p>
           <p class="hint">
@@ -1011,4 +1014,33 @@ watch([searchKeyword, categoryFilter], () => {
 
 <style src="./image_clipboard.css"></style>
 
-<style src="./image_clipboard.scoped.css" scoped></style>
+<style src="./image_clipboard.scoped.css" scoped>
+/* 空状态：去掉 3D 插图，与设置页/文档管理一致 */
+:deep(.el-empty__image) {
+  display: none;
+}
+
+:deep(.el-empty__description p) {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--fy-text-muted);
+}
+
+.image-empty :deep(.el-empty__image) {
+  display: none;
+}
+
+.image-empty :deep(.el-empty__description p) {
+  font-size: 12px;
+  color: var(--fy-text-muted);
+}
+
+.image-empty :deep(.el-empty__image) {
+  display: none;
+}
+
+.image-empty :deep(.el-empty__description p) {
+  font-size: 12px;
+  color: var(--fy-text-muted);
+}
+</style>

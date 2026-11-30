@@ -577,12 +577,12 @@ onBeforeUnmount(() => {
 .app-item.ctx-anchor {
   background: var(--fy-accent-bg);
   padding-left: 20px;
-  border-left: 3px solid var(--fy-accent);
+  border-left: 2px solid var(--fy-text-primary);
 }
 
 .app-item.keyboard-active {
   background: var(--fy-accent-bg-hover);
-  border-left: 3px solid var(--fy-accent);
+  border-left: 2px solid var(--fy-text-primary);
   padding-left: 20px;
 }
 
@@ -766,7 +766,7 @@ onBeforeUnmount(() => {
 }
 
 .prefix-input-wrapper:focus-within {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .prefix-symbol {
@@ -794,7 +794,7 @@ onBeforeUnmount(() => {
 }
 
 .prefix-input:focus-visible {
-  outline: 2px solid var(--fy-accent);
+  outline: 1.5px solid var(--fy-accent);
   outline-offset: 2px;
 }
 
@@ -812,11 +812,11 @@ onBeforeUnmount(() => {
 }
 
 .form-input:focus, .form-select:focus {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .form-input:focus-visible, .form-select:focus-visible {
-  outline: 2px solid var(--fy-accent);
+  outline: 1.5px solid var(--fy-accent);
   outline-offset: 2px;
 }
 
@@ -853,11 +853,11 @@ onBeforeUnmount(() => {
 }
 
 .dialog-btn.confirm {
-  background: var(--fy-accent);
-  color: white;
+  background: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .dialog-btn.confirm:hover {
-  background: var(--fy-accent-hover);
+  background: var(--set-ink-btn-bg-hover);
 }
 </style>

@@ -149,7 +149,7 @@
 
 .dm-sidebar-header {
   padding: 16px;
-  border-bottom: 0.5px solid var(--fy-border-light)
+  border-bottom: 1px solid var(--fy-border-light)
 }
 
 .dm-sidebar-header h3 {
@@ -638,7 +638,7 @@
   bottom: 0;
   width: 280px;
   background: var(--fy-bg-surface);
-  border-left: 0.5px solid var(--fy-border-light);
+  border-left: 1px solid var(--fy-border-light);
   display: flex;
   flex-direction: column;
   z-index: 10;
@@ -650,7 +650,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  border-bottom: 0.5px solid var(--fy-border-light);
+  border-bottom: 1px solid var(--fy-border-light);
   font-weight: 500;
   gap: 8px;
 }
@@ -701,7 +701,7 @@
   display: flex;
   gap: 8px;
   padding: 12px 16px;
-  border-top: 0.5px solid var(--fy-border-light)
+  border-top: 1px solid var(--fy-border-light)
 }
 
 .dm-drop-overlay {
@@ -795,7 +795,7 @@
 
 .dm-history-card {
   background: var(--fy-bg-surface);
-  border: 0.5px solid var(--fy-border-light);
+  border: 1px solid var(--fy-border-light);
   border-radius: var(--fy-radius-md);
   padding: 12px 16px
 }
@@ -856,7 +856,7 @@
 .dm-history-files {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 0.5px solid var(--fy-border-light);
+  border-top: 1px solid var(--fy-border-light);
   max-height: 200px;
   overflow-y: auto
 }

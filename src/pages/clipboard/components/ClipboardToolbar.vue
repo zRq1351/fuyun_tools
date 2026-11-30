@@ -257,7 +257,7 @@ const handleToggleReorder = () => {
 
 .search-input :deep(.el-input__wrapper) {
   background: var(--fy-bg-input);
-  border: 0.5px solid var(--fy-border-light);
+  border: 1px solid var(--fy-border-light);
   box-shadow: none;
   border-radius: var(--fy-radius-full);
   padding: 1px 10px;
@@ -356,7 +356,7 @@ const handleToggleReorder = () => {
 
 .category-input :deep(.el-input__wrapper) {
   background: var(--fy-bg-input);
-  border: 0.5px solid var(--fy-border-light);
+  border: 1px solid var(--fy-border-light);
   box-shadow: none;
   border-radius: var(--fy-radius-full);
   padding: 1px 10px;

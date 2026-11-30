@@ -6,7 +6,7 @@
   background: var(--fy-container-bg);
   backdrop-filter: var(--fy-backdrop-blur);
   -webkit-backdrop-filter: var(--fy-backdrop-blur);
-  border: 0.5px solid var(--fy-container-border);
+  border: 1px solid var(--fy-container-border);
   box-shadow: var(--fy-shadow-lg);
   overflow: visible;
   outline: none;
@@ -49,7 +49,7 @@
   left: 0;
   right: 0;
   z-index: 120;
-  border-top: 0.5px solid var(--fy-border-light);
+  border-top: 1px solid var(--fy-border-light);
 }
 
 .status-text {

@@ -602,21 +602,20 @@ onBeforeUnmount(() => {
 }
 
 .category-box:hover {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 /* Sortable chosen 状态 - 长按后准备拖动 */
 .category-box.category-chosen {
-  transform: scale(1.05);
   box-shadow: var(--fy-shadow);
   z-index: 10;
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .category-box.category-ghost {
   opacity: 0.4;
   background: var(--fy-accent-bg);
-  border: 2px dashed var(--fy-accent);
+  border: 1px dashed var(--fy-border-hover);
 }
 
 .category-box.category-drag {
@@ -627,7 +626,7 @@ onBeforeUnmount(() => {
 .category-fallback {
   opacity: 0.95;
   background: var(--fy-bg-card);
-  border: 2px solid var(--fy-accent);
+  border: 1px solid var(--fy-border-hover);
   border-radius: 8px;
   box-shadow: var(--fy-shadow-lg);
   overflow: hidden;
@@ -750,7 +749,7 @@ onBeforeUnmount(() => {
 .app-item.app-ghost {
   opacity: 0.4;
   background: var(--fy-accent-bg);
-  border: 2px dashed var(--fy-accent);
+  border: 1px dashed var(--fy-border-hover);
   transform: scale(1.05);
 }
 
@@ -761,7 +760,7 @@ onBeforeUnmount(() => {
 .app-fallback {
   opacity: 0.95;
   background: var(--fy-bg-surface);
-  border: 2px solid var(--fy-accent);
+  border: 1px solid var(--fy-border-hover);
   border-radius: 8px;
   box-shadow: var(--fy-shadow-lg);
   padding: 8px;
@@ -975,7 +974,7 @@ onBeforeUnmount(() => {
 }
 
 .prefix-input-wrapper:focus-within {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .prefix-symbol {
@@ -1003,7 +1002,7 @@ onBeforeUnmount(() => {
 }
 
 .prefix-input:focus-visible {
-  outline: 2px solid var(--fy-accent);
+  outline: 1.5px solid var(--fy-accent);
   outline-offset: 2px;
 }
 
@@ -1021,11 +1020,11 @@ onBeforeUnmount(() => {
 }
 
 .form-input:focus, .form-select:focus {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .form-input:focus-visible, .form-select:focus-visible {
-  outline: 2px solid var(--fy-accent);
+  outline: 1.5px solid var(--fy-accent);
   outline-offset: 2px;
 }
 
@@ -1062,12 +1061,12 @@ onBeforeUnmount(() => {
 }
 
 .dialog-btn.confirm {
-  background: var(--fy-accent);
-  color: white;
+  background: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .dialog-btn.confirm:hover {
-  background: var(--fy-accent-hover);
+  background: var(--set-ink-btn-bg-hover);
 }
 
 /* 响应式布局 */

@@ -816,7 +816,7 @@ onBeforeUnmount(() => {
 .command-prefix {
   font-family: var(--fy-font-mono);
   font-size: var(--fy-text-sm);
-  color: var(--fy-accent);
+  color: var(--fy-text-muted);
   min-width: 80px;
 }
 
@@ -881,7 +881,7 @@ onBeforeUnmount(() => {
 }
 
 .form-input:focus {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .file-input-row {
@@ -916,13 +916,13 @@ onBeforeUnmount(() => {
 
 .dialog-btn.browse {
   background: var(--fy-bg-hover);
-  color: var(--fy-accent);
+  color: var(--fy-text-primary);
   white-space: nowrap;
 }
 
 .dialog-btn.confirm {
-  background: var(--fy-accent);
-  color: var(--fy-text-primary);
+  background: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .dialog-btn.confirm:hover {

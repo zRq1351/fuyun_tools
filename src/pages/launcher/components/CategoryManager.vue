@@ -477,7 +477,7 @@ watch(() => props.categories, () => {
 .category-item:hover {
   background: var(--fy-accent-bg);
   padding-left: 20px;
-  border-left: 3px solid var(--fy-accent);
+  border-left: 2px solid var(--fy-text-primary);
   transform: translateX(2px);
 }
 
@@ -533,7 +533,7 @@ watch(() => props.categories, () => {
   transform: scale(1.05);
   box-shadow: var(--fy-shadow-lg);
   background: var(--fy-bg-surface);
-  border: 2px solid var(--fy-accent);
+  border: 1px solid var(--fy-border-hover);
   border-radius: 8px;
   cursor: grabbing !important;
 }
@@ -632,7 +632,7 @@ watch(() => props.categories, () => {
 }
 
 .icon-option.selected {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
   background: var(--fy-accent-bg);
   color: var(--fy-accent);
 }
@@ -666,11 +666,11 @@ watch(() => props.categories, () => {
 }
 
 .dialog-input:focus {
-  border-color: var(--fy-accent);
+  border-color: var(--fy-text-primary);
 }
 
 .dialog-input:focus-visible {
-  outline: 2px solid var(--fy-accent);
+  outline: 1.5px solid var(--fy-accent);
   outline-offset: 2px;
 }
 
@@ -701,11 +701,11 @@ watch(() => props.categories, () => {
 }
 
 .dialog-btn.confirm {
-  background: var(--fy-accent);
-  color: white;
+  background: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .dialog-btn.confirm:hover {
-  opacity: 0.9;
+  background: var(--set-ink-btn-bg-hover);
 }
 </style>
