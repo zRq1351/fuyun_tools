@@ -451,13 +451,58 @@
 }
 
 .line-slider {
-  width: 100px;
+  width: 104px;
+  height: 18px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 原生 range 在 WebView2 默认是蓝色系统样式，这里改成墨色轨道 + 墨色滑钮 */
+.line-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--fy-border-hover);
+}
+
+.line-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--fy-text-primary);
+  border: 2px solid var(--fy-bg-surface);
+  box-shadow: 0 0 0 1px var(--fy-border-hover);
+}
+
+/* 原生取色器：去掉系统按钮外观，做成一枚圆角色块 */
+.color-picker {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--fy-border);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.color-picker::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+
+.color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
 }
 
 .text-style-select {
   height: 26px;
   border: 1px solid var(--fy-border);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--fy-bg-input);
   color: var(--fy-text-primary);
   padding: 0 6px;

@@ -351,6 +351,11 @@ fn show_overlay_window(
 
 fn hide_overlay_window(app_handle: &AppHandle, label: &str, window: &tauri::WebviewWindow) {
     let _ = window.hide();
+    // 截图窗口隐藏 = 退出截图模式：必须收尾长截图会话，
+    // 否则用户未点「完成」就退出时，会话会占着槽位导致长截图永久不可用
+    if label == "screenshot" {
+        crate::features::screenshot::longshot::cancel_active_manual_longshot(app_handle);
+    }
     mark_hidden_since(label);
     let should_clear = app_handle
         .try_state::<Arc<Mutex<AppState>>>()
@@ -381,6 +386,9 @@ pub fn bind_overlay_window_events(
             hide_overlay_window(&app_handle, &label, &window_clone);
         }
         tauri::WindowEvent::Destroyed => {
+            if label == "screenshot" {
+                crate::features::screenshot::longshot::cancel_active_manual_longshot(&app_handle);
+            }
             let (should_clear, visibility_cleared) = app_handle
                 .try_state::<Arc<Mutex<AppState>>>()
                 .map(|state| {

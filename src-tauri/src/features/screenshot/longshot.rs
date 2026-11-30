@@ -5,6 +5,12 @@ mod enabled;
 #[cfg(feature = "longshot-opencv")]
 pub use enabled::*;
 
+/// 未编译 OpenCV 长截图特性时的空实现（保持调用方签名一致）
+#[cfg(not(feature = "longshot-opencv"))]
+pub fn cancel_active_manual_longshot(_app: &tauri::AppHandle) -> bool {
+    false
+}
+
 #[cfg(not(feature = "longshot-opencv"))]
 mod fallback {
     use serde::{Deserialize, Serialize};

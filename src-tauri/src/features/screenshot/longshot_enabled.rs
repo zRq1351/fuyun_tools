@@ -15,7 +15,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex as StdMutex, OnceLock};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use tauri::{AppHandle, Emitter};
+use tauri::{AppHandle, Emitter, Manager};
 
 #[cfg(target_os = "windows")]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
@@ -260,6 +260,51 @@ fn suppress_console_window(command: &mut Command) {
     }
 }
 
+/// 取消当前长截图会话（若存在）。用于截图窗口关闭 / 退出截图模式时收尾。
+/// 返回是否真的取消了会话。
+pub fn cancel_active_manual_longshot(app: &AppHandle) -> bool {
+    let Some(session_id) = active_manual_longshot_session_id() else {
+        return false;
+    };
+    match cancel_manual_longshot(session_id, app.clone()) {
+        Ok(()) => {
+            log::info!("已取消残留的长截图会话 session_id={}", session_id);
+            true
+        }
+        Err(e) => {
+            log::warn!("取消残留长截图会话失败 session_id={}: {}", session_id, e);
+            // 兜底：直接清空 slot，避免永久占用
+            if let Ok(mut slot) = runtime_slot().lock() {
+                if slot
+                    .as_ref()
+                    .map(|runtime| runtime.session_id == session_id)
+                    .unwrap_or(false)
+                {
+                    *slot = None;
+                    log::warn!("已强制清空长截图会话槽位 session_id={}", session_id);
+                }
+            }
+            false
+        }
+    }
+}
+
+/// 截图窗口已不可见但仍有会话残留时，主动取消（用户未点「完成」就退出截图模式）
+fn reclaim_orphan_session(app: &AppHandle) {
+    if active_manual_longshot_session_id().is_none() {
+        return;
+    }
+    let window_visible = app
+        .get_webview_window("screenshot")
+        .and_then(|window| window.is_visible().ok())
+        .unwrap_or(false);
+    if window_visible {
+        return;
+    }
+    log::warn!("检测到截图窗口已关闭但长截图会话仍在运行，主动回收");
+    cancel_active_manual_longshot(app);
+}
+
 pub fn start_manual_longshot(
     app: AppHandle,
     mut request: StartManualLongshotRequest,
@@ -271,6 +316,11 @@ pub fn start_manual_longshot(
     request.min_confidence = request.min_confidence.clamp(0.5, 0.99);
     request.max_duration_sec = request.max_duration_sec.clamp(10, 300);
     request.preview_interval_ms = request.preview_interval_ms.clamp(120, 1000);
+
+    // 自愈：截图窗口已关闭但长截图会话没有收尾时（用户未点「完成」就退出截图模式），
+    // 会话会一直占着 slot，导致之后的长截图全部报「已有会话正在运行」。
+    // 这里在新建会话前检查窗口可见性，必要时强制取消残留会话。
+    reclaim_orphan_session(&app);
 
     let mut slot = runtime_slot().lock().map_err(|e| {
         AppErrorKind::LongshotSessionNotFound
