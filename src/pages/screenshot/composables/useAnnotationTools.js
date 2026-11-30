@@ -396,7 +396,8 @@ export function useAnnotationTools(deps) {
     function createShapeItem(type, fromX, fromY, toX, toY) {
       const dx = toX - fromX
       const dy = toY - fromY
-      const stroke = Math.max(1, Number(lineWidth.value) || 1)
+      // 与实时预览一致：最小 2px，避免细线在 150% 缩放下发毛
+      const stroke = Math.max(2, Number(lineWidth.value) || 2)
       if (type === 'number') {
         const dist = Math.sqrt(dx * dx + dy * dy)
         const radius = dist < 4 ? NUMBER_DEFAULT_RADIUS : Math.max(NUMBER_MIN_RADIUS, dist)

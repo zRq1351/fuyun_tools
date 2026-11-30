@@ -1957,6 +1957,13 @@ function enterManualLongshotMode() {
 }
 
 // 绘制相关
+
+// 最小描边宽度：1px 在 150%/200% 缩放下会变成 1.5~2 设备像素的灰边，
+// 视觉上就是"锯齿"。统一抬到 2px，并让导出使用同一数值。
+function effectiveStrokeWidth() {
+  return Math.max(2, Number(lineWidth.value) || 2)
+}
+
 function handleCanvasMouseDown(event) {
   const p = toScenePoint(event)
   if (currentTool.value === 'picker') {
@@ -1988,7 +1995,7 @@ function handleCanvasMouseDown(event) {
           ? (Number(mosaicSize.value) || 8)
           : currentTool.value === 'highlight'
               ? 18
-              : (Number(lineWidth.value) || 1),
+              : effectiveStrokeWidth(),
       opacity: currentTool.value === 'highlight' ? 0.35 : undefined,
       points: [{x: drawStart.x, y: drawStart.y}]
     }
@@ -2023,9 +2030,20 @@ function handleCanvasMouseMove(event) {
 
   if (currentTool.value === 'pen') {
     ctx.strokeStyle = currentColor.value
-    ctx.lineWidth = lineWidth.value
+    ctx.lineWidth = effectiveStrokeWidth()
     ctx.lineCap = 'round'
-    ctx.lineTo(x, y)
+    ctx.lineJoin = 'round'
+    ctx.miterLimit = 2
+    // 用「上一点 → 当前点」的二次曲线代替硬折线：控制点取上一点，
+    // 手写/快速拖动时不会出现折角与阶梯状边缘
+    const pts = activeRasterCommand?.points
+    const prev = pts && pts.length > 0 ? pts[pts.length - 1] : drawStart
+    ctx.beginPath()
+    ctx.moveTo(prev.x, prev.y)
+    const midX = (prev.x + x) / 2
+    const midY = (prev.y + y) / 2
+    ctx.quadraticCurveTo(prev.x, prev.y, midX, midY)
+    ctx.quadraticCurveTo(midX, midY, x, y)
     ctx.stroke()
     activeRasterCommand?.points?.push({x, y})
   } else if (currentTool.value === 'highlight') {
@@ -2033,6 +2051,7 @@ function handleCanvasMouseMove(event) {
     ctx.strokeStyle = currentColor.value || '#F5D76E'
     ctx.lineWidth = 18
     ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
     ctx.lineTo(x, y)
     ctx.stroke()
     ctx.globalAlpha = 1
@@ -2053,7 +2072,10 @@ function handleCanvasMouseMove(event) {
     ctx.setTransform(oldTransform)
 
     ctx.strokeStyle = currentColor.value
-    ctx.lineWidth = lineWidth.value
+    ctx.lineWidth = effectiveStrokeWidth()
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    ctx.miterLimit = 2
     ctx.beginPath()
 
     if (currentTool.value === 'line' || currentTool.value === 'arrow') {
@@ -2091,7 +2113,7 @@ function handleCanvasMouseMove(event) {
       }
       if (currentTool.value === 'number') {
         ctx.strokeStyle = currentColor.value
-        ctx.lineWidth = Math.max(2, lineWidth.value)
+        ctx.lineWidth = Math.max(2, effectiveStrokeWidth())
         ctx.arc(drawStart.x, drawStart.y, radius, 0, Math.PI * 2)
         ctx.stroke()
         const previewN = nextNumberCalloutIndex()
