@@ -252,21 +252,6 @@
   border-color: transparent;
 }
 
-.capture-hint {
-  position: absolute;
-  top: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 5px 12px;
-  border-radius: 6px;
-  background: rgba(13, 13, 15, 0.72);
-  color: #f2f2f5;
-  font-size: 12px;
-  line-height: 1.5;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
 .cutout.picker-active .cutout-border {
   border-color: #2ecc71;
 }
