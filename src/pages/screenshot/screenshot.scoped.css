@@ -203,13 +203,13 @@
   left: 0;
   right: 0;
   bottom: 0;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
   pointer-events: auto;
   cursor: crosshair;
 }
 
 .cutout-border.is-active {
-  border: 2px solid var(--fy-accent);
+  border: 1.5px solid var(--fy-accent);
   cursor: move;
 }
 
@@ -241,10 +241,10 @@
 /* 控制点 */
 .handle {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   background: var(--fy-accent);
-  border: 1px solid var(--fy-text-inverse);
+  border: 1.5px solid #ffffff;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   z-index: 10;
@@ -407,7 +407,7 @@
 }
 
 .tool-btn.danger {
-  color: var(--fy-danger);
+  color: var(--fy-text-secondary);
 }
 
 .tool-btn.danger:hover {
@@ -416,12 +416,13 @@
 }
 
 .tool-btn.confirm {
-  color: var(--fy-success);
+  background: var(--set-ink-btn-bg);
+  color: var(--set-ink-btn-fg);
 }
 
 .tool-btn.confirm:hover {
-  background: var(--fy-success);
-  color: var(--fy-text-inverse);
+  background: var(--set-ink-btn-bg-hover);
+  color: var(--set-ink-btn-fg);
 }
 
 .divider {
