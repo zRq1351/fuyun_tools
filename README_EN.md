@@ -31,7 +31,7 @@ Seven high-frequency actions. One set of shortcuts. A 30 MB tray app that is **l
 
 <p align="center"><sub>One settings window · every capability one shortcut away</sub></p>
 
-## Why it deserves a star
+## Why install it
 
 | Where you are today | Where you land |
 |---|---|
