@@ -845,7 +845,8 @@
     "longshotPausedHint": "已暂停...",
     "longshotResumeHint": "已恢复滚动采样...",
     "longshotNoResult": "未获取到长截图结果",
-    "longshotStatusFailed": "长截图状态获取失败"
+    "longshotStatusFailed": "长截图状态获取失败",
+    "dragToolbar": "拖动工具栏"
   },
   "longshot": {
     "continue": "继续",

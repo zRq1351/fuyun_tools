@@ -336,7 +336,7 @@
   background: var(--fy-bg-surface);
   border: 1px solid var(--fy-border);
   border-radius: 8px;
-  padding: 4px;
+  padding: 4px 4px 4px 12px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -349,7 +349,38 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+}
+
+/* 拖拽握把：三点竖排，抓取整条工具栏 */
+.toolbar-grip {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: move;
+  color: var(--fy-text-muted);
+  border-radius: 3px;
+}
+
+.toolbar-grip::before {
+  content: '';
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+  opacity: 0.65;
+}
+
+.toolbar-grip:hover {
+  background: var(--fy-bg-hover);
+  color: var(--fy-text-secondary);
 }
 
 .tool-btn {

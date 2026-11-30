@@ -69,10 +69,15 @@ export function useSelectionRect(deps) {
     })
 
     const sizeInfoStyle = computed(() => {
+      // 选区贴屏幕右侧时，标签改为右对齐，防止长文本（如 1920 × 1080 px (16:9)）出屏
+      const nearRightEdge = rect.x + 210 > window.innerWidth
+      const horizontal = nearRightEdge
+        ? { right: '0', left: 'auto' }
+        : { left: '0' }
       if (rect.y < 24) {
-        return { top: '4px', left: '4px' }
+        return { top: '4px', ...(nearRightEdge ? { right: '4px', left: 'auto' } : { left: '4px' }) }
       }
-      return { top: '-24px', left: '0' }
+      return { top: '-24px', ...horizontal }
     })
 
     function getAspectRatioText(width, height) {
@@ -120,7 +125,25 @@ export function useSelectionRect(deps) {
       }
     })
 
+    // 用户手动拖动工具栏后的固定位置；null 表示回到「跟随选区自动避让」
+    const toolbarUserPos = ref(null)
+
+    function setToolbarUserPos(pos) {
+        toolbarUserPos.value = pos
+    }
+
+    function resetToolbarUserPos() {
+        toolbarUserPos.value = null
+    }
+
     const toolbarStyle = computed(() => {
+      if (toolbarUserPos.value) {
+        return {
+          left: `${toolbarUserPos.value.x}px`,
+          top: `${toolbarUserPos.value.y}px`,
+          right: 'auto'
+        }
+      }
       let top = rect.y + rect.height + 10
       let right = window.innerWidth - (rect.x + rect.width)
 
@@ -145,7 +168,8 @@ export function useSelectionRect(deps) {
 
       return {
         top: `${top}px`,
-        right: `${right}px`
+        right: `${right}px`,
+        left: 'auto'
       }
     })
 
@@ -166,6 +190,13 @@ export function useSelectionRect(deps) {
       // 如果工具栏超出屏幕右侧
       if (toolbarLeft + toolbarWidth > window.innerWidth) {
         toolbar.style.right = '10px'
+      }
+
+      // 纵向越界（窄屏换行后工具栏变高）：夹回可视区域
+      const rect = toolbar.getBoundingClientRect()
+      if (rect.bottom > window.innerHeight - 8) {
+        const nextTop = Math.max(8, window.innerHeight - rect.height - 8)
+        toolbar.style.top = `${nextTop}px`
       }
     }
 
@@ -298,6 +329,9 @@ export function useSelectionRect(deps) {
         recordingConfirmStyle,
         windowHighlightStyle,
         toolbarStyle,
+        toolbarUserPos,
+        setToolbarUserPos,
+        resetToolbarUserPos,
         adjustToolbarPosition,
         editorCursorClass,
         isInside,

@@ -845,7 +845,8 @@
     "longshotPausedHint": "Paused...",
     "longshotResumeHint": "Scroll sampling resumed...",
     "longshotNoResult": "No longshot result obtained",
-    "longshotStatusFailed": "Failed to get longshot status"
+    "longshotStatusFailed": "Failed to get longshot status",
+    "dragToolbar": "Drag toolbar"
   },
   "longshot": {
     "continue": "Continue",

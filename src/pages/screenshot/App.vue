@@ -209,6 +209,11 @@
       class="floating-toolbar"
       @mousedown.stop
     >
+      <div
+        class="toolbar-grip"
+        :title="t('screenshot.dragToolbar')"
+        @mousedown.stop.prevent="startToolbarDrag"
+      />
       <div class="tools-row primary-tools">
         <button
           v-for="tool in drawingTools"
@@ -798,6 +803,8 @@ const {
   recordingConfirmStyle,
   windowHighlightStyle,
   toolbarStyle,
+  setToolbarUserPos,
+  resetToolbarUserPos,
   adjustToolbarPosition,
   editorCursorClass,
   isInside,
@@ -1706,6 +1713,7 @@ function onMouseDown(e) {
         return
       }
       state.value = 'drawing'
+      resetToolbarUserPos()
       handleCanvasMouseDown(e)
     }
   } else if (state.value === 'drawing') {
@@ -1867,6 +1875,30 @@ function cancelSelection() {
     historyIndex.value = 0
     restoreFromHistory()
   }
+}
+
+
+// 拖动浮动工具栏：记住用户位置，松手后保持在屏幕上（越界时夹回可视区域）
+function startToolbarDrag(event) {
+  const toolbar = floatingToolbarRef.value
+  if (!toolbar) return
+  const rect = toolbar.getBoundingClientRect()
+  const offsetX = event.clientX - rect.left
+  const offsetY = event.clientY - rect.top
+
+  const onMove = (moveEvent) => {
+    const maxX = Math.max(0, window.innerWidth - rect.width)
+    const maxY = Math.max(0, window.innerHeight - rect.height)
+    const x = Math.min(Math.max(0, moveEvent.clientX - offsetX), maxX)
+    const y = Math.min(Math.max(0, moveEvent.clientY - offsetY), maxY)
+    setToolbarUserPos({x: Math.round(x), y: Math.round(y)})
+  }
+  const onUp = () => {
+    window.removeEventListener('mousemove', onMove)
+    window.removeEventListener('mouseup', onUp)
+  }
+  window.addEventListener('mousemove', onMove)
+  window.addEventListener('mouseup', onUp)
 }
 
 function setTool(toolId) {
