@@ -1,6 +1,6 @@
 [package]
 name = "fuyun_tools"
-version = "0.8.58"
+version = "0.8.59"
 authors = ["zrq"]
 edition = "2021"
 
