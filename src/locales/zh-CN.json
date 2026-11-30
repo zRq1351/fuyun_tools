@@ -904,7 +904,7 @@
     "tagRenameTo": "新标签名",
     "tagEmpty": "暂无标签",
     "tagCount": "{n} 次",
-    "tagFilter": "按标签筛选",
+    "tagFilter": "标签",
     "rebuildFts": "重建全文索引",
     "rebuildFtsDone": "全文索引已重建",
     "batchTagsUpdated": "已更新 {n} 个文档",

@@ -702,7 +702,7 @@ body {
   background: transparent;
   color: var(--fy-text-secondary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.1s ease;
 }
 
 .window-btn:hover {
@@ -767,7 +767,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
+  transition: all 0.1s ease;
   color: var(--fy-text-secondary);
   width: 22px;
   height: 22px;
@@ -964,7 +964,7 @@ button:focus-visible,
 }
 
 button, [role="button"] {
-  transition: transform 0.12s var(--fy-ease-out), filter 0.12s var(--fy-ease-out), opacity 0.15s var(--fy-ease-out);
+  transition: transform 0.1s var(--fy-ease-out), filter 0.1s var(--fy-ease-out), opacity 0.1s var(--fy-ease-out);
 }
 
 button:active:not(:disabled),

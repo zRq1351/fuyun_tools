@@ -904,7 +904,7 @@
     "tagRenameTo": "New tag name",
     "tagEmpty": "No tags yet",
     "tagCount": "{n} uses",
-    "tagFilter": "Filter by tag",
+    "tagFilter": "Tag",
     "rebuildFts": "Rebuild full-text index",
     "rebuildFtsDone": "Full-text index rebuilt",
     "batchTagsUpdated": "Updated {n} documents",

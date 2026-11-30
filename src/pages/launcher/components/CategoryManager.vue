@@ -432,7 +432,7 @@ watch(() => props.categories, () => {
   border-radius: 4px;
   cursor: pointer;
   color: var(--fy-text-muted);
-  transition: all 0.15s;
+  transition: all 0.1s;
 }
 
 .add-btn:hover {
@@ -458,7 +458,7 @@ watch(() => props.categories, () => {
   padding: 8px 16px;
   color: var(--fy-text-secondary);
   cursor: grab;
-  transition: all 0.15s;
+  transition: all 0.1s;
   user-select: none;
   border-radius: 6px;
   margin: 2px 8px;
@@ -467,7 +467,7 @@ watch(() => props.categories, () => {
 
 .category-item.sortable-category {
   cursor: grab;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
 }
 
 .category-item.sortable-category:active {
@@ -490,7 +490,7 @@ watch(() => props.categories, () => {
   border-radius: 6px;
   cursor: pointer;
   color: var(--fy-text-secondary);
-  transition: all 0.15s;
+  transition: all 0.1s;
 }
 
 .icon-selector:hover {
@@ -562,7 +562,7 @@ watch(() => props.categories, () => {
   border-radius: 4px;
   cursor: pointer;
   color: var(--fy-text-muted);
-  transition: all 0.15s;
+  transition: all 0.1s;
   opacity: 0;
 }
 
@@ -621,7 +621,7 @@ watch(() => props.categories, () => {
   border-radius: 8px;
   cursor: pointer;
   color: var(--fy-text-secondary);
-  transition: all 0.15s;
+  transition: all 0.1s;
   border: 2px solid transparent;
 }
 
@@ -688,7 +688,7 @@ watch(() => props.categories, () => {
   border-radius: 6px;
   font-size: 12px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.1s;
 }
 
 .dialog-btn.cancel {

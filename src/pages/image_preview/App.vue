@@ -695,7 +695,7 @@ button:focus-visible,
 }
 
 button, [role="button"] {
-  transition: transform 0.12s var(--fy-ease-out), filter 0.12s var(--fy-ease-out), opacity 0.15s var(--fy-ease-out);
+  transition: transform 0.1s var(--fy-ease-out), filter 0.1s var(--fy-ease-out), opacity 0.1s var(--fy-ease-out);
 }
 
 button:active:not(:disabled),

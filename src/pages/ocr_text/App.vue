@@ -134,7 +134,7 @@ onUnmounted(() => {
   border-radius: 999px;
   background: var(--fy-border);
   cursor: move;
-  transition: background 0.15s var(--fy-ease-out), width 0.15s var(--fy-ease-out);
+  transition: background 0.1s var(--fy-ease-out), width 0.1s var(--fy-ease-out);
 }
 
 .drag-handle:hover {
@@ -164,7 +164,7 @@ onUnmounted(() => {
   overflow-wrap: anywhere;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  transition: color 0.2s var(--fy-ease-out);
+  transition: color 0.16s var(--fy-ease-out);
 }
 
 .ocr-editor::placeholder {

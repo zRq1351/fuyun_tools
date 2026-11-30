@@ -1,4 +1,11 @@
 <template>
+  <nav class="about-toc">
+    <a href="#about-intro">{{ $t('settings.about.softwareIntro') }}</a>
+    <a href="#about-features">{{ $t('settings.about.features') }}</a>
+    <a href="#about-usage">{{ $t('settings.about.usage') }}</a>
+    <a href="#about-license">{{ $t('settings.about.license') }}</a>
+  </nav>
+
   <div class="about-section">
     <h3>
       <el-icon>
@@ -35,7 +42,7 @@
     </div>
   </div>
 
-  <div class="about-section">
+  <div id="about-intro" class="about-section">
     <h3>
       <el-icon>
         <InfoFilled />
@@ -47,7 +54,7 @@
     </p>
   </div>
 
-  <div class="about-section">
+  <div id="about-features" class="about-section">
     <h3>
       <el-icon>
         <Star />
@@ -68,7 +75,7 @@
     </ul>
   </div>
 
-  <div class="about-section">
+  <div id="about-usage" class="about-section">
     <h3>
       <el-icon>
         <Reading />
@@ -88,7 +95,7 @@
     </ol>
   </div>
 
-  <div class="about-section">
+  <div id="about-license" class="about-section">
     <h3>
       <el-icon>
         <Reading />
@@ -350,11 +357,11 @@ const renderUsageItem = (key, shortcut, defaultShortcut) => {
 
 .update-body-content blockquote {
   margin: 10px 0;
-  padding: 10px 12px;
-  border-left: 4px solid var(--fy-accent);
-  background-color: var(--fy-accent-bg);
+  padding: 8px 12px;
+  border-left: 2px solid var(--fy-border-hover);
+  background-color: var(--fy-bg-hover);
   color: var(--fy-text-secondary);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 6px 6px 0;
 }
 
 .update-body-content a {
@@ -466,5 +473,31 @@ const renderUsageItem = (key, shortcut, defaultShortcut) => {
   margin: 0;
   font-size: 12px;
   color: var(--fy-text-muted);
+}
+
+.about-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.about-toc a {
+  padding: 4px 10px;
+  border: 1px solid var(--fy-border-light);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--fy-text-secondary);
+  text-decoration: none;
+  transition: background 100ms ease-out, color 100ms ease-out;
+}
+
+.about-toc a:hover {
+  background: var(--fy-bg-hover);
+  color: var(--fy-text-primary);
+}
+
+.about-section[id] {
+  scroll-margin-top: 12px;
 }
 </style>

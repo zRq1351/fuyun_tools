@@ -417,7 +417,7 @@ const validatePrompt = (item) => {
   padding: 12px;
   margin-bottom: 12px;
   background-color: var(--el-fill-color-light);
-  transition: opacity 0.3s ease;
+  transition: opacity 0.22s ease;
 }
 
 .custom-prompt-item.disabled {
@@ -473,7 +473,7 @@ const validatePrompt = (item) => {
   justify-content: center;
   border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
   color: var(--fy-text-secondary);
 }
 
@@ -499,7 +499,7 @@ const validatePrompt = (item) => {
   border-radius: 8px;
   cursor: pointer;
   font-size: 18px;
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -520,7 +520,7 @@ const validatePrompt = (item) => {
 .preview-button .btn-icon {
   opacity: 1;
   transform: translateY(0);
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .preview-button .btn-text {
@@ -530,7 +530,7 @@ const validatePrompt = (item) => {
   letter-spacing: 0.5px;
   opacity: 0;
   transform: translateY(12px);
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .preview-button:hover .btn-icon {

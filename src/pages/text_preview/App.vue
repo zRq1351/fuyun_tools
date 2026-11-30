@@ -355,7 +355,7 @@ onBeforeUnmount(() => {
   background: var(--fy-bg-overlay);
   color: var(--fy-text-primary);
   cursor: grab;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.1s ease, color 0.1s ease;
 }
 
 .viewer-drag-icon:active {
@@ -377,7 +377,7 @@ onBeforeUnmount(() => {
   font-size: var(--fy-text-base);
   backdrop-filter: var(--fy-backdrop-blur-light);
   -webkit-backdrop-filter: var(--fy-backdrop-blur-light);
-  transition: all 0.15s ease;
+  transition: all 0.1s ease;
   user-select: none;
 }
 
@@ -469,7 +469,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease-out, border-radius 0.3s ease;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease-out, border-radius 0.22s ease;
   margin: 16px;
 }
 
@@ -527,7 +527,7 @@ button:focus-visible,
 }
 
 button, [role="button"] {
-  transition: transform 0.12s var(--fy-ease-out), filter 0.12s var(--fy-ease-out), opacity 0.15s var(--fy-ease-out);
+  transition: transform 0.1s var(--fy-ease-out), filter 0.1s var(--fy-ease-out), opacity 0.1s var(--fy-ease-out);
 }
 
 button:active:not(:disabled),

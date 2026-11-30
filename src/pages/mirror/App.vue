@@ -272,10 +272,31 @@
           {{ errorMsg }}
         </template>
         <template v-else>
-          <!-- 加载中：连接设备 → 等待首帧画面 -->
-          <div class="loading-ring" />
+          <!-- 未连接：静态引导；已连接但无帧：转圈等待 -->
+          <div
+            v-if="!connected"
+            class="placeholder-icon"
+          >
+            <svg viewBox="0 0 24 24"><rect
+              x="6.5"
+              y="2.5"
+              width="11"
+              height="19"
+              rx="2.5"
+            /><path d="M10.5 19h3" /></svg>
+          </div>
+          <div
+            v-else
+            class="loading-ring"
+          />
           <div class="loading-text">
-            {{ connected ? '正在等待手机画面…' : '正在连接设备…' }}
+            {{ connected ? '正在等待手机画面…' : '等待手机连接' }}
+          </div>
+          <div
+            v-if="!connected"
+            class="loading-hint"
+          >
+            在手机端打开「浮云工具 → 手机同步」，扫码或输入本机地址即可
           </div>
           <div
             v-if="connected && waitingLong"
@@ -1599,7 +1620,7 @@ window.addEventListener('pagehide', cleanup)
   border: 1px solid var(--btn-border);
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition: background 0.1s, color 0.15s, border-color 0.15s;
 }
 
 .btn svg {
@@ -1635,7 +1656,7 @@ window.addEventListener('pagehide', cleanup)
   right: 0;
   z-index: 10;
   transform: translateY(-110%);
-  transition: transform 0.2s ease;
+  transition: transform 0.16s ease;
 }
 
 .mirror-page.fullscreen.bar-show .toolbar {

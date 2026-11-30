@@ -598,7 +598,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   cursor: pointer;
   user-select: none;
-  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+  transition: opacity 0.16s, border-color 0.2s, transform 0.2s;
 }
 
 .category-box:hover {
@@ -642,7 +642,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   padding: 8px 12px;
   border-bottom: 1px solid var(--fy-border-light);
-  transition: background 0.15s;
+  transition: background 0.1s;
 }
 
 .category-header:hover {
@@ -677,7 +677,7 @@ onBeforeUnmount(() => {
   border-radius: 4px;
   cursor: pointer;
   color: var(--fy-text-muted);
-  transition: all 0.2s;
+  transition: all 0.16s;
   padding: 0;
 }
 
@@ -712,7 +712,7 @@ onBeforeUnmount(() => {
   gap: 4px;
   padding: 8px 4px;
   border-radius: 6px;
-  transition: all 0.15s;
+  transition: all 0.1s;
   user-select: none;
 }
 
@@ -732,7 +732,7 @@ onBeforeUnmount(() => {
 
 .app-item.sortable-app {
   cursor: grab;
-  transition: transform 0.2s ease;
+  transition: transform 0.16s ease;
 }
 
 .app-item.sortable-app:active {
@@ -871,7 +871,7 @@ onBeforeUnmount(() => {
   border-radius: 4px;
   cursor: pointer;
   color: var(--fy-text-muted);
-  transition: all 0.15s;
+  transition: all 0.1s;
 }
 
 .expand-close:hover {
@@ -1048,7 +1048,7 @@ onBeforeUnmount(() => {
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.2s;
+  transition: all 0.16s;
 }
 
 .dialog-btn.cancel {

@@ -624,7 +624,7 @@ html, body, #app {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 120ms ease-out, border-color 120ms ease-out;
+  transition: background 100ms ease-out, border-color 100ms ease-out;
 }
 
 .mini-icon:hover {
@@ -666,7 +666,7 @@ html, body, #app {
 }
 
 .pop-enter-active {
-  transition: opacity 120ms ease-out, transform 120ms ease-out;
+  transition: opacity 100ms ease-out, transform 100ms ease-out;
 }
 
 .pop-leave-active {
@@ -688,7 +688,7 @@ html, body, #app {
   border-radius: 6px;
   cursor: pointer;
   font-size: 16px;
-  transition: background 120ms ease-out, color 120ms ease-out;
+  transition: background 100ms ease-out, color 100ms ease-out;
   display: flex;
   align-items: center;
   justify-content: center;

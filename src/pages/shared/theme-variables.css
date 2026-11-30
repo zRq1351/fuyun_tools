@@ -47,9 +47,9 @@
     --fy-radius-full: 9999px;
 
     /* --- 过渡 --- */
-    --fy-duration-fast: 120ms;
-    --fy-duration-normal: 200ms;
-    --fy-duration-slow: 320ms;
+    --fy-duration-fast: 100ms;
+    --fy-duration-normal: 160ms;
+    --fy-duration-slow: 220ms;
     --fy-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --fy-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
     --fy-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -437,7 +437,7 @@ html.light,
 
     --fy-text-primary: #1A1A1C;
     --fy-text-secondary: #55555D;
-    --fy-text-muted: #8A8A93;
+    --fy-text-muted: #95959E;
     --fy-text-inverse: #FFFFFF;
     --fy-text-accent: #2C5BD6;
 
@@ -524,7 +524,7 @@ html.dark,
 
     --fy-text-primary: #ECECEF;
     --fy-text-secondary: #A8A8B1;
-    --fy-text-muted: #8A8A93;
+    --fy-text-muted: #95959E;
     --fy-text-inverse: #0D0D0F;
     --fy-text-accent: #8FA6FF;
 

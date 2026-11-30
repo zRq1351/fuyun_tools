@@ -224,22 +224,24 @@ const onWidgetToggle = async (val) => {
 .feature-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
 }
 
 .feature-item {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 12px;
-  background: var(--fy-bg-card);
-  border-radius: 8px;
-  border: 1px solid var(--fy-border-light);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--fy-border-light);
+}
+
+.feature-item:last-child {
+  border-bottom: none;
 }
 
 .feature-item .el-icon {
-  font-size: 24px;
-  color: var(--fy-accent);
+  font-size: 18px;
+  color: var(--fy-text-muted);
   margin-top: 2px;
 }
 

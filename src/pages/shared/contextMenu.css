@@ -53,7 +53,7 @@
     font-size: 12px;
     color: var(--fy-text-primary);
     cursor: pointer;
-    transition: background 0.15s, padding-left 0.15s;
+    transition: background 0.1s, padding-left 0.15s;
     user-select: none;
     min-height: 24px;
     flex-shrink: 0;

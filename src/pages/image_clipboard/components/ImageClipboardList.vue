@@ -590,7 +590,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   cursor: pointer;
   border-radius: var(--fy-radius-md);
   opacity: 0;
-  transition: opacity 0.2s ease, background 0.2s ease;
+  transition: opacity 0.16s ease, background 0.16s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -622,7 +622,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   transition: transform 0.4s var(--fy-ease-out),
               opacity 0.4s var(--fy-ease-out),
-              box-shadow 0.3s ease;
+              box-shadow 0.22s ease;
   overflow: hidden;
   contain: layout style paint;
   will-change: transform, opacity;
@@ -649,7 +649,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   font-family: var(--fy-font-mono);
   color: var(--fy-text-muted);
   opacity: 0.5;
-  transition: opacity 0.2s;
+  transition: opacity 0.16s;
 }
 
 .clipboard-item:hover .item-index,
@@ -664,7 +664,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   white-space: nowrap;
   flex: 1;
   min-width: 0;
-  transition: opacity 0.2s;
+  transition: opacity 0.16s;
 }
 
 .clipboard-item:hover .item-category,
@@ -674,7 +674,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
 
 .item-actions {
   display: flex; align-items: center; gap: 1px; flex-shrink: 0;
-  opacity: 0; transition: opacity 0.15s;
+  opacity: 0; transition: opacity 0.1s;
 }
 
 .clipboard-item:hover .item-actions,
@@ -685,7 +685,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   background: transparent; border: none;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; color: var(--fy-text-muted);
-  transition: all 0.15s ease;
+  transition: all 0.1s ease;
 }
 
 .action-btn:hover { background: var(--fy-bg-hover); color: var(--fy-text-primary); }

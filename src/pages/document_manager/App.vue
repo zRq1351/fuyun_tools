@@ -253,7 +253,7 @@
                 :placeholder="t('documentManager.allTypes')"
                 clearable
                 size="small"
-                style="width:100px;margin-left:8px"
+                style="width:108px"
                 @change="searchFiles"
               >
                 <el-option
@@ -351,6 +351,13 @@
               <p class="dm-empty-hint">
                 {{ t('documentManager.emptyHint') }}
               </p>
+              <el-button
+                class="dm-empty-action"
+                type="primary"
+                @click="showAddRoot = true"
+              >
+                {{ t('documentManager.addRootDir') }}
+              </el-button>
             </el-empty>
           </div>
           <div

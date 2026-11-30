@@ -131,7 +131,7 @@ watch(() => props.modelValue, (newVal) => {
   border-radius: 4px;
   cursor: pointer;
   color: var(--fy-text-muted);
-  transition: all 0.2s;
+  transition: all 0.16s;
 }
 
 .clear-button:hover {

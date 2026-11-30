@@ -656,7 +656,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   cursor: pointer;
   border-radius: var(--fy-radius-md);
   opacity: 0;
-  transition: opacity 0.2s ease, background 0.2s ease;
+  transition: opacity 0.16s ease, background 0.16s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -695,16 +695,16 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   transition: transform 0.4s var(--fy-ease-out),
               opacity 0.4s var(--fy-ease-out),
-              box-shadow 0.3s ease;
+              box-shadow 0.22s ease;
   overflow: hidden;
   contain: layout style paint;
   will-change: transform, opacity;
 }
 
 .clipboard-item.selected {
-  background: var(--fy-accent-bg);
+  background: var(--fy-bg-active);
   border-color: var(--fy-border-active);
-  box-shadow: 0 4px 28px color-mix(in srgb, var(--fy-accent) 20%, transparent), 0 8px 32px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 .clipboard-item.pinned {
@@ -712,7 +712,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
 }
 
 .clipboard-item:hover {
-  box-shadow: 0 4px 24px color-mix(in srgb, var(--fy-accent) 15%, transparent), 0 8px 32px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .item-header {
@@ -728,13 +728,13 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   font-family: var(--fy-font-mono);
   color: var(--fy-text-muted);
   opacity: 0.8;
-  transition: opacity 0.2s;
+  transition: opacity 0.16s;
 }
 
 .clipboard-item:hover .item-index,
 .clipboard-item.selected .item-index {
   opacity: 1;
-  color: var(--fy-accent);
+  color: var(--fy-text-secondary);
 }
 
 .item-category {
@@ -746,7 +746,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   white-space: nowrap;
   flex: 1;
   min-width: 0;
-  transition: opacity 0.2s;
+  transition: opacity 0.16s;
 }
 
 .clipboard-item:hover .item-category,
@@ -768,7 +768,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   gap: 1px;
   flex-shrink: 0;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity 0.1s;
 }
 
 .clipboard-item:hover .item-actions,
@@ -791,7 +791,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   justify-content: center;
   cursor: pointer;
   color: var(--fy-text-muted);
-  transition: all 0.15s ease;
+  transition: all 0.1s ease;
 }
 
 .action-btn:hover {
@@ -836,8 +836,8 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
 }
 
 .snippet-hit {
-  background: var(--fy-accent-bg);
-  color: var(--fy-accent);
+  background: var(--fy-bg-active);
+  color: var(--fy-text-primary);
   border-radius: 2px;
   padding: 0 2px;
 }

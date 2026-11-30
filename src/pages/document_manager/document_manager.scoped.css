@@ -483,10 +483,18 @@
   color: var(--fy-text-muted)
 }
 
+.dm-empty-action {
+  margin-top: 14px
+}
+
 .dm-empty-hint {
   margin: 4px 0 0;
   font-size: 12px;
   color: var(--fy-text-muted)
+}
+
+.dm-empty-action {
+  margin-top: 14px
 }
 
 .dm-empty :deep(.el-empty__image) {
@@ -504,10 +512,18 @@
   color: var(--fy-text-muted)
 }
 
+.dm-empty-action {
+  margin-top: 14px
+}
+
 .dm-empty-hint {
   margin: 4px 0 0;
   font-size: 12px;
   color: var(--fy-text-muted)
+}
+
+.dm-empty-action {
+  margin-top: 14px
 }
 
 .dm-file-grid {
@@ -945,4 +961,12 @@
   display: flex;
   justify-content: flex-start;
   padding-top: 4px;
+}
+
+/* 窄窗口：操作按钮自成一行并右对齐，避免「扫描文件夹」被挤到孤行 */
+@media (max-width: 1180px) {
+  .dm-toolbar-actions {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
 }

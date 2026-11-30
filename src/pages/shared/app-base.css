@@ -440,3 +440,22 @@ body {
 .el-divider {
   border-color: var(--fy-border-light);
 }
+
+/* =========================================================================
+   键盘焦点环：全局统一（只在键盘导航时出现，鼠标点击不显示）
+   ========================================================================= */
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible,
+[tabindex]:not([tabindex='-1']):focus-visible {
+  outline: 1.5px solid var(--fy-accent);
+  outline-offset: 2px;
+}
+
+.el-button:focus-visible,
+.el-switch:focus-visible,
+.el-checkbox__input:focus-visible + .el-checkbox__inner,
+.el-radio__input:focus-visible + .el-radio__inner {
+  outline: 1.5px solid var(--fy-accent);
+  outline-offset: 2px;
+}

@@ -509,7 +509,7 @@ onBeforeUnmount(() => {
 
 .app-group {
   margin-bottom: 4px;
-  transition: margin-bottom 0.3s ease;
+  transition: margin-bottom 0.22s ease;
 }
 
 .app-group.collapsed {
@@ -543,7 +543,7 @@ onBeforeUnmount(() => {
 }
 
 .collapse-icon {
-  transition: transform 0.2s ease;
+  transition: transform 0.16s ease;
 }
 
 .collapse-icon.collapsed {
@@ -552,7 +552,7 @@ onBeforeUnmount(() => {
 
 .section-content {
   overflow: hidden;
-  transition: max-height 0.3s ease;
+  transition: max-height 0.22s ease;
 }
 
 .group-count {
@@ -569,7 +569,7 @@ onBeforeUnmount(() => {
   gap: 12px;
   padding: 8px 16px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.1s;
   user-select: none;
 }
 
@@ -840,7 +840,7 @@ onBeforeUnmount(() => {
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.2s;
+  transition: all 0.16s;
 }
 
 .dialog-btn.cancel {

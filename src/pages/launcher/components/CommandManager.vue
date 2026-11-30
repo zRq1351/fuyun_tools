@@ -350,7 +350,7 @@ const confirmEdit = async () => {
   border-radius: 6px;
   cursor: pointer;
   color: var(--fy-text-muted);
-  transition: all 0.2s;
+  transition: all 0.16s;
 }
 
 .close-btn:hover {
@@ -406,7 +406,7 @@ const confirmEdit = async () => {
   border: 1px solid var(--fy-border-light);
   border-radius: 8px;
   margin-bottom: 8px;
-  transition: all 0.2s;
+  transition: all 0.16s;
 }
 
 .command-item:hover {
@@ -477,7 +477,7 @@ const confirmEdit = async () => {
   right: 0;
   bottom: 0;
   background-color: var(--fy-border);
-  transition: 0.3s;
+  transition: 0.22s;
   border-radius: 20px;
 }
 
@@ -489,7 +489,7 @@ const confirmEdit = async () => {
   left: 2px;
   bottom: 2px;
   background-color: var(--fy-text-primary);
-  transition: 0.3s;
+  transition: 0.22s;
   border-radius: 50%;
 }
 
@@ -512,7 +512,7 @@ input:checked + .slider:before {
   border-radius: 4px;
   cursor: pointer;
   color: var(--fy-text-muted);
-  transition: all 0.2s;
+  transition: all 0.16s;
 }
 
 .action-btn.delete:hover {
@@ -635,7 +635,7 @@ input:checked + .slider:before {
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.2s;
+  transition: all 0.16s;
 }
 
 .edit-dialog .dialog-btn.cancel {

@@ -401,7 +401,7 @@ onUnmounted(() => {
   pointer-events: none;
   backdrop-filter: var(--fy-backdrop-blur-light);
   box-shadow: var(--fy-shadow);
-  transition: opacity 0.3s;
+  transition: opacity 0.22s;
 }
 .ocr-toast-error {
   background: var(--fy-danger);
@@ -445,7 +445,7 @@ button:focus-visible,
 }
 
 button, [role="button"] {
-  transition: transform 0.12s var(--fy-ease-out), filter 0.12s var(--fy-ease-out), opacity 0.15s var(--fy-ease-out);
+  transition: transform 0.1s var(--fy-ease-out), filter 0.1s var(--fy-ease-out), opacity 0.1s var(--fy-ease-out);
 }
 
 button:active:not(:disabled),
