@@ -43,7 +43,7 @@
       <div
         v-if="hasSelection || state === 'selecting' || state === 'idle'"
         ref="cutoutRef"
-        :class="{ 'is-active': state === 'selected', 'longshot-running': longshotOverlayOnly, 'picker-active': currentTool === 'picker' }"
+        :class="{ 'is-active': state === 'selected', 'longshot-running': longshotOverlayOnly, 'picker-active': currentTool === 'picker', 'is-empty': !hasSelection }"
         class="cutout"
       >
         <div

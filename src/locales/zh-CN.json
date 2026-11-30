@@ -846,7 +846,8 @@
     "longshotResumeHint": "已恢复滚动采样...",
     "longshotNoResult": "未获取到长截图结果",
     "longshotStatusFailed": "长截图状态获取失败",
-    "dragToolbar": "拖动工具栏"
+    "dragToolbar": "拖动工具栏",
+    "captureHint": "拖动选择区域 · 单击选择窗口 · Esc 退出"
   },
   "longshot": {
     "continue": "继续",

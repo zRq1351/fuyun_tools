@@ -846,7 +846,8 @@
     "longshotResumeHint": "Scroll sampling resumed...",
     "longshotNoResult": "No longshot result obtained",
     "longshotStatusFailed": "Failed to get longshot status",
-    "dragToolbar": "Drag toolbar"
+    "dragToolbar": "Drag toolbar",
+    "captureHint": "Drag to select · Click a window · Esc to exit"
   },
   "longshot": {
     "continue": "Continue",
