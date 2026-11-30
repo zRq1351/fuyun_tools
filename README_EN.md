@@ -8,7 +8,7 @@
 
 A keyboard-first Windows productivity hub: clipboard, AI selection, screenshot OCR, screen recording, phone mirroring, app launcher, and document management — always one shortcut deep.
 
-![Version](https://img.shields.io/badge/version-0.8.58-blue?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.8.59-blue?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%20%2F%2011-0078D6?style=flat-square&logo=windows)
 ![License](https://img.shields.io/badge/license-GPL--2.0-green?style=flat-square)
 ![Tauri](https://img.shields.io/badge/Tauri-2.x-FFC131?style=flat-square&logo=tauri)
@@ -20,6 +20,13 @@ A keyboard-first Windows productivity hub: clipboard, AI selection, screenshot O
 </div>
 
 ---
+
+## Fixed and polished in 0.8.59
+
+- **Long screenshot no longer gets stuck**: leaving capture mode without pressing Finish used to block every later attempt; the session is now reclaimed on exit
+- **Screenshot editor**: smoother brush/stroke rendering, a lighter initial mask, and a draggable toolbar that wraps on narrow screens
+- **Global polish**: removed the last colored glows and blue bars, unified motion to 100/160/220ms and keyboard focus rings, raised dark-mode secondary text contrast to 4.6:1
+- **Empty states now offer a next step**: add a folder straight from the document manager, and the mirror window explains how to connect
 
 ## New in 0.8.58: a unified interface
 

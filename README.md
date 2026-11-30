@@ -8,7 +8,7 @@
 
 把剪贴板、AI 划词、截图 OCR、屏幕录制、手机投屏、应用启动与文档管理，收进同一套常驻系统托盘的工作流。
 
-![Version](https://img.shields.io/badge/version-0.8.58-blue?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.8.59-blue?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%20%2F%2011-0078D6?style=flat-square&logo=windows)
 ![License](https://img.shields.io/badge/license-GPL--2.0-green?style=flat-square)
 ![Tauri](https://img.shields.io/badge/Tauri-2.x-FFC131?style=flat-square&logo=tauri)
@@ -20,6 +20,13 @@
 </div>
 
 ---
+
+## 0.8.59 修复与打磨
+
+- **长截图不再被占用**：没点「完成」就退出截图模式，以前会一直提示「已有会话正在运行」，现在退出即回收
+- **截图编辑器**：画笔/直线/圆不再锯齿；初始不再整屏压暗；工具栏可拖动、窄屏自动换行
+- **全站收口**：去掉最后的彩色光晕与蓝竖条，动效统一 100/160/220ms，键盘焦点环统一，深色次要文字对比度提升到 4.6:1
+- **空态给出下一步**：文档管理可直接添加目录，投屏未连接时显示连接指引
 
 ## 0.8.58 全新界面
 
