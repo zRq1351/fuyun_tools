@@ -4,15 +4,15 @@
 
 # fuyun_tools
 
-**一套快捷键，重塑桌面效率**
+**把 Windows 变成一台键盘优先的效率机器**
 
-把剪贴板、AI 划词、截图 OCR、屏幕录制、手机投屏、应用启动与文档管理，收进同一套常驻系统托盘的工作流。
+七个高频动作，一套快捷键，一个 30 MB 的托盘应用。**纯本地、纯键盘、纯原生。**
 
-![Version](https://img.shields.io/badge/version-0.8.59-blue?style=flat-square)
+[![Release](https://img.shields.io/github/v/release/zRq1351/fuyun_tools?style=flat-square&color=2f6fed)](https://github.com/zRq1351/fuyun_tools/releases)
+[![Downloads](https://img.shields.io/github/downloads/zRq1351/fuyun_tools/total?style=flat-square&color=16a34a)](https://github.com/zRq1351/fuyun_tools/releases)
 ![Platform](https://img.shields.io/badge/platform-Windows_10%20%2F%2011-0078D6?style=flat-square&logo=windows)
 ![License](https://img.shields.io/badge/license-GPL--2.0-green?style=flat-square)
 ![Tauri](https://img.shields.io/badge/Tauri-2.x-FFC131?style=flat-square&logo=tauri)
-![Vue](https://img.shields.io/badge/Vue-3.x-4FC08D?style=flat-square&logo=vue.js)
 ![Rust](https://img.shields.io/badge/Rust-native-CE422B?style=flat-square&logo=rust)
 
 [English](README_EN.md) · [Releases](https://github.com/zRq1351/fuyun_tools/releases) · [Gitee 镜像](https://gitee.com/zrq1351/fuyun_tools)
@@ -21,53 +21,32 @@
 
 ---
 
-## 0.8.59 修复与打磨
+## 一句话
 
-- **长截图不再被占用**：没点「完成」就退出截图模式，以前会一直提示「已有会话正在运行」，现在退出即回收
-- **截图编辑器**：画笔/直线/圆不再锯齿；初始不再整屏压暗；工具栏可拖动、窄屏自动换行
-- **全站收口**：去掉最后的彩色光晕与蓝竖条，动效统一 100/160/220ms，键盘焦点环统一，深色次要文字对比度提升到 4.6:1
-- **空态给出下一步**：文档管理可直接添加目录，投屏未连接时显示连接指引
+**Windows 上缺失的那块拼图。**
 
-## 0.8.58 全新界面
+> 复制过的东西半小时后就翻不到；截完图还要开三个软件才能标注；手机投屏要先装 scrcpy、配 adb、找驱动……
+>
+> fuyun_tools 把这些动作压进**一个常驻托盘的 30 MB 应用**里：没有账号、没有云同步、没有订阅，所有数据只写在你自己的磁盘上。
 
-这一版把散落在各个窗口里的界面收进了同一套视觉语言：**中性灰阶底、1px 发丝线分层、墨色主按钮**，去掉毛玻璃、渐变与弹跳动效。不再有"每个窗口一个样"的割裂感。
+<img src="docs/screenshots/settings.png" alt="设置中心" width="860" />
 
-<img src="docs/screenshots/0.8.58-settings.png" alt="0.8.58 设置中心" width="880" />
+<p align="center"><sub>设置中心 · 三栏结构，所有能力一屏可达</sub></p>
 
-**设置中心**
+## 为什么值得一颗 Star
 
-- 三栏结构：左侧分组导航（常用 / 采集 / 系统）、中间设置项、右侧本页说明
-- 设置项改为行式排布：标签在左、控件右对齐，说明文字回到标签下方，扫读时视线只走一列
-- 控件规格统一：按钮 28px、输入 30px、开关 34×18、圆角 6~8px；主按钮改墨色，品牌蓝只留给开关与焦点
+| 你现在的样子 | 装上之后 |
+|---|---|
+| 复制了重要内容，回头翻不到 | <kbd>Ctrl+Shift+Z</kbd> 调历史，输入关键词直接搜；**三层去重**把碎片自动合并成完整文本 |
+| 看英文段落：复制 → 浏览器 → 翻译 → 复制回来 | 选中即出工具栏，<kbd>T</kbd> 翻译、<kbd>E</kbd> 解释，流式结果**一键回写原处** |
+| 截图 → 画图标注 → 再截图 → 再 OCR | 一条链路：**选区 → 标注 → 长截图 → OCR → 贴图**，全程不离开键盘 |
+| 投屏要装 scrcpy + 配 adb + 找驱动 | 设置里打开「手机同步」，USB / WiFi 直连，**反向控制 + 息屏投屏** |
+| 桌面被几十个快捷方式淹没 | <kbd>Alt+Q</kbd> 全盘模糊搜索，回车即开；支持自定义命令 |
+| 资料散落在十几个文件夹 | <kbd>Ctrl+Shift+D</kbd> 建索引，FTS5 全文检索 + 标签治理 |
 
-**其他窗口同步收口**
+## 能力全景
 
-| 窗口 | 变化 |
-|------|------|
-| 剪贴板 / 图片剪贴板 | 类目筛选改分段式，选中为墨色；底部状态文字去蓝 |
-| 截图编辑器 | 工具栏按钮 28px、选中墨色，去掉缩放缓动与毛玻璃浮层 |
-| 录屏工具栏 | 停止按钮改「中性圆 + 红方块」，悬浮胶囊不再是彩色圆球 |
-| 划词工具栏 | 去掉毛玻璃与四种彩色动作按钮，悬停改为图标上移、文字淡入 |
-| 手机投屏 | 自有深蓝调色板并入统一色板，图标按钮改幽灵样式、去发光 |
-| 启动器 | 无边框搜索栏 + 发丝线分隔，命令面板式排版 |
-| 文档管理 | 侧栏改分组列表、页签分段化、空状态去掉 3D 插图 |
-
-**同版本一并修复**
-
-- 开关功能后有概率跳到别的主题（跨窗口主题竞态）
-- 覆盖安装报 `AdbWinApi.dll` 占用：退出应用与安装前都会清理 adb 守护进程
-- 录屏工具栏唤不出 / 快捷键按住后闪现即消失
-- 设置页「手机同步」整页变暗无法点击
-
-> 完整变更见 [Release v0.8.58](https://github.com/zRq1351/fuyun_tools/releases/tag/v0.8.58)。
-
----
-
-## 产品定位
-
-**fuyun_tools** 不是功能堆砌的工具箱，而是为 Windows 打造的**键盘优先效率中枢**：
-
-| 能力 | 入口 | 一句话 |
+| 能力 | 入口 | 关键词 |
 |------|------|--------|
 | 文字剪贴板 | <kbd>Ctrl+Shift+Z</kbd> | 多层去重 · 分类置顶 · AI 解释翻译 |
 | 图片剪贴板 | <kbd>Ctrl+Shift+X</kbd> | 异步缩略图 · 配额保护 · 批量导入 |
@@ -181,6 +160,21 @@
 
 ---
 
+## 适合谁
+
+**很适合**
+- 键盘流用户：能不摸鼠标就不摸
+- 开发者 / 写作者：经常复制代码、查文档、写长文
+- 需要频繁截图标注、长截图、OCR 的人
+- 想用安卓投屏但不想折腾 scrcpy / adb 的人
+
+**可能不适合**
+- macOS / Linux 用户（目前只做 Windows 10 / 11）
+- 需要多人协作、云端同步的团队场景
+- 想要「一键 AI 全家桶」的用户——这里只有你按下去的那一刻才调用 AI
+
+---
+
 ## 快速开始
 
 1. 从 [Releases](https://github.com/zRq1351/fuyun_tools/releases) 下载 `.exe` 安装
@@ -271,6 +265,21 @@ USB / WiFi 基础投屏要求 Android 7+；「独立投屏」（虚拟显示器�
 <summary><b>如何迁移数据？</b></summary>
 旧机「设置 → 备份与恢复 → 立即备份」导出 <code>.fytbk.zip</code>，新机恢复导入即可。
 </details>
+
+---
+
+---
+
+<div align="center">
+
+### 如果它帮你省下过一次「翻聊天记录找复制内容」
+
+**就值得一颗 ⭐**
+
+[![Star](https://img.shields.io/badge/⭐_Star_this_repo-2f6fed?style=for-the-badge&logo=github)](https://github.com/zRq1351/fuyun_tools/stargazers)
+[![Issue](https://img.shields.io/badge/提个_Issue-6b7280?style=for-the-badge&logo=github)](https://github.com/zRq1351/fuyun_tools/issues)
+
+</div>
 
 ---
 
