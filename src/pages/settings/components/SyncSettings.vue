@@ -3,7 +3,6 @@
     <!-- 手机连接总开关（通道管理）：控制同步服务与通道面板，不改变设备授权 -->
     <div class="module-toggle">
       <div class="module-toggle-text">
-        <h4>{{ $t('settings.sync.moduleTitle') }}</h4>
         <p>{{ $t('settings.sync.moduleHint') }}</p>
       </div>
       <el-switch
@@ -69,10 +68,10 @@
           <div class="cap-row">
             <el-tag
               size="small"
-              :type="status.running ? 'success' : 'info'"
+              type="info"
               effect="plain"
             >
-              连接服务 · {{ status.running ? '运行中' : '已停止' }}
+              剪贴板互通 · 见投屏窗口
             </el-tag>
             <el-tag
               size="small"
@@ -168,8 +167,8 @@
       </div>
 
       <p class="auth-note">
-        一次扫码完成授权；之后在手机 App「设备能力」里分别开启
-        <b>连接服务</b> 与 <b>投屏</b> 互相独立；剪贴板互通已并入投屏。
+        一次扫码完成设备授权；在手机 App「设备能力」里打开 <b>投屏</b> 开关即可开始投屏，
+        文本剪贴板互通请在投屏窗口工具栏开启。
       </p>
     </div>
 
