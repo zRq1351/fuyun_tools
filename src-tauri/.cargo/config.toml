@@ -1,0 +1,6 @@
+# 用 LLVM 自带的 lld-link 替代 MSVC link.exe：
+# 本工程单个二进制链接了 tauri/opencv/ocr 等大量静态库，link.exe 链接阶段
+# 往往要 2~3 分钟，lld-link 通常 20~40 秒。
+# 路径与 env.bat / CI（winget 装的 LLVM）一致；换机器只需改这一行。
+[target.x86_64-pc-windows-msvc]
+linker = "C:/Program Files/LLVM/bin/lld-link.exe"
