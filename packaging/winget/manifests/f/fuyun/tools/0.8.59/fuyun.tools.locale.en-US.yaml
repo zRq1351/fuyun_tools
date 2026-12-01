@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.10.0.schema.json
+PackageIdentifier: fuyun.tools
+PackageVersion: 0.8.59
+PackageLocale: en-US
+Publisher: fuyun
+PublisherUrl: https://github.com/zRq1351
+PublisherSupportUrl: https://github.com/zRq1351/fuyun_tools/issues
+Author: zRq1351
+PackageName: fuyun_tools
+PackageUrl: https://github.com/zRq1351/fuyun_tools
+License: GPL-2.0
+LicenseUrl: https://github.com/zRq1351/fuyun_tools/blob/master/LICENSE
+Copyright: Copyright (c) 2026 fuyun
+ShortDescription: "A keyboard-first Windows productivity hub: clipboard, AI selection, screenshot OCR, recording, mirroring, launcher and documents"
+Description: |-
+  fuyun_tools packs seven high-frequency desktop actions into one tray app, all reachable by keyboard:
+
+  - Text clipboard: layered dedupe, pinning, AI explain and translate
+  - Image clipboard: async thumbnails, quota protection, batch import
+  - Screenshot and OCR: region / long capture, full annotation, dual offline OCR engines
+  - Screen recording: WGC + WASAPI, multi-monitor, floating capsule
+  - Phone mirroring: USB or WiFi, reverse control, app mirroring, screen-off mirroring
+  - App launcher: full-disk scan, fuzzy search, custom commands
+  - Document manager: index / repository modes, FTS5 full-text search, tag governance
+
+  Design rules: features are opt-in and off by default, all data stays local, shortcuts are rebindable.
+Tags:
+- clipboard
+- screenshot
+- ocr
+- screen-recorder
+- productivity
+- launcher
+- file-search
+- screen-mirroring
+- tauri
+ReleaseNotesUrl: https://github.com/zRq1351/fuyun_tools/releases/tag/v0.8.59
+ManifestType: locale
+ManifestVersion: 1.10.0
