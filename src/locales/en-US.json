@@ -102,7 +102,7 @@
       "backup": "Backup",
       "backupDesc": "Export backup packages, restore preview & auto-backup config",
       "sync": "Phone Link",
-      "syncDesc": "Manage clipboard sync and mirroring channels",
+      "syncDesc": "Pair a phone, authorize mirroring, and enable clipboard sync inside the mirror window",
       "developer": "Developer",
       "developerDesc": "Debug info & storage usage monitoring",
       "about": "About",
@@ -363,7 +363,7 @@
     "sync": {
       "title": "Phone Link",
       "enable": "Start Sync Service",
-      "enableHint": "Once started, your phone and PC can sync clipboard content over the same LAN",
+      "enableHint": "Once running, your phone can discover this PC on the same network, pair, and authorize mirroring",
       "disable": "Stop Sync Service",
       "running": "Sync service running",
       "stopped": "Sync service stopped",
@@ -392,10 +392,10 @@
       "expiresIn": "Expires in {secs}s",
       "codeExpired": "Pairing code expired, please regenerate",
       "moduleTitle": "Phone Link",
-      "moduleHint": "Channel management: clipboard sync over Wi-Fi (app required), mirroring over USB / wireless debugging (no app needed). Turning it off stops the sync service and collapses these channel settings; existing mirror sessions keep running.",
-      "moduleDisabledHint": "Phone Link is off. Turn the switch above on to manage clipboard sync and mirroring channels.",
+      "moduleHint": "Channel management: the connection service handles pairing and mirroring authorization; clipboard sync lives in the mirror window. Turning it off stops the service and collapses these settings; existing mirror sessions keep running.",
+      "moduleDisabledHint": "Phone link is off. Turn it on to pair a phone and start mirroring.",
       "mirrorTitle": "Phone mirroring",
-      "syncTitle": "Clipboard sync"
+      "syncTitle": "Connection service"
     },
     "about": {
       "checkUpdate": "Check for Updates",

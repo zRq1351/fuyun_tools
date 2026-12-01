@@ -102,7 +102,7 @@
       "backup": "数据备份",
       "backupDesc": "导出备份包、恢复预览与自动备份配置",
       "sync": "手机连接",
-      "syncDesc": "管理剪贴板同步与投屏两条通道",
+      "syncDesc": "配对手机、授权投屏，并在投屏窗口启用剪贴板互通",
       "developer": "开发者",
       "developerDesc": "开发调试信息与存储占用监控",
       "about": "关于",
@@ -363,7 +363,7 @@
     "sync": {
       "title": "手机连接",
       "enable": "启动同步服务",
-      "enableHint": "启动后，手机与电脑可在同一局域网下互相同步剪贴板内容",
+      "enableHint": "启动后，手机可在同一局域网发现本机，完成配对并授权投屏",
       "disable": "停止同步服务",
       "running": "同步服务运行中",
       "stopped": "同步服务已停止",
@@ -392,10 +392,10 @@
       "expiresIn": "{secs} 秒后过期",
       "codeExpired": "配对码已过期，请重新生成",
       "moduleTitle": "手机连接",
-      "moduleHint": "通道管理：剪贴板同步走 Wi-Fi（需手机 App），投屏走 USB / 无线调试（无需 App）。关闭将停止同步服务并收起本页通道设置，已建立的投屏会话不受影响。",
-      "moduleDisabledHint": "手机连接已关闭。打开上方开关即可管理剪贴板同步与投屏通道。",
+      "moduleHint": "通道管理：连接服务负责手机配对与投屏授权；剪贴板互通只在投屏窗口内启用。关闭将停止连接服务并收起本页设置，已建立的投屏会话不受影响。",
+      "moduleDisabledHint": "手机连接已关闭。打开上方开关即可配对手机并开启投屏。",
       "mirrorTitle": "手机投屏",
-      "syncTitle": "剪贴板同步"
+      "syncTitle": "连接服务"
     },
     "about": {
       "checkUpdate": "检查更新",
