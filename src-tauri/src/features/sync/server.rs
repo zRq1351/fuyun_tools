@@ -461,7 +461,7 @@ impl Drop for SyncClipboardWriteGuard<'_> {
 ///
 /// 指纹丢弃的同时必须显式入库：用户期望手机发来的文字出现在电脑端的
 /// 文字剪贴板卡片里（可信手再取用），只是不能再广播回手机。
-fn write_clipboard_text(
+pub(crate) fn write_clipboard_text(
     app: &AppHandle,
     app_state: &Arc<Mutex<SharedAppState>>,
     text: &str,

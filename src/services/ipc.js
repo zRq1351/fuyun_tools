@@ -176,6 +176,7 @@ export const IPC_COMMANDS = {
     MIRROR_STOP: 'mirror_stop',
     MIRROR_STATUS: 'mirror_status',
     MIRROR_PUSH_FILE: 'mirror_push_file',
+    MIRROR_CLIPBOARD_WRITE: 'mirror_clipboard_write',
     MIRROR_EXPORT_RECENT: 'mirror_export_recent',
     MIRROR_LIST_PHONE_FILES: 'mirror_list_phone_files',
     MIRROR_LIST_APPS: 'mirror_list_apps',

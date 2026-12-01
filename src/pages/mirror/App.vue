@@ -135,6 +135,21 @@
           </button>
           <button
             class="btn"
+            :class="{ active: clipboardSync }"
+            :disabled="!connected"
+            :title="clipboardSync ? '剪贴板双向同步已开启：手机复制 → 电脑，电脑复制 → 手机；点击关闭' : '剪贴板双向同步已关闭；点击开启'"
+            @click="toggleClipboardSync"
+          >
+            <svg viewBox="0 0 24 24"><rect
+              x="8"
+              y="3.5"
+              width="11"
+              height="14"
+              rx="2"
+            /><path d="M5 6.5v12a2 2 0 0 0 2 2h9" /></svg>
+          </button>
+          <button
+            class="btn"
             :disabled="!connected"
             title="导出手机最近文件/图片到电脑"
             @click="onExport"
@@ -410,6 +425,48 @@ const stageRef = ref(null)
 const canvasRef = ref(null)
 const kbdRef = ref(null)
 const connected = ref(false)
+
+// ---- 剪贴板双向同步 ----
+// 手机 → 电脑：走 mirror_clipboard_write（复用同步模块的写入守卫与入库逻辑）
+// 电脑 → 手机：轮询本机剪贴板，走 set-clipboard 控制帧
+// 回环抑制：syncToken 记录最近一次同步过的文本，两个方向都先和它比对
+const clipboardSync = ref(localStorage.getItem('fuyun-mirror-clipboard-sync') !== '0')
+let syncToken = ''
+let clipPollTimer = null
+let clipPolling = false
+
+function toggleClipboardSync() {
+  clipboardSync.value = !clipboardSync.value
+  localStorage.setItem('fuyun-mirror-clipboard-sync', clipboardSync.value ? '1' : '0')
+  if (clipboardSync.value) syncToken = ''
+  showToast(clipboardSync.value ? '剪贴板同步已开启' : '剪贴板同步已关闭', 1800)
+  syncPollSchedule()
+}
+
+async function pollClipboardToPhone() {
+  if (!connected.value || !clipboardSync.value || clipPolling) return
+  clipPolling = true
+  try {
+    const text = await invoke(IPC_COMMANDS.CLIPBOARD_READ_TEXT).catch(() => '')
+    if (!text || text === syncToken || text.length > 200000) return
+    syncToken = text
+    sendControl({ kind: 'set-clipboard', paste: false, sequence: Date.now(), text })
+    showToast('已同步到手机剪贴板', 1200)
+  } finally {
+    clipPolling = false
+  }
+}
+
+function syncPollSchedule() {
+  if (clipPollTimer) {
+    clearInterval(clipPollTimer)
+    clipPollTimer = null
+  }
+  if (connected.value && clipboardSync.value) {
+    clipPollTimer = setInterval(pollClipboardToPhone, 1200)
+  }
+}
+
 const errorMsg = ref('')
 // 首帧是否已绘制：未就绪时显示加载态，避免黑屏被误认为失败
 const frameReady = ref(false)
@@ -1136,12 +1193,21 @@ function handleText(text) {
         }
       }
       break
-    case 'clipboard':
-      // 优先消费粘贴队列的写入确认；非队列触发的回显 = 手机端复制 → 提示
-      if (!onClipboardEcho(String(msg.text || '')) && msg.text) {
-        showToast(`手机剪贴板：${String(msg.text).slice(0, 40)}`, 2500)
+    case 'clipboard': {
+      // 优先消费粘贴队列的写入确认；非队列触发的回显 = 手机端复制
+      const deviceText = String(msg.text || '')
+      if (!onClipboardEcho(deviceText) && deviceText) {
+        if (clipboardSync.value && deviceText !== syncToken) {
+          syncToken = deviceText
+          invoke(IPC_COMMANDS.MIRROR_CLIPBOARD_WRITE, {text: deviceText})
+            .then(() => showToast('已从手机同步到电脑剪贴板', 1600))
+            .catch(() => showToast(`手机剪贴板：${deviceText.slice(0, 40)}`, 2500))
+        } else if (!clipboardSync.value) {
+          showToast(`手机剪贴板：${deviceText.slice(0, 40)}`, 2500)
+        }
       }
       break
+    }
     default:
       break
   }
@@ -1313,6 +1379,7 @@ function connectWebSocket(port) {
   ws.binaryType = 'arraybuffer'
   ws.onopen = () => {
     connected.value = true
+    syncPollSchedule()
     errorMsg.value = ''
     frameReady.value = false
     waitingLong.value = false
@@ -1333,6 +1400,7 @@ function connectWebSocket(port) {
   }
   ws.onclose = () => {
     connected.value = false
+    syncPollSchedule()
     frameReady.value = false
     waitingLong.value = false
     if (frameWaitTimer) { clearTimeout(frameWaitTimer); frameWaitTimer = null }
@@ -1388,6 +1456,7 @@ onUnmounted(cleanup)
 /** 窗口关闭（beforeunload/pagehide 不一定走 Vue 卸载）时也执行一次清理 */
 function cleanup() {
   stopped = true
+  if (clipPollTimer) { clearInterval(clipPollTimer); clipPollTimer = null }
   if (watchdogTimer) { clearInterval(watchdogTimer); watchdogTimer = null }
   if (frameWaitTimer) { clearTimeout(frameWaitTimer); frameWaitTimer = null }
   if (pasteWatch) { clearTimeout(pasteWatch); pasteWatch = null }

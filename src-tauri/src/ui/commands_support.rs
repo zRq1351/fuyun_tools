@@ -1,4 +1,4 @@
-//! 支持类命令：前端错误上报、日志导出。
+//! 支持类命令：前端错误上报、日志导出、投屏剪贴板写入。
 
 use std::fs;
 use std::io::Write;
@@ -8,7 +8,10 @@ use tauri::{AppHandle, Manager};
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipWriter};
 
+use crate::core::app_state::AppState as SharedAppState;
+use crate::sync::Mutex;
 use crate::utils::utils_helpers::get_logs_dir_path;
+use std::sync::Arc;
 
 /// 前端运行时错误统一落到应用日志里，便于用户反馈时导出。
 #[tauri::command]
@@ -196,4 +199,15 @@ mod tests {
         assert!(summary.contains("文件数: 1"));
         assert!(summary.contains("不含剪贴板内容"));
     }
+}
+
+/// 把手机剪贴板文本写入本机：复用手机同步的写入路径，
+/// 带 SyncClipboardWrite 活动守卫与自写入指纹，并补进文字剪贴板历史。
+#[tauri::command]
+pub async fn mirror_clipboard_write(text: String, app: AppHandle) -> Result<(), String> {
+    if text.trim().is_empty() {
+        return Ok(());
+    }
+    let state = app.state::<Arc<Mutex<SharedAppState>>>().inner().clone();
+    crate::features::sync::server::write_clipboard_text(&app, &state, &text)
 }
