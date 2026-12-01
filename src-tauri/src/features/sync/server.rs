@@ -27,6 +27,8 @@ use tauri_plugin_clipboard_manager::ClipboardExt;
 struct ServerState {
     sync: Arc<SyncState>,
     app: AppHandle,
+    /// 剪贴板同步下线后不再使用；保留字段以免改动构造处
+    #[allow(dead_code)]
     app_state: Arc<Mutex<SharedAppState>>,
 }
 
@@ -101,20 +103,6 @@ struct PairRequest {
     /// 手机端上报的设备名（如 "Xiaomi 14"），用于设置页展示已配对设备
     #[serde(default)]
     device_name: Option<String>,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct ClipRequest {
-    #[serde(flatten)]
-    kind: ClipKind,
-}
-
-#[derive(Deserialize)]
-#[serde(tag = "kind", rename_all = "camelCase")]
-enum ClipKind {
-    Text { text: String },
-    Image { image_base64: String },
 }
 
 #[derive(Deserialize)]
@@ -202,33 +190,16 @@ async fn status(State(s): State<ServerState>) -> Json<serde_json::Value> {
     }))
 }
 
-/// 手机 → PC：写入 PC 剪贴板
+/// 手机 → PC：剪贴板同步已下线（保留路由返回 410，老版本手机端不会 404 弹窗）
 async fn push_clip(
     State(s): State<ServerState>,
     headers: HeaderMap,
-    Json(req): Json<ClipRequest>,
+    _body: axum::body::Bytes,
 ) -> ApiResult<Json<serde_json::Value>> {
     let token = request_token(&headers, None);
     check_token(&s.sync, &token)?;
-
-    // 剪贴板写入是阻塞操作，放 blocking 池避免卡住 async worker
-    let app = s.app.clone();
-    let app_state = s.app_state.clone();
-    let result = tokio::task::spawn_blocking(move || match req.kind {
-        ClipKind::Text { text } => write_clipboard_text(&app, &app_state, &text),
-        ClipKind::Image { image_base64 } => write_clipboard_image(&app, &app_state, &image_base64),
-    })
-    .await
-    .map_err(|e| {
-        log::error!("同步写剪贴板任务失败: {}", e);
-        StatusCode::INTERNAL_SERVER_ERROR
-    })?;
-
-    result.map_err(|e| {
-        log::error!("同步写入剪贴板失败: {}", e);
-        StatusCode::INTERNAL_SERVER_ERROR
-    })?;
-    Ok(Json(serde_json::json!({ "ok": true })))
+    log::warn!("手机端仍在尝试推送剪贴板，但剪贴板同步已下线");
+    Err(StatusCode::GONE)
 }
 
 /// 手机 → PC：查询电脑端 adb 设备连接状态（USB 与无线调试都算），
@@ -482,45 +453,5 @@ pub(crate) fn write_clipboard_text(
         text.to_string(),
         app_state.clone(),
     );
-    Ok(())
-}
-
-/// 写图片到 PC 剪贴板（base64 → 解码 → tauri Image → 复用现有写入路径）。
-/// 与文本写入一致：SyncClipboardWrite 活动守卫 + 自写入指纹，防止
-/// 图片轮询器把手机推来的图片重复入库并广播回手机；
-/// 同时显式把图片补进本机图片历史，让用户在电脑端卡片里也能看到。
-fn write_clipboard_image(
-    app: &AppHandle,
-    app_state: &Arc<Mutex<SharedAppState>>,
-    image_base64: &str,
-) -> Result<(), String> {
-    use base64::Engine;
-    let bytes = base64::engine::general_purpose::STANDARD
-        .decode(image_base64)
-        .map_err(|e| format!("base64 解码失败: {}", e))?;
-    let decoded = image::load_from_memory(&bytes).map_err(|e| format!("图片解码失败: {}", e))?;
-    let rgba = decoded.to_rgba8();
-    let (width, height) = (rgba.width(), rgba.height());
-    let raw = rgba.into_raw();
-    // 剪贴板写入会消费 Image，历史入库还需要同一份像素，故先克隆一份
-    let tauri_image = tauri::image::Image::new_owned(raw.clone(), width, height);
-    {
-        let mut guard = lock_arc_mutex(app_state);
-        guard
-            .clipboard_activities
-            .insert(ClipboardActivity::SyncClipboardWrite);
-    }
-    let _write_guard = SyncClipboardWriteGuard(app_state);
-    crate::utils::image_clipboard::ImageClipboardManager::write_clipboard_image(app, &tauri_image)?;
-    lock_arc_mutex(app_state).record_self_clipboard_write();
-
-    // 图片轮询器会因自写入指纹丢弃这次变化，这里显式补登图片历史卡片。
-    // 入库过程内部会触发 broadcast_image 钩子，必须抑制，否则刚收到的图片会被推回手机。
-    let manager_arc = { lock_arc_mutex(app_state).image_clipboard_manager.clone() };
-    {
-        let _no_echo = crate::features::sync::ImageBroadcastSuppressGuard::new();
-        lock_arc_mutex(&manager_arc).add_rgba_image_with_source_blob(raw, width, height, None);
-    }
-    crate::services::image_clipboard_manager::emit_image_history_payload(app, app_state.clone());
     Ok(())
 }

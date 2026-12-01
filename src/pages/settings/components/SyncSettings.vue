@@ -20,7 +20,7 @@
       {{ $t('settings.sync.moduleDisabledHint') }}
     </div>
 
-    <!-- ===== 设备授权：一次扫码授权「剪贴板同步 + 投屏」两个能力 ===== -->
+    <!-- ===== 设备授权：扫码授权「投屏 + 连接服务」===== -->
     <div class="section-card">
       <div class="section-head">
         <div class="section-title">
@@ -72,7 +72,7 @@
               :type="status.running ? 'success' : 'info'"
               effect="plain"
             >
-              剪贴板同步 · {{ status.running ? '服务已开' : '服务已关' }}
+              连接服务 · {{ status.running ? '运行中' : '已停止' }}
             </el-tag>
             <el-tag
               size="small"
@@ -164,33 +164,29 @@
         v-else-if="status.paired"
         class="device-empty"
       >
-        {{ form.phoneEnabled ? '打开下方「剪贴板同步」开关后显示授权二维码' : '打开上方「手机连接」开关后即可授权新手机' }}
+        {{ form.phoneEnabled ? '打开下方「连接服务」开关后显示授权二维码' : '打开上方「手机连接」开关后即可授权新手机' }}
       </div>
 
       <p class="auth-note">
         一次扫码完成授权；之后在手机 App「设备能力」里分别开启
-        <b>剪贴板同步</b> 与 <b>投屏</b>，两个能力互不影响。
+        <b>连接服务</b> 与 <b>投屏</b> 互相独立；剪贴板互通已并入投屏。
       </p>
     </div>
 
     <!-- 使用帮助弹窗（把长文字说明从页面移出） -->
     <el-dialog
       v-model="syncHelpOpen"
-      title="剪贴板同步 · 使用说明"
+      title="连接服务 · 使用说明"
       width="520px"
       append-to-body
     >
       <ol class="help-list">
-        <li>电脑端打开「剪贴板同步」开关，页面会显示 6 位配对码</li>
+        <li>电脑端打开「连接服务」开关，页面会显示 6 位配对码</li>
         <li>手机安装「浮云剪贴板」，与电脑连同一个 Wi-Fi</li>
         <li>手机打开 App 自动发现电脑（找不到可手动输入地址）</li>
         <li>扫描电脑上的二维码即自动配对完成；也可手动输入 6 位配对码</li>
-        <li>电脑复制任意文本/图片 → 手机自动写入剪贴板；手机 App 内可发送文本/图片到电脑</li>
+        <li>连线成功后即可在「手机投屏」卡片里开启投屏；剪贴板互通请在投屏窗口工具栏开启</li>
       </ol>
-      <p class="help-note">
-        为什么手机不能自动读剪贴板？Android 10+ 仅允许前台应用或默认输入法读取剪贴板，
-        因此采用 App 内主动发送的合法方案。
-      </p>
     </el-dialog>
 
     <el-dialog
@@ -242,11 +238,11 @@
         </el-button>
       </div>
 
-      <!-- ===== 剪贴板同步（服务本身，不含授权） ===== -->
+      <!-- ===== 连接服务（配对 / 授权 / 投屏状态） ===== -->
       <div class="section-card">
         <div class="section-head">
           <div class="section-title">
-            剪贴板同步
+            连接服务
           </div>
           <div class="section-head-actions">
             <span
@@ -268,10 +264,10 @@
               class="service-addr"
             >{{ address }}</span>
           </template>
-          <span v-else>开启后，手机与电脑同一 Wi-Fi 即可同步（文本与图片）</span>
+          <span v-else>开启后手机才能发现本机、完成配对与投屏授权</span>
         </div>
         <div class="service-tip">
-          实时接收由手机端「设备能力 → 剪贴板同步」开关控制。
+          该服务只负责设备配对与投屏授权；文本剪贴板互通请使用投屏窗口工具栏的剪贴板按钮。
         </div>
       </div>
 
@@ -894,7 +890,7 @@ onUnmounted(() => {
   border-radius: 8px;
 }
 
-/* 分区小标题：剪贴板同步 / 手机投屏 */
+/* 分区小标题：连接服务 / 手机投屏 */
 .sub-title {
   margin: 4px 0 12px;
   font-size: 12.5px;
@@ -1182,7 +1178,7 @@ onUnmounted(() => {
   margin-left: auto;
 }
 
-/* ===== 分区卡片（剪贴板同步 / 手机投屏） ===== */
+/* ===== 分区卡片（连接服务 / 手机投屏） ===== */
 .section-card {
   padding: 14px 16px;
   border: 1px solid var(--el-border-color-lighter);

@@ -159,7 +159,6 @@ fn record_history_entry(
         let manager = lock_arc_mutex(&manager_arc);
         if broadcast_to_peers {
             // 手机同步：新剪贴板文本广播给已配对设备（同步服务未启动时为 no-op）
-            crate::features::sync::broadcast_text(&content);
         }
         manager.add_to_history(content);
 

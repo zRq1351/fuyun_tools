@@ -14,7 +14,7 @@ pub mod discovery;
 pub mod pairing;
 pub mod server;
 
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, OnceLock};
 
 use serde::Serialize;
@@ -34,7 +34,6 @@ pub const SYNC_DEFAULT_PORT: u16 = 45817;
 /// 端口尝试次数
 const PORT_ATTEMPTS: u16 = 10;
 /// 内存中保留的最近同步条数（手机断线重连后按 since 拉取）
-const HISTORY_CAP: usize = 200;
 /// WS 广播频道容量
 const BROADCAST_CAPACITY: usize = 64;
 /// 同步服务协议版本（手机端兼容性判断）
@@ -115,81 +114,6 @@ fn detect_pc_name() -> String {
         .filter(|s| !s.trim().is_empty())
         .map(|s| s.trim().to_string())
         .unwrap_or_else(|| "我的电脑".to_string())
-}
-
-/// 推入一条历史并广播（服务未启动时为 no-op，钩子调用零成本）
-fn push_and_broadcast(msg: SyncMessage) {
-    let state = shared();
-    if !state.running.load(Ordering::SeqCst) {
-        return;
-    }
-    let id = pairing::now_ms();
-    {
-        let mut history = lock(&state.history);
-        history.insert(
-            0,
-            HistoryItem {
-                id,
-                message: msg.clone(),
-            },
-        );
-        history.truncate(HISTORY_CAP);
-    }
-    let _ = state.tx.send(msg);
-}
-
-/// 钩子：新剪贴板文本（由 clipboard_manager 入库成功后调用）
-pub fn broadcast_text(text: &str) {
-    if text.is_empty() {
-        return;
-    }
-    push_and_broadcast(SyncMessage::Text {
-        text: text.to_string(),
-    });
-}
-
-/// 图片广播抑制计数。
-///
-/// 手机推来的图片要进本机图片历史，而 `ImageClipboardManager::add_rgba_image_with_source_blob`
-/// 内部会调用 [`broadcast_image`] 把新图片推给对端——若不抑制，刚收到的图片会被原样推回手机。
-static IMAGE_BROADCAST_SUPPRESS: AtomicU32 = AtomicU32::new(0);
-
-/// RAII 守卫：作用域内抑制图片广播，panic 也能恢复计数
-pub struct ImageBroadcastSuppressGuard;
-
-impl ImageBroadcastSuppressGuard {
-    pub fn new() -> Self {
-        IMAGE_BROADCAST_SUPPRESS.fetch_add(1, Ordering::SeqCst);
-        Self
-    }
-}
-
-impl Default for ImageBroadcastSuppressGuard {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-impl Drop for ImageBroadcastSuppressGuard {
-    fn drop(&mut self) {
-        IMAGE_BROADCAST_SUPPRESS.fetch_sub(1, Ordering::SeqCst);
-    }
-}
-
-/// 钩子：新剪贴板图片（由 image_clipboard 入库成功后调用）
-pub fn broadcast_image(path: &str, width: u32, height: u32) {
-    if path.is_empty() {
-        return;
-    }
-    if IMAGE_BROADCAST_SUPPRESS.load(Ordering::SeqCst) > 0 {
-        log::debug!("图片广播已被抑制（来自手机同步，不回传对端）");
-        return;
-    }
-    push_and_broadcast(SyncMessage::Image {
-        path: path.to_string(),
-        width,
-        height,
-    });
 }
 
 /// 启动同步服务。返回状态快照；已在运行则直接返回当前状态。
