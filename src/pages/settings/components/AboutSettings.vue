@@ -28,6 +28,19 @@
     >
       {{ updateStatus.message }}
     </div>
+
+    <div class="support-row">
+      <div class="support-text">
+        <strong>{{ $t('settings.about.exportLogs') }}</strong>
+        <span>{{ $t('settings.about.exportLogsHint') }}</span>
+      </div>
+      <el-button
+        :loading="exportingLogs"
+        @click="exportLogs"
+      >
+        {{ $t('settings.about.exportLogsBtn') }}
+      </el-button>
+    </div>
     <div
       v-if="showUpdateProgress"
       class="update-progress"
@@ -151,6 +164,11 @@ import {
   Star
 } from '@element-plus/icons-vue'
 import DOMPurify from 'dompurify'
+import {invoke} from '@tauri-apps/api/core'
+import {IPC_COMMANDS} from '../../../services/ipc'
+import {revealItemInDir} from '@tauri-apps/plugin-opener'
+import {ElMessage} from 'element-plus'
+import {ref} from 'vue'
 import {useUpdater} from '../composables/useUpdater'
 
 const {t} = useI18n()
@@ -181,6 +199,26 @@ const {
   showUpdateProgress,
   checkUpdate
 } = useUpdater(props.currentVersion)
+
+// 导出日志：把应用日志目录打包成 zip 放到「下载」，方便用户反馈问题时附上
+const exportingLogs = ref(false)
+
+async function exportLogs() {
+  if (exportingLogs.value) return
+  exportingLogs.value = true
+  try {
+    const path = await invoke(IPC_COMMANDS.EXPORT_LOGS)
+    ElMessage.success({
+      message: t('settings.about.exportLogsDone'),
+      duration: 6000
+    })
+    await revealItemInDir(path).catch(() => {})
+  } catch (error) {
+    ElMessage.error(String(error))
+  } finally {
+    exportingLogs.value = false
+  }
+}
 
 const featureKeys = ['settings.about.feature1', 'settings.about.feature2', 'settings.about.feature3', 'settings.about.feature4', 'settings.about.feature5', 'settings.about.feature6']
 const featureIcons = {
@@ -499,5 +537,31 @@ const renderUsageItem = (key, shortcut, defaultShortcut) => {
 
 .about-section[id] {
   scroll-margin-top: 12px;
+}
+
+.support-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fy-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.support-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.support-text strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.support-text span {
+  font-size: 12px;
+  color: var(--fy-text-muted);
 }
 </style>

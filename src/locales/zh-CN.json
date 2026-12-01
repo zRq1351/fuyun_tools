@@ -428,7 +428,11 @@
       "correspondingSource": "对应源码",
       "upstreamRepo": "上游仓库",
       "buildRef": "构建参考",
-      "fullStatement": "完整声明"
+      "fullStatement": "完整声明",
+      "exportLogs": "导出日志",
+      "exportLogsHint": "排查问题时把日志打包发给我，仅含运行信息，不含剪贴板内容",
+      "exportLogsBtn": "导出",
+      "exportLogsDone": "日志已导出到「下载」文件夹"
     },
     "developer": {
       "clipboardStorage": "剪贴板存储占用",

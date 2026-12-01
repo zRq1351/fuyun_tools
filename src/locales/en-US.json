@@ -428,7 +428,11 @@
       "correspondingSource": "Source Code",
       "upstreamRepo": "Upstream Repository",
       "buildRef": "Build Reference",
-      "fullStatement": "Full Statement"
+      "fullStatement": "Full Statement",
+      "exportLogs": "Export logs",
+      "exportLogsHint": "Bundle the app logs when reporting an issue; runtime info only, no clipboard content",
+      "exportLogsBtn": "Export",
+      "exportLogsDone": "Logs exported to your Downloads folder"
     },
     "developer": {
       "clipboardStorage": "Clipboard Storage Usage",

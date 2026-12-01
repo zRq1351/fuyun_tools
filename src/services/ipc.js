@@ -45,6 +45,9 @@ const buildStreamExplainRequest = (text, targetLanguage, opId, sceneHint, window
  * @enum {string}
  */
 export const IPC_COMMANDS = {
+    // 支持类
+    EXPORT_LOGS: 'export_logs',
+    LOG_FRONTEND_ERROR: 'log_frontend_error',
     // 剪贴板管理
     GET_CLIPBOARD_HISTORY: 'get_clipboard_history',
     GET_CLIPBOARD_HISTORY_PAGE: 'get_clipboard_history_page',

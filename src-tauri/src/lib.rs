@@ -41,6 +41,7 @@ use crate::ui::commands_recording::{
 };
 use crate::ui::commands_screenshot::*;
 use crate::ui::commands_settings::*;
+use crate::ui::commands_support::{export_logs, log_frontend_error};
 use crate::ui::commands_vc_runtime::*;
 use crate::ui::tray_menu::rebuild_tray_menu;
 use crate::ui::window_manager::{
@@ -647,6 +648,8 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            export_logs,
+            log_frontend_error,
             remove_clipboard_item,
             remove_image_clipboard_item_by_id,
             get_clipboard_history,
