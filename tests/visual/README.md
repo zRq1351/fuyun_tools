@@ -6,8 +6,8 @@
 
 ```bash
 # 仓库根目录
+node scripts/visual-regression.mjs --update     # 首次使用：先生成本机基线
 node scripts/visual-regression.mjs              # 比对，有差异退出码 1
-node scripts/visual-regression.mjs --update     # 重新生成基线（改版后再跑）
 node scripts/visual-regression.mjs --filter=clipboard
 node scripts/visual-regression.mjs --list
 ```
@@ -16,7 +16,7 @@ node scripts/visual-regression.mjs --list
 
 | 路径 | 说明 |
 | --- | --- |
-| `tests/visual/baselines/*.png` | 基线图（随仓库提交） |
+| `tests/visual/baselines/*.png` | 基线图，**不入库**（本机生成，见下方说明） |
 | `.workbuddy/tmp/visual-diff/*.diff.png` | 失败时的差异图：红色=变化像素，灰色幽灵=当前画面 |
 | `.workbuddy/tmp/visual-diff/*.actual.png` | 失败时的实际截图 |
 
@@ -46,6 +46,16 @@ node scripts/visual-regression.mjs --list
 - 发版前
 - 拿到别人的 UI 改动 PR 时
 
+## 为什么基线不入库
+
+基线是**本机渲染结果**：字体、抗锯齿、Edge 版本、DPI 都会影响像素。换一台机器几乎必然出现整体轻微差异，入库的基线反而会制造噪音。
+
+因此基线由使用者本地生成（`--update`），仓库只保留脚本与用例定义——这样：
+- clone 体积不受影响
+- 每次 `--update` 得到的都是「和你本机一致」的参照
+- 想长期留存某次改版前的样子，可以自行把 PNG 拷到别处或提交到自己的分支
+
 ## 注意
 
-基线是**本机渲染结果**（字体、抗锯齿与系统有关）。换机器或换 Edge 大版本后可能出现整体轻微差异，此时确认差异图内容合理后重跑 `--update` 即可。因此暂不放进 CI，作为本地门禁使用。
+- 首次 clone 后必须先跑 `--update`，否则所有用例都会提示「缺少基线」
+- 换了 Edge 大版本或改过系统缩放后，先 `--update` 一次再继续比对

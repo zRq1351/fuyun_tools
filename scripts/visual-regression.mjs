@@ -347,7 +347,7 @@ async function main() {
     if (r.status === 'pass' || r.status === 'baseline-written') {
       log(`  ✓ ${r.name}${r.detail ? `  ${r.detail}` : ''}`)
     } else if (r.status === 'no-baseline') {
-      log(`  ○ ${r.name}  缺少基线（先跑 --update）`)
+      log(`  ○ ${r.name}  缺少基线（首次使用请先跑 node scripts/visual-regression.mjs --update）`)
       failed += 1
     } else if (r.status === 'size-mismatch') {
       log(`  ✗ ${r.name}  尺寸变化 ${r.detail}`)

@@ -34,3 +34,7 @@ src-tauri/target/
 # build outputs
 output/
 *dist_bak*/
+
+# 视觉回归基线：由本机渲染生成，不入库（首次使用先跑 --update）
+tests/visual/baselines/*.png
+!tests/visual/baselines/.gitkeep
