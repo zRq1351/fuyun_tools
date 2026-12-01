@@ -29,6 +29,13 @@
           <el-button
             size="small"
             text
+            @click="showPairBox = true"
+          >
+            授权新手机
+          </el-button>
+          <el-button
+            size="small"
+            text
             @click="syncHelpOpen = true"
           >
             使用帮助
@@ -145,19 +152,6 @@
             </div>
           </div>
         </div>
-        <div
-          v-else
-          class="device-empty pair-collapsed"
-        >
-          要授权新手机？
-          <el-button
-            size="small"
-            text
-            @click="showPairBox = true"
-          >
-            显示授权二维码
-          </el-button>
-        </div>
       </template>
       <div
         v-else-if="status.paired"
@@ -207,36 +201,6 @@
       </p>
     </el-dialog>
     <template v-if="form.phoneEnabled">
-      <!-- 连接状态总览（一行看清两条通道） -->
-      <div class="link-status">
-        <div class="ls-item">
-          <span class="ls-label">手机 App</span>
-          <el-tag
-            size="small"
-            :type="status.running ? (status.paired ? 'success' : 'primary') : 'info'"
-          >
-            {{ status.running ? (status.paired ? '已配对' : '待配对') : '服务已停止' }}
-          </el-tag>
-        </div>
-        <div class="ls-item">
-          <span class="ls-label">ADB 设备</span>
-          <el-tag
-            size="small"
-            :type="adbStatus.connected ? 'success' : 'info'"
-          >
-            {{ adbStatus.connected ? adbStatus.serial : '未连接' }}
-          </el-tag>
-        </div>
-        <el-button
-          size="small"
-          text
-          :loading="linkRefreshing"
-          @click="refreshLinkStatus"
-        >
-          刷新
-        </el-button>
-      </div>
-
       <!-- ===== 连接服务（配对 / 授权 / 投屏状态） ===== -->
       <div class="section-card">
         <div class="section-head">
@@ -248,6 +212,14 @@
               class="service-state"
               :class="{ on: status.running }"
             >{{ status.running ? '服务运行中' : '服务已停止' }}</span>
+            <el-button
+              size="small"
+              text
+              :loading="linkRefreshing"
+              @click="refreshLinkStatus"
+            >
+              刷新
+            </el-button>
           </div>
         </div>
         <div class="service-meta">

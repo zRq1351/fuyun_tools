@@ -392,7 +392,7 @@
       "expiresIn": "Expires in {secs}s",
       "codeExpired": "Pairing code expired, please regenerate",
       "moduleTitle": "Phone Link",
-      "moduleHint": "Channel management: the connection service handles pairing and mirroring authorization; clipboard sync lives in the mirror window. Turning it off stops the service and collapses these settings; existing mirror sessions keep running.",
+      "moduleHint": "This switch controls pairing and mirroring authorization; clipboard sync lives in the mirror window",
       "moduleDisabledHint": "Phone link is off. Turn it on to pair a phone and start mirroring.",
       "mirrorTitle": "Phone mirroring",
       "syncTitle": "Connection service"
