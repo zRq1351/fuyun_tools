@@ -3,7 +3,7 @@
     v-model="visible"
     :title="t('documentManager.duplicateTitle')"
     class="dup-dialog"
-    width="700px"
+    width="min(700px, 94vw)"
   >
     <div
       v-loading="loading"
@@ -44,20 +44,18 @@
             v-if="index === 0"
             class="dup-keep"
           >{{ t('documentManager.duplicateKeep') }}</span>
-          <template v-else>
-            <button
-              class="dup-link"
-              @click="reveal(file)"
-            >
-              {{ t('documentManager.duplicateReveal') }}
-            </button>
-            <button
-              class="dup-link danger"
-              @click="unindex(group, file)"
-            >
-              {{ t('documentManager.duplicateUnindex') }}
-            </button>
-          </template>
+          <button
+            class="dup-link"
+            @click="reveal(file)"
+          >
+            {{ t('documentManager.duplicateReveal') }}
+          </button>
+          <button
+            class="dup-link danger"
+            @click="unindex(group, file)"
+          >
+            {{ t('documentManager.duplicateUnindex') }}
+          </button>
         </div>
       </div>
     </div>
