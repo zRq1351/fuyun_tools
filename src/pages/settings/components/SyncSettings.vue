@@ -8,8 +8,8 @@
       </div>
       <el-switch
         :model-value="form.phoneEnabled"
-        :loading="!!pendingToggles.phoneEnabled"
-        @update:model-value="(val) => toggleFeature('phoneEnabled', val)"
+        :loading="!!pendingToggles.phoneEnabled || switching"
+        @update:model-value="onPhoneMasterToggle"
       />
     </div>
 
@@ -164,7 +164,7 @@
         v-else-if="status.paired"
         class="device-empty"
       >
-        {{ form.phoneEnabled ? '打开下方「连接服务」开关后显示授权二维码' : '打开上方「手机连接」开关后即可授权新手机' }}
+        {{ form.phoneEnabled ? '上方开关已打开，手机扫码即可授权' : '打开上方「手机连接」开关后即可授权新手机' }}
       </div>
 
       <p class="auth-note">
@@ -249,11 +249,6 @@
               class="service-state"
               :class="{ on: status.running }"
             >{{ status.running ? '服务运行中' : '服务已停止' }}</span>
-            <el-switch
-              v-model="enabled"
-              :loading="switching"
-              @change="onToggle"
-            />
           </div>
         </div>
         <div class="service-meta">
@@ -469,6 +464,17 @@ const props = defineProps({
 })
 // 总开关的启用/停用中间态（与其它功能设置页一致的交互反馈）
 const pendingToggles = ref({})
+
+/** 手机连接总开关：开启时顺带启动连接服务，关闭时后端会一并停服务 */
+const onPhoneMasterToggle = async (value) => {
+  await toggleFeature('phoneEnabled', value)
+  if (value) {
+    if (!status.running) await onToggle(true)
+  } else {
+    Object.assign(status, {...DEFAULT_STATUS})
+    enabled.value = false
+  }
+}
 
 const toggleFeature = async (fieldName, value) => {
   if (pendingToggles.value[fieldName]) return
