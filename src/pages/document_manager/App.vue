@@ -313,6 +313,12 @@
             <div class="dm-toolbar-actions">
               <el-button
                 size="small"
+                @click="duplicateVisible = true"
+              >
+                {{ t('documentManager.duplicateOpen') }}
+              </el-button>
+              <el-button
+                size="small"
                 @click="openTagManager"
               >
                 {{ t('documentManager.tagManager') }}
@@ -1282,6 +1288,11 @@
       </el-button>
     </div>
   </el-dialog>
+
+  <DuplicateFilesDialog
+    v-model="duplicateVisible"
+    @changed="loadFiles"
+  />
 </template>
 
 <script setup>
@@ -1314,6 +1325,7 @@ import ContextMenu from '../../components/ContextMenu.vue'
 import Sortable from 'sortablejs'
 import {useI18n} from 'vue-i18n'
 import {useCategoryTree} from './composables/useCategoryTree'
+import DuplicateFilesDialog from './components/DuplicateFilesDialog.vue'
 import {useDocumentEdit} from './composables/useDocumentEdit'
 import {useDocumentList} from './composables/useDocumentList'
 import {useDocumentOps} from './composables/useDocumentOps'
@@ -1393,6 +1405,8 @@ let catSortable = null
 let fileSortable = null
 
 const {searchKeyword, snippetParts, rebuildFtsIndex} = useDocumentSearch()
+
+const duplicateVisible = ref(false)
 
 const {
   items,

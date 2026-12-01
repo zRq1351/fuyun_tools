@@ -652,6 +652,7 @@ pub fn run() {
             log_frontend_error,
             remove_clipboard_item,
             remove_image_clipboard_item_by_id,
+            get_duplicate_doc_files,
             get_clipboard_history,
             get_clipboard_history_page,
             get_image_clipboard_history,

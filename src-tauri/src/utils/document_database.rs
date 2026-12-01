@@ -597,6 +597,85 @@ pub async fn insert_doc_file(
     Ok(id)
 }
 
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplicateDocFile {
+    pub id: i64,
+    pub file_name: String,
+    pub file_ext: String,
+    pub file_size: i64,
+    pub root_id: i64,
+    pub storage_mode: String,
+    pub source_path: String,
+    pub managed_path: String,
+    pub added_at: i64,
+    pub category_id: Option<i64>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplicateGroup {
+    pub file_hash: String,
+    pub file_size: i64,
+    /// 除保留一份外，其余副本占用的总字节数
+    pub waste_bytes: i64,
+    pub files: Vec<DuplicateDocFile>,
+}
+
+/// 按文件哈希找重复文档。只返回至少 2 份、且有哈希、未丢失的记录。
+pub async fn get_duplicate_groups() -> Result<Vec<DuplicateGroup>, String> {
+    let mut conn = open_docs_db().await?;
+    let rows = sqlx::query(
+        "SELECT id, file_name, file_ext, file_size, root_id, storage_mode, source_path,
+                managed_path, added_at, category_id, file_hash
+         FROM document_files
+         WHERE file_hash <> '' AND is_missing = 0
+         ORDER BY file_hash ASC, added_at ASC, id ASC",
+    )
+    .fetch_all(&mut *conn)
+    .await
+    .map_err(|e| AppErrorKind::InternalError.to_frontend_json_with_details(format!("{}", e)))?;
+
+    let mut groups: Vec<DuplicateGroup> = Vec::new();
+    for row in rows {
+        let file_hash: String = row.try_get("file_hash").unwrap_or_default();
+        let file_size: i64 = row.try_get("file_size").unwrap_or(0);
+        let entry = DuplicateDocFile {
+            id: row.try_get("id").unwrap_or(0),
+            file_name: row.try_get("file_name").unwrap_or_default(),
+            file_ext: row.try_get("file_ext").unwrap_or_default(),
+            file_size,
+            root_id: row.try_get("root_id").unwrap_or(0),
+            storage_mode: row.try_get("storage_mode").unwrap_or_default(),
+            source_path: row.try_get("source_path").unwrap_or_default(),
+            managed_path: row.try_get("managed_path").unwrap_or_default(),
+            added_at: row.try_get("added_at").unwrap_or(0),
+            category_id: row.try_get("category_id").ok().flatten(),
+        };
+
+        match groups.last_mut() {
+            Some(group) if group.file_hash == file_hash => {
+                group.files.push(entry);
+                group.waste_bytes += file_size;
+            }
+            _ => groups.push(DuplicateGroup {
+                file_hash,
+                file_size,
+                waste_bytes: 0,
+                files: vec![entry],
+            }),
+        }
+    }
+
+    let mut duplicates: Vec<DuplicateGroup> = groups
+        .into_iter()
+        .filter(|group| group.files.len() > 1)
+        .collect();
+    // 浪费空间多的排前面
+    duplicates.sort_by_key(|group| std::cmp::Reverse(group.waste_bytes));
+    Ok(duplicates)
+}
+
 pub async fn delete_doc_file(id: i64) -> Result<Option<String>, String> {
     let mut conn = open_docs_db().await?;
     delete_doc_file_internal(&mut conn, id).await

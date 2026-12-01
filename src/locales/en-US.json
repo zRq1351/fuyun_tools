@@ -1028,7 +1028,17 @@
     "overwriteModeLabel": "Overwrite (replace all data)",
     "reorderFailed": "Reorder failed: {error}",
     "confirmDelete": "Are you sure you want to delete this file?",
-    "emptyHint": "Drop files here, or use \"Add Document\" at the top right"
+    "emptyHint": "Drop files here, or use \"Add Document\" at the top right",
+    "duplicateOpen": "Duplicates",
+    "duplicateTitle": "Duplicate files",
+    "duplicateEmpty": "No duplicate files found",
+    "duplicateCount": "{count} files with identical content",
+    "duplicateWaste": "{size} reclaimable",
+    "duplicateKeep": "Keep",
+    "duplicateReveal": "Locate",
+    "duplicateUnindex": "Unindex",
+    "duplicateUnindexConfirm": "Remove \"{name}\" from the index? The file on disk is kept.",
+    "duplicateHint": "Unindexing only removes the record; files on disk stay untouched"
   },
   "errorHandler": {
     "configError": "{context}: Configuration error - {message}",

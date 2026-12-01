@@ -897,3 +897,8 @@ pub async fn get_file_type_icons(exts: Vec<String>) -> Result<HashMap<String, St
     }
     Ok(result)
 }
+
+#[tauri::command]
+pub async fn get_duplicate_doc_files() -> Result<Vec<document_database::DuplicateGroup>, String> {
+    document_database::get_duplicate_groups().await
+}

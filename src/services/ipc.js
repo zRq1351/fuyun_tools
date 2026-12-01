@@ -277,6 +277,7 @@ export const IPC_COMMANDS = {
     REMOVE_DOC_TAG: 'remove_doc_tag',
     REBUILD_DOC_FTS: 'rebuild_doc_fts',
     DELETE_DOC: 'delete_doc',
+    GET_DUPLICATE_DOC_FILES: 'get_duplicate_doc_files',
     MOVE_DOC: 'move_doc',
     ATOMIC_MOVE_DOC: 'atomic_move_doc',
     GET_DOC_STATS: 'get_doc_stats',
@@ -759,6 +760,7 @@ export const DocumentService = {
     getStats: (rootId) => ipcInvoke(IPC_COMMANDS.GET_DOC_STATS, {rootId}),
     openDoc: (id) => ipcInvoke(IPC_COMMANDS.OPEN_DOC, {id}),
     openFolder: (id) => ipcInvoke(IPC_COMMANDS.OPEN_DOC_FOLDER, {id}),
+    getDuplicateDocFiles: () => ipcInvoke(IPC_COMMANDS.GET_DUPLICATE_DOC_FILES),
     getDetail: (id) => ipcInvoke(IPC_COMMANDS.GET_DOC_DETAIL, {id}),
     scanFolder: (path, recursive) => ipcInvoke(IPC_COMMANDS.SCAN_FOLDER, {path, recursive}),
 
