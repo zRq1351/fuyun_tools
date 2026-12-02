@@ -94,18 +94,20 @@ function installErrorGuard(app, name) {
         if (!event?.message) return
         reportFrontendError('window', event.message, event.error?.stack || '')
     })
-
-    window.addEventListener('unhandledrejection', (event) => {
-        const reason = event.reason
-        reportFrontendError('promise', reason?.message || String(reason), reason?.stack || '')
-    })
 }
 
+/**
+ * unhandledrejection 的统一处理：上报 + 抑制控制台重复告警。
+ * 以前 installErrorGuard 与 ensureGlobalRejectionHandler 各挂了一个监听，
+ * 同一个错误会重复上报两次，且只有后者 preventDefault。
+ */
 function ensureGlobalRejectionHandler() {
     if (_globalRejectionHandlerRegistered) return
     _globalRejectionHandlerRegistered = true
     window.addEventListener('unhandledrejection', (event) => {
-        console.error('[UnhandledRejection]', event.reason)
+        const reason = event.reason
+        console.error('[UnhandledRejection]', reason)
+        reportFrontendError('promise', reason?.message || String(reason), reason?.stack || '')
         event.preventDefault()
     })
 }

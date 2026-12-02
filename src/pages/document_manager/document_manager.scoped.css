@@ -44,40 +44,6 @@
   color: var(--fy-text-muted)
 }
 
-.dm-orphan-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  margin: 0 8px 6px;
-  padding: 0 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  color: var(--fy-text-secondary);
-  cursor: pointer;
-  transition: background 100ms ease-out
-}
-
-.dm-orphan-banner:hover {
-  background: var(--fy-bg-hover)
-}
-
-.dm-orphan-badge {
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 4px;
-  background: var(--fy-bg-active);
-  color: var(--fy-text-secondary);
-  font-size: 11px;
-  line-height: 16px;
-  text-align: center
-}
-
-.dm-orphan-banner--hint {
-  color: var(--fy-text-muted)
-}
-
 .dm-orphan-banner:focus-visible,
 .dm-root-item:focus-visible,
 .dm-category-item:focus-visible,

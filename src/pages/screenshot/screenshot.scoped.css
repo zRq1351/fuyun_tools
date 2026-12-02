@@ -505,16 +505,6 @@
   padding-right: 4px;
 }
 
-.color-picker {
-  width: 24px;
-  height: 24px;
-  border: none;
-  padding: 0;
-  border-radius: 4px;
-  cursor: pointer;
-  background: transparent;
-}
-
 .line-slider {
   width: 104px;
   height: 18px;
