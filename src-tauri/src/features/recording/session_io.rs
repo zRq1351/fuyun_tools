@@ -8,7 +8,10 @@ use crate::core::app_state::AppState as SharedAppState;
 use crate::core::error::{AppError, ErrorCode};
 use crate::core::error_codes::AppErrorKind;
 
-pub(crate) fn push_stderr_tail(runtime: &mut crate::features::recording::state::RecordingRuntime, line: &str) {
+pub(crate) fn push_stderr_tail(
+    runtime: &mut crate::features::recording::state::RecordingRuntime,
+    line: &str,
+) {
     let text = line.trim();
     if text.is_empty() {
         return;
