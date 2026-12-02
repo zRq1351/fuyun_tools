@@ -91,7 +91,7 @@
               title="查看原文"
               @click.stop="emit('preview', entry.content, entry.id)"
             >
-              <View :size="11" />
+              <FullScreen :size="11" />
             </div>
             <div
               :class="{ active: entry.pinned }"
@@ -155,7 +155,7 @@
 
 <script setup>
 import {computed, onBeforeUnmount, onMounted, ref, watch, nextTick} from 'vue'
-import {Close, Link, Loading, Star, View} from '@element-plus/icons-vue'
+import {Close, FullScreen, Link, Loading, Star} from '@element-plus/icons-vue'
 import {openUrl as openExternalUrl} from '@tauri-apps/plugin-opener'
 import {useI18n} from 'vue-i18n'
 import Sortable from 'sortablejs'
