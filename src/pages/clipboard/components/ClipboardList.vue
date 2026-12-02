@@ -705,8 +705,10 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   will-change: transform, opacity;
 }
 
+/* 选中卡只做边框高亮：背景若用 --fy-bg-active（12% 透明色）会整卡变玻璃，
+   层叠布局下相邻卡片文字会透过来（用户反馈：前后卡文字重叠看不清） */
 .clipboard-item.selected {
-  background: var(--fy-bg-active);
+  background: var(--fy-glass-bg);
   border-color: var(--fy-border-active);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
