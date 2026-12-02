@@ -304,15 +304,13 @@ const cardStyle = (index) => {
   const absDist = Math.abs(distFromCenter)
   const far = absDist > w * 1.2
 
-  // 侧卡保持基本不透明（0.94 起），只靠缩放与边框区分主次，
-  // 避免低透明度卡片与底层窗口文字叠影（用户反馈：看不清）
+  // 卡片一律完全不透明：卡片是层叠的，任何透明度都会让相邻卡片文字
+  // 透过来形成叠影（0.94 也够明显）。层次感只靠缩放与 zIndex。
   const scaleMin = searching ? 0.9 : (moving ? 0.86 : 0.88)
   const scaleDecay = searching ? 0.7 : 0.6
-  const opacityMin = 0.94
-  const opacityDecay = searching ? 1.0 : 0.9
 
   const scale = Math.max(scaleMin, 1 - absDist / (w * scaleDecay))
-  const opacity = Math.max(opacityMin, 1 - absDist / (w * opacityDecay))
+  const opacity = 1
   const zIndex = 200 - Math.floor(absDist / CARD_STEP) * 5
 
   return {
