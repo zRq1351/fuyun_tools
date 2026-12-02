@@ -7,6 +7,9 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetSystemMetrics, SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN,
 };
 
+use crate::features::recording::wgc_capture::{
+    enumerate_monitors_with_rects, pick_monitor_and_local_rect,
+};
 use super::recorder_service::now_unix_ms;
 
 pub(crate) fn derive_audio_segment_start_ms(

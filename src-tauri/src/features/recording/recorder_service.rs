@@ -30,10 +30,9 @@ use crate::features::recording::types::{
 use crate::features::recording::wgc_capture::{
     bootstrap_force_default_border_from_settings,
     bootstrap_force_default_dirty_region_from_settings, enumerate_monitor_infos,
-    enumerate_monitors_with_rects, is_force_default_border_enabled,
-    is_force_default_dirty_region_enabled, is_item_convert_failed, monitor_count,
-    pick_monitor_and_local_rect, start_monitor_capture_to_mp4, start_window_capture_to_mp4,
-    validate_window_capture_target,
+    is_force_default_border_enabled, is_force_default_dirty_region_enabled,
+    is_item_convert_failed, monitor_count, start_monitor_capture_to_mp4,
+    start_window_capture_to_mp4, validate_window_capture_target,
 };
 use crate::sync::{lock_arc_mutex, Mutex};
 use crate::utils::system_utils::save_settings;
@@ -3140,6 +3139,8 @@ pub fn open_recording_folder(
 mod calibration_tests {
     use super::*;
     use crate::features::recording::state::{AudioSegment, WindowVideoSegment};
+    // 该函数随 session_params 迁出后，测试单独引入（非测试构建不会因此报警告）
+    use crate::features::recording::wgc_capture::pick_monitor_and_local_rect;
     use std::path::PathBuf;
     use std::sync::atomic::AtomicU64;
 
