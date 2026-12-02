@@ -155,12 +155,16 @@ pub fn is_fast_fill_verify_mode_enabled() -> bool {
     is_fast_fill_verify_mode()
 }
 
-/// 获取异步生成的预览（全局访问）
-/// 缓存与 DB I/O 分开持锁，避// ===== 异步预览生成器（实现见 image_preview_generator.rs） =====
-pub use super::image_preview_generator::{get_async_preview, init_preview_generator_with_app_handle, is_preview_ready};
-pub(crate) use super::image_preview_generator::{PendingImageData, PreviewGenerationTask, PREVIEW_GENERATOR};
+// ===== 异步预览生成器（实现见 image_preview_generator.rs） =====
+pub use super::image_preview_generator::{
+    get_async_preview, init_preview_generator_with_app_handle, is_preview_ready,
+};
+pub(crate) use super::image_preview_generator::{
+    PendingImageData, PreviewGenerationTask, PREVIEW_GENERATOR,
+};
 
-
+struct PersistTask {
+    item_id: String,
     image_path: String,
     rgba: Arc<Vec<u8>>,
     width: u32,
