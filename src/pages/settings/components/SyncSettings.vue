@@ -6,7 +6,7 @@
           class="dot"
           :class="{ on: form.phoneEnabled }"
         />
-        {{ form.phoneEnabled ? '已开启' : '已关闭' }}
+        {{ form.phoneEnabled ? t('settings.sync.stateOn') : t('settings.sync.stateOff') }}
       </div>
       <el-switch
         :model-value="form.phoneEnabled"
@@ -19,11 +19,11 @@
     <template v-if="form.phoneEnabled">
       <section class="panel">
         <header class="panel-head">
-          <span class="panel-title">设备</span>
+          <span class="panel-title">{{ t('settings.sync.devicePanel') }}</span>
           <el-button
             size="small"
             circle
-            title="配对与授权说明"
+            :title="t('settings.sync.pairHelp')"
             @click="syncHelpOpen = true"
           >
             ?
@@ -39,21 +39,21 @@
               class="dot"
               :class="{ on: status.deviceOnline }"
             />
-            <strong>{{ status.deviceName || '已配对手机' }}</strong>
-            <span class="muted">{{ status.deviceIp || '地址未知' }}</span>
+            <strong>{{ status.deviceName || t('settings.sync.pairedPhone') }}</strong>
+            <span class="muted">{{ status.deviceIp || t('settings.sync.addressUnknown') }}</span>
           </div>
           <div class="dev-actions">
             <el-button
               size="small"
               @click="showPairBox = true"
             >
-              重新授权
+              {{ t('settings.sync.reauthorize') }}
             </el-button>
             <el-button
               size="small"
               @click="onUnpair"
             >
-              解除绑定
+              {{ t('settings.sync.unbind') }}
             </el-button>
           </div>
         </div>
@@ -66,7 +66,7 @@
             type="primary"
             @click="showPairBox = true"
           >
-            扫码授权手机
+            {{ t('settings.sync.scanAuthorize') }}
           </el-button>
         </div>
 
@@ -77,7 +77,7 @@
           <img
             v-if="pairQr"
             :src="pairQr"
-            alt="授权二维码"
+            :alt="t('settings.sync.qrAlt')"
           >
           <div class="qr-side">
             <div class="qr-code">
@@ -93,7 +93,7 @@
                 size="small"
                 @click="onRegenerate"
               >
-                换一个
+                {{ t('settings.sync.regenerateAnother') }}
               </el-button>
             </div>
           </div>
@@ -102,16 +102,16 @@
 
       <section class="panel">
         <header class="panel-head">
-          <span class="panel-title">投屏</span>
+          <span class="panel-title">{{ t('settings.sync.mirrorPanel') }}</span>
           <div class="head-right">
             <span
               v-if="mirrorSession.running"
               class="pill ok"
-            >运行中</span>
+            >{{ t('settings.sync.mirrorOn') }}</span>
             <el-button
               size="small"
               circle
-              title="投屏连接说明"
+              :title="t('settings.sync.mirrorHelp')"
               @click="mirrorHelpOpen = true"
             >
               ?
@@ -123,7 +123,7 @@
           v-if="mirrorLocked"
           class="warn"
         >
-          手机端已关闭投屏开关
+          {{ t('settings.sync.mirrorDisabledOnPhone') }}
         </div>
 
         <div class="big-actions">
@@ -133,21 +133,21 @@
             :loading="mirrorStarting"
             @click="onStartMirror"
           >
-            USB 连接
+            {{ t('settings.sync.connectUsb') }}
           </el-button>
           <el-button
             :disabled="mirrorLocked"
             :loading="wirelessStarting"
             @click="onEnableWireless"
           >
-            USB 转无线
+            {{ t('settings.sync.usbToWireless') }}
           </el-button>
           <el-button
             :disabled="mirrorLocked"
             :loading="wirelessConnecting"
             @click="onConnectWireless"
           >
-            无线配对
+            {{ t('settings.sync.wirelessPair') }}
           </el-button>
         </div>
 
@@ -155,23 +155,23 @@
           <span
             class="q-label"
             :title="qualityHint"
-          >画质</span>
+          >{{ t('settings.sync.quality') }}</span>
           <el-radio-group
             v-model="qualityMode"
             size="small"
             @change="onQualityChange"
           >
             <el-radio-button value="smooth">
-              流畅
+              {{ t('settings.sync.qualitySmooth') }}
             </el-radio-button>
             <el-radio-button value="balanced">
-              均衡
+              {{ t('settings.sync.qualityBalanced') }}
             </el-radio-button>
             <el-radio-button value="hd">
-              高清
+              {{ t('settings.sync.qualityHd') }}
             </el-radio-button>
             <el-radio-button value="native">
-              原生
+              {{ t('settings.sync.qualityNative') }}
             </el-radio-button>
           </el-radio-group>
         </div>
@@ -180,7 +180,7 @@
           v-if="mirrorSession.running"
           class="session"
         >
-          <span class="muted">{{ mirrorSession.deviceName || '设备' }} 正在投屏</span>
+          <span class="muted">{{ t('settings.sync.deviceMirroring', {name: mirrorSession.deviceName || t('settings.sync.devicePanel')}) }}</span>
           <el-button
             size="small"
             type="danger"
@@ -188,7 +188,7 @@
             :loading="mirrorStopping"
             @click="onStopMirror"
           >
-            停止
+            {{ t('settings.sync.stop') }}
           </el-button>
         </div>
 
@@ -197,8 +197,8 @@
           class="history"
         >
           <div class="history-head">
-            <span class="history-label">最近连接</span>
-            <span class="history-count">{{ deviceHistory.length }} 台</span>
+            <span class="history-label">{{ t('settings.sync.recentTitle') }}</span>
+            <span class="history-count">{{ t('settings.sync.recentCount', {n: deviceHistory.length}) }}</span>
           </div>
           <div class="hist-list">
             <button
@@ -206,7 +206,7 @@
               :key="d.serial"
               class="hist-item"
               :class="{ online: d.online, busy: reconnecting === d.serial }"
-              :title="`${d.serial} · ${d.online ? '在线' : '离线'} · 点击重连`"
+              :title="t('settings.sync.deviceTip', {serial: d.serial, state: d.online ? t('settings.sync.online') : t('settings.sync.offline')})"
               @click="onReconnectDevice(d)"
             >
               <span
@@ -234,7 +234,7 @@
             class="dot"
             :class="{ on: status.running }"
           />
-          服务 {{ status.running ? '运行中' : '已停止' }} · {{ status.port }}
+          {{ t('settings.sync.service') }} {{ status.running ? t('settings.sync.statusRunning') : t('settings.sync.statusStopped') }} · {{ status.port }}
         </span>
         <el-button
           v-if="address"
@@ -242,37 +242,37 @@
           size="small"
           @click="copyAddress"
         >
-          复制地址
+          {{ t('settings.sync.copyAddress') }}
         </el-button>
       </div>
     </template>
 
     <el-dialog
       v-model="syncHelpOpen"
-      title="设备配对"
+      :title="t('settings.sync.pairDialogTitle')"
       width="480px"
       append-to-body
     >
       <ol class="help-list">
-        <li>手机安装「浮云剪贴板」，与电脑连同一个 Wi-Fi</li>
-        <li>点击「扫码授权手机」，用手机扫描二维码</li>
-        <li>扫不到时，在手机 App 里手动输入地址与 6 位配对码</li>
+        <li>{{ t('settings.sync.pairStep1') }}</li>
+        <li>{{ t('settings.sync.pairStep2') }}</li>
+        <li>{{ t('settings.sync.pairStep3') }}</li>
       </ol>
     </el-dialog>
 
     <el-dialog
       v-model="mirrorHelpOpen"
-      title="投屏连接"
+      :title="t('settings.sync.mirrorDialogTitle')"
       width="480px"
       append-to-body
     >
       <ol class="help-list">
-        <li>USB：手机开启「USB 调试」，插线后在手机上点「允许」</li>
-        <li>无线：插着线点「USB 转无线」可拔线使用；纯无线点「无线配对」，按提示输入配对码</li>
-        <li>中文输入：先在投屏画面里点一下手机输入框，再打字</li>
+        <li>{{ t('settings.sync.mirrorStep1') }}</li>
+        <li>{{ t('settings.sync.mirrorStep2') }}</li>
+        <li>{{ t('settings.sync.mirrorStep3') }}</li>
       </ol>
       <p class="help-note">
-        画面只经 USB 或局域网传输，不经过服务器。
+        {{ t('settings.sync.mirrorNote') }}
       </p>
     </el-dialog>
   </div>
@@ -356,7 +356,7 @@ async function onStopMirror() {
     mirrorStopping.value = true
     try {
         await MirrorService.stop()
-        ElMessage.success('已停止投屏')
+        ElMessage.success(t('settings.sync.mirrorStoppedToast'))
     } catch (e) {
         ElMessage.error({message: parseErrorMessage(e) || String(e), duration: 5000})
     } finally {
@@ -378,19 +378,22 @@ async function refreshLinkStatus() {
   }
 }
 
-const QUALITY_HINTS = {
-  smooth: '长边 1280 · 30fps · 6Mbps — 省流量，适合弱网',
-  balanced: '长边 1600 · 30fps · 8Mbps — 延迟与画质均衡（默认）',
-  hd: '长边 1920 · 60fps · 16Mbps — 高刷顺滑，USB 首选',
-  native: '原生分辨率 · 60fps · 24Mbps — 接近手机原生体验，建议 USB',
+const QUALITY_HINT_KEYS = {
+  smooth: 'settings.sync.qualityHintSmooth',
+  balanced: 'settings.sync.qualityHintBalanced',
+  hd: 'settings.sync.qualityHintHd',
+  native: 'settings.sync.qualityHintNative',
 }
-const qualityHint = computed(() => QUALITY_HINTS[qualityMode.value] || '')
+const qualityHint = computed(() => {
+  const key = QUALITY_HINT_KEYS[qualityMode.value]
+  return key ? t(key) : ''
+})
 
 // 保存画质模式（后端持久化，下次开启投屏生效）
 async function onQualityChange(mode) {
   try {
     await MirrorService.setQuality(mode)
-    ElMessage.success('画质模式已保存，重开投屏后生效')
+    ElMessage.success(t('settings.sync.qualitySavedToast'))
   } catch (e) {
     ElMessage.error({message: parseErrorMessage(e) || String(e), duration: 5000})
   }
@@ -420,11 +423,11 @@ function connLabel(d) {
 function lastUsedLabel(ms) {
   if (!ms) return ''
   const min = Math.floor((Date.now() - ms) / 60000)
-  if (min < 1) return '刚刚'
-  if (min < 60) return `${min} 分钟前`
+  if (min < 1) return t('settings.sync.justNow')
+  if (min < 60) return t('settings.sync.minutesAgo', {n: min})
   const h = Math.floor(min / 60)
-  if (h < 24) return `${h} 小时前`
-  return `${Math.floor(h / 24)} 天前`
+  if (h < 24) return t('settings.sync.hoursAgo', {n: h})
+  return t('settings.sync.daysAgo', {n: Math.floor(h / 24)})
 }
 
 // 历史设备一键重连：无线先 adb connect（幂等），再开启投屏
@@ -446,7 +449,7 @@ async function startMirrorWithSerial(serial) {
   mirrorStarting.value = true
   try {
     await MirrorService.start(serial || undefined)
-    ElMessage.success('投屏已开启')
+    ElMessage.success(t('settings.sync.mirrorStartedToast'))
     refreshDeviceHistory()
     refreshMirrorSession()
   } catch (e) {
@@ -465,7 +468,7 @@ async function onEnableWireless() {
   wirelessStarting.value = true
   try {
     const r = await MirrorService.enableWireless()
-    ElMessage.success(`无线连接已建立（${r.serial}），现在可以拔掉 USB 线`)
+    ElMessage.success(t('settings.sync.wirelessConnectedToast', {serial: r.serial}))
     await startMirrorWithSerial(r.serial)
   } catch (e) {
     ElMessage.error({message: parseErrorMessage(e) || String(e), duration: 6000})
@@ -481,10 +484,10 @@ async function onConnectWireless() {
   try {
     const r = await ElMessageBox.prompt(
       knownIp
-        ? `已检测到同步连接的手机 IP：${knownIp}。确认无误后点确定即可`
-        : '请输入手机的 WiFi IP 地址（手机：设置 → WLAN → 当前网络 可查看）',
-      '无线投屏',
-      {inputValue: knownIp, inputPattern: /^\d{1,3}(\.\d{1,3}){3}$/, inputErrorMessage: 'IP 地址格式不正确'},
+        ? t('settings.sync.ipKnownHint', {ip: knownIp})
+        : t('settings.sync.ipHint'),
+      t('settings.sync.ipDialogTitle'),
+      {inputValue: knownIp, inputPattern: /^\d{1,3}(\.\d{1,3}){3}$/, inputErrorMessage: t('settings.sync.ipInvalid')},
     )
     ip = r.value.trim()
   } catch { return }
@@ -496,22 +499,22 @@ async function onConnectWireless() {
       r = await MirrorService.connectWireless({ip})
     } catch {
       // 直连失败 → 引导配对流程（无线调试端口随机，需配对后按显示端口连接）
-      ElMessage.info({message: '直连失败，请改用「无线调试」配对：手机 → 开发者选项 → 无线调试 → 使用配对码配对设备', duration: 8000})
+      ElMessage.info({message: t('settings.sync.directFailedHint'), duration: 8000})
       const pr = await ElMessageBox.prompt(
-        '输入手机无线调试弹窗中显示的「配对 IP 地址与端口」（如 192.168.0.5:37845）',
-        '无线配对',
-        {inputPattern: /^\d{1,3}(\.\d{1,3}){3}:\d+$/, inputErrorMessage: '格式应为 IP:端口'},
+        t('settings.sync.pairAddrPrompt'),
+        t('settings.sync.wirelessPair'),
+        {inputPattern: /^\d{1,3}(\.\d{1,3}){3}:\d+$/, inputErrorMessage: t('settings.sync.ipPortInvalid')},
       )
-      const pc = await ElMessageBox.prompt('输入 6 位配对码', '无线配对', {inputPattern: /^\d{6}$/, inputErrorMessage: '应为 6 位数字'})
+      const pc = await ElMessageBox.prompt(t('settings.sync.pairCodePrompt'), t('settings.sync.wirelessPair'), {inputPattern: /^\d{6}$/, inputErrorMessage: t('settings.sync.pairCodeInvalid')})
       const cr = await ElMessageBox.prompt(
-        '配对成功后，输入无线调试页面上显示的「IP 地址与端口」（无线调试主界面第一行）',
-        '连接无线调试',
-        {inputPattern: /^\d{1,3}(\.\d{1,3}){3}:\d+$/, inputErrorMessage: '格式应为 IP:端口'},
+        t('settings.sync.wirelessAddrPrompt'),
+        t('settings.sync.connectWirelessTitle'),
+        {inputPattern: /^\d{1,3}(\.\d{1,3}){3}:\d+$/, inputErrorMessage: t('settings.sync.ipPortInvalid')},
       )
       const [pairIp, pairPort] = pr.value.trim().split(':')
       const [cIp, cPort] = cr.value.trim().split(':')
       if (cIp !== ip) {
-        ElMessage.warning('两次输入的 IP 不同，将以最后一次为准')
+        ElMessage.warning(t('settings.sync.ipDiffWarning'))
       }
       r = await MirrorService.connectWireless({
         ip: cIp,
@@ -520,7 +523,7 @@ async function onConnectWireless() {
         pairCode: pc.value.trim(),
       })
     }
-    ElMessage.success(`无线连接成功（${r.serial}）`)
+    ElMessage.success(t('settings.sync.wirelessConnectedShort', {serial: r.serial}))
     await startMirrorWithSerial(r.serial)
   } catch (e) {
     ElMessage.error({message: parseErrorMessage(e) || String(e), duration: 6000})
