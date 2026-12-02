@@ -1,4 +1,4 @@
-import {computed, onBeforeUnmount, onMounted, ref} from 'vue'
+import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 
 /**
  * 卡片轮播舞台交互：拖拽滑动 / 松手惯性 / 吸附到最近卡 / 滚轮翻页 / 左右导航长按连翻。
@@ -223,12 +223,20 @@ export function useCarouselStage({
         if (idx >= 0) scrollPos.value = idx * step
     }
 
-    onMounted(() => {
-        stageRef.value?.addEventListener('wheel', onWheel, {passive: false})
-    })
+    // 舞台元素在 v-if/v-else 分支里（排序模式会换成另一套 DOM），
+    // 挂载时不一定存在 → 不能只在 onMounted 挂一次，必须跟着 ref 变化走。
+    // 同一元素重复 addEventListener 是幂等的，不必去重。
+    const bindWheel = (el) => el?.addEventListener('wheel', onWheel, {passive: false})
+    const unbindWheel = (el) => el?.removeEventListener('wheel', onWheel)
+
+    onMounted(() => bindWheel(stageRef.value))
+    watch(stageRef, (el, prev) => {
+        unbindWheel(prev)
+        bindWheel(el)
+    }, {flush: 'post'})
 
     onBeforeUnmount(() => {
-        stageRef.value?.removeEventListener('wheel', onWheel)
+        unbindWheel(stageRef.value)
         document.removeEventListener('mousemove', onStageMouseMove)
         document.removeEventListener('mouseup', onStageMouseUp)
         stopInertia()
