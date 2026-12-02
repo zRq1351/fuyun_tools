@@ -16,4 +16,5 @@ pub mod tray_menu;
 pub mod window_gc;
 pub mod window_manager;
 pub mod window_overlay;
+pub mod window_position;
 pub mod window_preview;
