@@ -80,7 +80,9 @@
             alt="授权二维码"
           >
           <div class="qr-side">
-            <div class="qr-code">{{ status.pairingCode || '------' }}</div>
+            <div class="qr-code">
+              {{ status.pairingCode || '------' }}
+            </div>
             <div class="qr-meta">
               <span v-if="status.pairingCode && status.pairingExpiresInSecs > 0">
                 {{ $t('settings.sync.expiresIn', {secs: status.pairingExpiresInSecs}) }}
@@ -194,16 +196,35 @@
           v-if="deviceHistory.length"
           class="history"
         >
-          <span class="muted">最近</span>
-          <button
-            v-for="d in deviceHistory"
-            :key="d.serial"
-            class="chip"
-            :title="d.serial"
-            @click="onReconnectDevice(d)"
-          >
-            {{ d.name }}
-          </button>
+          <div class="history-head">
+            <span class="history-label">最近连接</span>
+            <span class="history-count">{{ deviceHistory.length }} 台</span>
+          </div>
+          <div class="hist-list">
+            <button
+              v-for="d in deviceHistory"
+              :key="d.serial"
+              class="hist-item"
+              :class="{ online: d.online, busy: reconnecting === d.serial }"
+              :title="`${d.serial} · ${d.online ? '在线' : '离线'} · 点击重连`"
+              @click="onReconnectDevice(d)"
+            >
+              <span
+                class="dot"
+                :class="{ on: d.online }"
+              />
+              <span class="hist-name">{{ d.name }}</span>
+              <span
+                class="hist-tag"
+                :class="connLabel(d) === 'WiFi' ? 'wifi' : 'usb'"
+              >{{ connLabel(d) }}</span>
+              <span class="hist-time">{{ lastUsedLabel(d.lastUsedMs) }}</span>
+              <span
+                v-if="reconnecting === d.serial"
+                class="hist-spin"
+              />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -343,16 +364,6 @@ async function onStopMirror() {
         refreshMirrorSession()
         refreshLinkStatus()
     }
-}
-
-/** 最近活跃时间的友好展示 */
-function lastSeenLabel(ms) {
-    const diff = Date.now() - Number(ms || 0)
-    if (!ms || diff < 0) return '—'
-    if (diff < 60_000) return '刚刚'
-    if (diff < 3600_000) return `${Math.floor(diff / 60_000)} 分钟前`
-    const d = new Date(Number(ms))
-    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }
 
 async function refreshLinkStatus() {
@@ -813,33 +824,116 @@ onUnmounted(() => {
 }
 
 .session,
+/* 最近连接：设备数据行（在线态 / 名称 / 连接方式 / 最近使用） */
 .history {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 9px;
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--fy-border-light);
   font-size: 12.5px;
 }
 
-.history {
-  flex-wrap: wrap;
+.history-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
-.chip {
-  padding: 2px 10px;
-  border: 1px solid var(--fy-border-light);
-  border-radius: 999px;
-  background: none;
+.history-label {
+  color: var(--fy-text-muted);
   font-size: 12px;
-  color: var(--fy-text-secondary);
-  cursor: pointer;
 }
 
-.chip:hover {
+.history-count {
+  color: var(--fy-text-muted);
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.hist-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hist-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--fy-border-light);
+  border-radius: 8px;
+  background: var(--fy-bg-hover);
+  color: var(--fy-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color var(--fy-duration-fast) var(--fy-ease-out),
+    background var(--fy-duration-fast) var(--fy-ease-out),
+    transform var(--fy-duration-fast) var(--fy-ease-out);
+}
+
+.hist-item:hover {
   color: var(--fy-text-primary);
-  border-color: var(--fy-text-muted);
+  border-color: var(--fy-border-hover);
+  transform: translateY(-1px);
+}
+
+.hist-item.online {
+  border-color: var(--fy-border-active);
+}
+
+.hist-item.busy {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.hist-name {
+  overflow: hidden;
+  color: var(--fy-text-primary);
+  font-weight: var(--fy-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hist-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.hist-tag.usb {
+  background: var(--fy-accent-bg);
+  color: var(--fy-text-accent);
+}
+
+.hist-tag.wifi {
+  background: var(--fy-success-bg);
+  color: var(--fy-success);
+}
+
+.hist-time {
+  color: var(--fy-text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.hist-spin {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--fy-border-hover);
+  border-top-color: var(--fy-accent);
+  border-radius: 50%;
+  animation: hist-spin 0.7s linear infinite;
+}
+
+@keyframes hist-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* 服务行 */
