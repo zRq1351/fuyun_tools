@@ -496,13 +496,8 @@ body {
   padding-top: 10px;
 }
 
-.group-grid,
-.group-grid.cols-2,
-.group-grid.cols-3 {
-  display: grid;
-  grid-template-columns: 1fr !important;
-  column-gap: 0 !important;
-}
+/* 网格列数由各分页自己的 scoped 样式定义（ClipboardSettings / RecordingSettings），
+   这里不要再做全局覆盖——曾经的 `1fr !important` 把所有 cols-2/cols-3 压成单列 */
 
 .setting-group {
   border: none;

@@ -437,7 +437,7 @@ html.light,
 
     --fy-text-primary: #1A1A1C;
     --fy-text-secondary: #55555D;
-    --fy-text-muted: #95959E;
+    --fy-text-muted: #6E6E78;
     --fy-text-inverse: #FFFFFF;
     --fy-text-accent: #2C5BD6;
 
@@ -458,6 +458,8 @@ html.light,
     --fy-warning-bg: rgba(168, 100, 18, 0.08);
     --fy-danger: #B4322C;
     --fy-danger-bg: rgba(180, 50, 44, 0.07);
+    --fy-danger-bg-hover: rgba(180, 50, 44, 0.12);
+    --fy-bg-danger: #B4322C;
     --fy-info: #6B6B74;
 
     --fy-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
@@ -545,6 +547,8 @@ html.dark,
     --fy-warning-bg: rgba(217, 164, 91, 0.12);
     --fy-danger: #E06C63;
     --fy-danger-bg: rgba(224, 108, 99, 0.12);
+    --fy-danger-bg-hover: rgba(224, 108, 99, 0.18);
+    --fy-bg-danger: #E06C63;
     --fy-info: #6E6E78;
 
     --fy-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
@@ -611,7 +615,7 @@ html.eye-care,
 
     --fy-text-primary: #2E2A24;
     --fy-text-secondary: #565043;
-    --fy-text-muted: #8B8271;
+    --fy-text-muted: #6E6656;
     --fy-text-inverse: #FBF8F2;
     --fy-text-accent: #7A5C3E;
 
@@ -632,6 +636,8 @@ html.eye-care,
     --fy-warning-bg: rgba(148, 101, 28, 0.1);
     --fy-danger: #A6473C;
     --fy-danger-bg: rgba(166, 71, 60, 0.09);
+    --fy-danger-bg-hover: rgba(166, 71, 60, 0.14);
+    --fy-bg-danger: #A6473C;
     --fy-info: #857C6D;
 
     --fy-shadow: 0 1px 2px rgba(60, 48, 32, 0.06);

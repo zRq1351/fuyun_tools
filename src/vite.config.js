@@ -88,8 +88,8 @@ export default defineConfig(({mode}) => {
                         if (id.includes('/node_modules/element-plus/') || id.includes('/node_modules/@element-plus/')) {
                             return 'vendor-element-plus'
                         }
-                        // 拖拽排序库
-                        if (id.includes('/node_modules/sortablejs/') || id.includes('/node_modules/vuedraggable/')) {
+                        // 拖拽排序库（项目只用 sortablejs；vuedraggable / vue-virtual-scroller / @vueuse 均未安装）
+                        if (id.includes('/node_modules/sortablejs/')) {
                             return 'vendor-sortable'
                         }
                         // Markdown 渲染
@@ -100,20 +100,13 @@ export default defineConfig(({mode}) => {
                         if (id.includes('/node_modules/lucide-vue-next/')) {
                             return 'vendor-icons'
                         }
-                        // 虚拟滚动
-                        if (id.includes('/node_modules/vue-virtual-scroller/')) {
-                            return 'vendor-virtual'
-                        }
-                        // 工具库
-                        if (id.includes('/node_modules/@vueuse/')) {
-                            return 'vendor-utils'
-                        }
                     }
                 }
             },
             outDir: 'dist',
             emptyOutDir: true,
-            chunkSizeWarningLimit: 2000,
+            // 超限 chunk 应当暴露出来（当前最大是 element-plus 单 chunk ~1.1MB）
+            chunkSizeWarningLimit: 500,
         },
         resolve: {
             dedupe: ['vue'],
