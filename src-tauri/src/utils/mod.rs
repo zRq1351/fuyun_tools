@@ -10,6 +10,7 @@ pub mod document_database;
 pub mod document_database_schema;
 pub mod document_text_extract;
 pub mod icon_extractor;
+pub mod image_blob_io;
 pub mod image_clipboard;
 pub mod image_shrink;
 pub mod image_store;
