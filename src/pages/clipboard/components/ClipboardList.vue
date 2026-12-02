@@ -37,7 +37,7 @@
       @mousedown="onStageMouseDown"
     >
       <button
-        v-if="selectedIndex > 0"
+        v-if="currentIndex > 0"
         class="nav-arrow nav-prev"
         @mousedown.stop="startNavRepeat(-1)"
         @mouseup.stop="stopNavRepeat"
@@ -46,7 +46,7 @@
         ‹
       </button>
       <button
-        v-if="selectedIndex < stackItems.length - 1"
+        v-if="currentIndex < stackItems.length - 1"
         class="nav-arrow nav-next"
         @mousedown.stop="startNavRepeat(1)"
         @mouseup.stop="stopNavRepeat"
@@ -162,11 +162,12 @@
 </template>
 
 <script setup>
-import {computed, onBeforeUnmount, onMounted, ref, watch, nextTick} from 'vue'
+import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {Close, FullScreen, Link, Loading, Star} from '@element-plus/icons-vue'
 import {openUrl as openExternalUrl} from '@tauri-apps/plugin-opener'
 import {useI18n} from 'vue-i18n'
 import {useSortableReorder} from '../../../composables/useSortableReorder'
+import {useCarouselStage} from '../../../composables/useCarouselStage'
 import FormattedContent from '../../../components/FormattedContent.vue'
 
 const {t} = useI18n()
@@ -254,7 +255,7 @@ const visibleCards = computed(() => {
 const cardStyle = (index) => {
   const w = containerWidth.value
   const viewCenter = w / 2 - CARD_WIDTH / 2
-  const moving = dragActive || inertiaId
+  const moving = stageMoving.value
   const searching = (props.highlightKeyword || '').trim().length > 0
 
   // Spread out during drag so cards don't block each other
@@ -287,7 +288,7 @@ const cardStyle = (index) => {
     transform: `translateX(${cardX}px) translateY(-50%) scale(${scale})`,
     opacity,
     zIndex,
-    transition: dragActive ? 'none' : undefined,
+    transition: dragActive.value ? 'none' : undefined,
     // Solid bg during motion, glass only when stationary — massive perf win
     background: (moving || far) ? 'var(--fy-bg-surface)' : undefined,
     backdropFilter: (moving || far) ? 'none' : undefined,
@@ -342,243 +343,60 @@ const openWebUrl = async (v) => {
   } catch (e) { /* ignore */ }
 }
 
-// --- Scroll / drag state ---
-const scrollPos = ref(0)  // current scroll offset in px
-let dragStartX = 0
-let dragStartScroll = 0
-let dragActive = false
-let dragMoved = false
-
-// Derived: which card is closest to center
-const selectedIndex = computed(() => {
-  if (props.visibleHistory.length === 0) return 0
-  return Math.max(0, Math.min(props.visibleHistory.length - 1,
-    Math.round(scrollPos.value / CARD_STEP)))
+// 轮播交互（拖拽 / 惯性 / 滚轮 / 导航）见 composables/useCarouselStage
+const {
+  scrollPos,
+  dragActive,
+  moving: stageMoving,
+  currentIndex,
+  onStageClick,
+  onStageMouseDown,
+  startNavRepeat,
+  stopNavRepeat,
+  jumpToStart,
+  jumpToEnd,
+  syncScrollTo,
+} = useCarouselStage({
+  stageRef,
+  itemCount: () => props.visibleHistory.length,
+  step: CARD_STEP,
+  onSelectIndex: (idx) => {
+    const id = props.visibleHistory[idx]?.id
+    if (id) props.updateSelection(id, false, null, null)
+  },
+  resolveIndexFromPoint: (e) => {
+    const card = document.elementFromPoint(e.clientX, e.clientY)?.closest('.clipboard-item')
+    const id = card?.id?.replace('clipboard-item-', '')
+    return id ? props.visibleHistory.findIndex((entry) => entry.id === id) : -1
+  },
 })
 
-// Auto-load more when approaching end of loaded items
+// 接近末尾自动加载
 const LOAD_MORE_GAP = 5
-watch(selectedIndex, (idx) => {
+watch(currentIndex, (idx) => {
   if (props.hasMore && !props.isLoadingPage && idx >= props.visibleHistory.length - LOAD_MORE_GAP) {
     emit('load-more-intent')
   }
 })
 
-// Keep scrollPos synced with external selection changes
-const syncScrollToSelection = () => {
-  const idx = props.visibleHistory.findIndex(e => e.id === props.selectedItemId)
-  if (idx >= 0) {
-    scrollPos.value = idx * CARD_STEP
-  }
-}
-
-const onStageMouseDown = (e) => {
-  if (e.button !== 0) return
-  if (e.target.closest('.action-btn')) return
-  stopInertia()
-  dragStartX = e.clientX
-  dragStartScroll = scrollPos.value
-  dragActive = true
-  dragMoved = false
-  velocitySamples = []
-  document.body.style.userSelect = 'none'
-  document.addEventListener('mousemove', onStageMouseMove)
-  document.addEventListener('mouseup', onStageMouseUp)
-}
-
-const onStageMouseMove = (e) => {
-  if (!dragActive) return
-  const delta = e.clientX - dragStartX
-  if (!dragMoved && Math.abs(delta) > 3) dragMoved = true
-  if (!dragMoved) return
-  // RAF-throttle: batch all mousemove events into at most one update per frame
-  pendingScroll = dragStartScroll - delta
-  if (!rafPending) {
-    rafPending = true
-    requestAnimationFrame(() => {
-      rafPending = false
-      scrollPos.value = pendingScroll
-      if (dragActive) {
-        velocitySamples.push({ time: performance.now(), pos: scrollPos.value })
-        if (velocitySamples.length > 5) velocitySamples.shift()
-      }
-    })
-  }
-}
-
-let rafPending = false
-let pendingScroll = 0
-
-const onStageMouseUp = () => {
-  const wasDragged = dragMoved
-  dragActive = false
-  document.body.style.removeProperty('user-select')
-  document.removeEventListener('mousemove', onStageMouseMove)
-  document.removeEventListener('mouseup', onStageMouseUp)
-
-  if (!wasDragged) return
-  skipNextClick = true
-  // Reset flag on next tick — handles case where mouseup happens outside stage
-  // and no click event fires to consume the flag
-  setTimeout(() => { skipNextClick = false }, 0)
-
-  // Calculate velocity from recent samples (px/ms)
-  let vx = 0
-  if (velocitySamples.length >= 2) {
-    const first = velocitySamples[0]
-    const last = velocitySamples[velocitySamples.length - 1]
-    const dt = last.time - first.time
-    if (dt > 0) vx = (last.pos - first.pos) / dt
-  }
-  velocitySamples = []
-
-  const absV = Math.abs(vx)
-  if (absV < 0.02) {
-    snapToNearest()
-    return
-  }
-  startInertia(vx)
-}
-
-// --- Inertia animation ---
-const FRICTION = 0.88
-const MIN_SPEED = 0.02
-
-const startInertia = (velocity) => {
-  stopInertia()
-  let v = Math.max(-1.5, Math.min(1.5, velocity))
-  const maxPos = Math.max(0, (props.visibleHistory.length - 1) * CARD_STEP)
-  const animate = () => {
-    scrollPos.value += v * 16
-    v *= FRICTION
-
-    // Bounce at edges
-    if (scrollPos.value < 0) { scrollPos.value = 0; v = Math.abs(v) * 0.3 }
-    if (scrollPos.value > maxPos) { scrollPos.value = maxPos; v = -Math.abs(v) * 0.3 }
-
-    if (Math.abs(v) > MIN_SPEED) {
-      inertiaId = requestAnimationFrame(animate)
-    } else {
-      inertiaId = null
-      snapToNearest()
-    }
-  }
-  inertiaId = requestAnimationFrame(animate)
-}
-
-const stopInertia = () => {
-  if (inertiaId) { cancelAnimationFrame(inertiaId); inertiaId = null }
-}
-
-const snapToNearest = () => {
-  const nearestIdx = Math.max(0, Math.min(props.visibleHistory.length - 1,
-    Math.round(scrollPos.value / CARD_STEP)))
-  scrollPos.value = nearestIdx * CARD_STEP
-  navigateTo(nearestIdx)
-}
-
-let velocitySamples = []
-let inertiaId = null
-
-let skipNextClick = false
-
-const handleClick = (entryId) => {
-  if (skipNextClick) { skipNextClick = false; return }
-  const idx = props.visibleHistory.findIndex(e => e.id === entryId)
-  if (idx >= 0) navigateTo(idx)
-}
-
-// Stage-level click: use elementFromPoint to hit the correct card
-// (per-card @click fails when cards overlap — the topmost card captures all clicks)
-const onStageClick = (e) => {
-  if (skipNextClick) { skipNextClick = false; return }
-  const el = document.elementFromPoint(e.clientX, e.clientY)
-  const card = el?.closest('.clipboard-item')
-  if (!card) return
-  const id = card.id?.replace('clipboard-item-', '')
-  if (id) {
-    const idx = props.visibleHistory.findIndex(entry => entry.id === id)
-    if (idx >= 0) navigateTo(idx)
-  }
-}
-
-const navigateTo = (idx) => {
-  const id = props.visibleHistory[idx]?.id
-  if (id) {
-    scrollPos.value = idx * CARD_STEP
-    props.updateSelection(id, false, null, null)
-  }
-}
-
-// Long-press repeat for nav arrows
-let navRepeatDelayId = null
-let navRepeatIntervalId = null
-let navRepeatDir = 0
-
-const startNavRepeat = (dir) => {
-  navRepeatDir = dir
-  navigateTo(selectedIndex.value + dir)
-  navRepeatDelayId = setTimeout(() => {
-    navRepeatIntervalId = setInterval(() => {
-      const next = selectedIndex.value + navRepeatDir
-      if (next < 0 || next >= props.visibleHistory.length) { stopNavRepeat(); return }
-      navigateTo(next)
-    }, 120)
-  }, 400)
-}
-
-const stopNavRepeat = () => {
-  if (navRepeatDelayId) { clearTimeout(navRepeatDelayId); navRepeatDelayId = null }
-  if (navRepeatIntervalId) { clearInterval(navRepeatIntervalId); navRepeatIntervalId = null }
-  navRepeatDir = 0
-}
-
-const jumpToStart = () => navigateTo(0)
-const jumpToEnd = () => navigateTo(props.visibleHistory.length - 1)
-
-// Sync scroll position when selection changes externally (keyboard, etc.)
+// 外部选中变化（键盘等）时同步滚动位置，不回写选中避免环路
 watch(() => props.selectedItemId, () => {
-  if (dragActive) return
-  const idx = props.visibleHistory.findIndex(e => e.id === props.selectedItemId)
-  if (idx >= 0) {
-    scrollPos.value = idx * CARD_STEP
-  }
+  if (dragActive.value) return
+  const idx = props.visibleHistory.findIndex((e) => e.id === props.selectedItemId)
+  if (idx >= 0) syncScrollTo(idx)
 })
-
-let wheelTimer = null
-const WHEEL_GAP = 200
-
-const onWheel = (e) => {
-  e.preventDefault()
-  if (wheelTimer) return
-  wheelTimer = setTimeout(() => { wheelTimer = null }, WHEEL_GAP)
-  const current = selectedIndex.value
-  if (current < 0 || props.visibleHistory.length === 0) return
-  if (e.deltaY < 0 && current < props.visibleHistory.length - 1) {
-    navigateTo(current + 1)
-  } else if (e.deltaY > 0 && current > 0) {
-    navigateTo(current - 1)
-  }
-}
 
 onMounted(() => {
   containerWidth.value = contentRef.value?.clientWidth || 800
-  syncScrollToSelection()
+  syncScrollTo(props.visibleHistory.findIndex(e => e.id === props.selectedItemId))
   resizeObserver = new ResizeObserver(() => {
     containerWidth.value = contentRef.value?.clientWidth || 800
   })
   if (contentRef.value) resizeObserver.observe(contentRef.value)
-  stageRef.value?.addEventListener('wheel', onWheel, {passive: false})
 })
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
-  stageRef.value?.removeEventListener('wheel', onWheel)
-  // 拖拽中卸载时清理 document 级监听
-  document.removeEventListener('mousemove', onStageMouseMove)
-  document.removeEventListener('mouseup', onStageMouseUp)
-  stopInertia()
-  stopNavRepeat()
 })
 
 defineExpose({contentRef, jumpToStart, jumpToEnd})
