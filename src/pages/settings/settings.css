@@ -561,6 +561,17 @@ body {
   max-width: 240px;
 }
 
+/* 两列里的「输入框 + 按钮组」：允许收缩、按钮收窄，避免溢出格子 */
+.group-grid.cols-2 > .el-form-item .el-input-group,
+.group-grid.cols-3 > .el-form-item .el-input-group {
+  min-width: 0;
+}
+
+.group-grid.cols-2 > .el-form-item .el-input-group__append .el-button,
+.group-grid.cols-3 > .el-form-item .el-input-group__append .el-button {
+  padding: 0 6px;
+}
+
 .setting-group {
   border: none;
   background: transparent;

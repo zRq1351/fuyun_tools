@@ -35,8 +35,7 @@
             </div>
           </el-form-item>
         </div>
-        <!-- 快捷键录入需要整行：输入框 + 按钮组，两列会挤 -->
-        <div class="group-grid">
+        <div class="group-grid cols-2">
           <el-form-item :label="$t('settings.clipboard.openTextWindow')">
             <el-input
               :model-value="textDisplayValue"
