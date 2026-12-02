@@ -11,7 +11,7 @@ use base64::Engine;
 use image::imageops::FilterType;
 use image::{DynamicImage, RgbaImage};
 use lru::LruCache;
-use tauri::{AppHandle, Emitter};
+use tauri::Emitter;
 
 use crate::sync::{lock_arc_mutex, Mutex};
 use crate::utils::image_store;
@@ -49,9 +49,9 @@ pub fn is_preview_ready(item_id: &str) -> bool {
 
 #[derive(Clone)]
 pub(crate) struct PendingImageData {
-    rgba: Arc<Vec<u8>>,
-    width: u32,
-    height: u32,
+    pub(crate) rgba: Arc<Vec<u8>>,
+    pub(crate) width: u32,
+    pub(crate) height: u32,
 }
 
 /// 预览生成任务
@@ -165,7 +165,7 @@ impl PreviewGenerator {
         }
     }
 
-    fn submit_task(&self, task: PreviewGenerationTask) {
+    pub(crate) fn submit_task(&self, task: PreviewGenerationTask) {
         if let Err(e) = self.task_tx.try_send(task) {
             log::warn!("提交预览生成任务失败: {}", e);
         }
