@@ -311,7 +311,11 @@ const cardStyle = (index) => {
 
   const scale = Math.max(scaleMin, 1 - absDist / (w * scaleDecay))
   const opacity = 1
-  const zIndex = 200 - Math.floor(absDist / CARD_STEP) * 5
+  // Math.floor 有个致命边界：scrollPos 不为整数时（自由滚动/惯性停下位置有偏差），
+  // 中心卡与相邻卡的 absDist 都不足一个 CARD_STEP，floor 后都是 0 → 两卡 z 相同，
+  // DOM 靠后的右卡会整体画在中心卡之上（用户截图：2/7 盖住 1/7）。
+  // 用 Math.round 保证「离中心越近 z 越高」严格成立。
+  const zIndex = 200 - Math.round(absDist / CARD_STEP) * 5
 
   return {
     left: '0px',
