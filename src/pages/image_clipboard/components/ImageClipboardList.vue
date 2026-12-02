@@ -190,7 +190,7 @@
 import {computed, onBeforeUnmount, onMounted, ref, watch, nextTick} from 'vue'
 import {Close, Download, FullScreen, Loading, Star} from '@element-plus/icons-vue'
 import {useI18n} from 'vue-i18n'
-import Sortable from 'sortablejs'
+import {useSortableReorder} from '../../../composables/useSortableReorder'
 import {visibleToRawIndex} from '../historyListUtils'
 
 const {t} = useI18n()
@@ -237,69 +237,18 @@ const stageRef = ref(null)
 const sortableRef = ref(null)
 const containerWidth = ref(800)
 let resizeObserver = null
-let sortableInstance = null
 
-// Sort mode: initialize SortableJS when entering reorder mode
-watch(() => props.isReorderMode, async (newVal) => {
-  if (newVal) {
-    await nextTick()
-    initSortable()
-  } else {
-    destroySortable()
-  }
+// 排序模式：拖拽逻辑见 composables/useSortableReorder（与文字列表共用）
+useSortableReorder({
+  listRef: sortableRef,
+  isActive: () => props.isReorderMode,
+  getItemList: () => props.visibleHistory,
+  onReorder: (list) => {
+    if (typeof props.onReorder === 'function') props.onReorder(list)
+  },
+  // 图片卡片更高，拖到窗口边缘时需要自动滚动
+  sortable: {scroll: true, scrollSensitivity: 60, scrollSpeed: 15},
 })
-
-const initSortable = () => {
-  if (!sortableRef.value || sortableInstance) return
-  sortableInstance = Sortable.create(sortableRef.value, {
-    animation: 200,
-    forceFallback: true,
-    delay: 500,
-    delayOnTouchOnly: true,
-    ghostClass: 'sortable-ghost',
-    chosenClass: 'sortable-chosen',
-    dragClass: 'sortable-drag',
-    fallbackClass: 'sortable-fallback',
-    fallbackOnBody: true,
-    fallbackTolerance: 3,
-    swapThreshold: 0.65,
-    scroll: true,
-    scrollSensitivity: 60,
-    scrollSpeed: 15,
-    onStart: () => {
-      setTimeout(() => {
-        const el = document.querySelector('.sortable-fallback')
-        if (!el) return
-        const move = (e) => {
-          el.style.left = (e.clientX - el.offsetWidth / 2) + 'px'
-          el.style.top = (e.clientY - el.offsetHeight / 2) + 'px'
-        }
-        document.addEventListener('mousemove', move)
-        document.addEventListener('mouseup', function up() {
-          document.removeEventListener('mousemove', move)
-          document.removeEventListener('mouseup', up)
-        })
-      }, 50)
-    },
-    onEnd: (evt) => {
-      if (evt.oldIndex !== evt.newIndex) {
-        const list = [...props.visibleHistory]
-        const [moved] = list.splice(evt.oldIndex, 1)
-        list.splice(evt.newIndex, 0, moved)
-        if (typeof props.onReorder === 'function') {
-          props.onReorder(list)
-        }
-      }
-    }
-  })
-}
-
-const destroySortable = () => {
-  if (sortableInstance) {
-    sortableInstance.destroy()
-    sortableInstance = null
-  }
-}
 
 // --- Scroll state ---
 const scrollPos = ref(0)

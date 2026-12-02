@@ -166,7 +166,7 @@ import {computed, onBeforeUnmount, onMounted, ref, watch, nextTick} from 'vue'
 import {Close, FullScreen, Link, Loading, Star} from '@element-plus/icons-vue'
 import {openUrl as openExternalUrl} from '@tauri-apps/plugin-opener'
 import {useI18n} from 'vue-i18n'
-import Sortable from 'sortablejs'
+import {useSortableReorder} from '../../../composables/useSortableReorder'
 import FormattedContent from '../../../components/FormattedContent.vue'
 
 const {t} = useI18n()
@@ -212,66 +212,16 @@ const sortableRef = ref(null)
 const containerWidth = ref(800)
 
 let resizeObserver = null
-let sortableInstance = null
 
-// Sort mode: initialize SortableJS when entering reorder mode
-watch(() => props.isReorderMode, async (newVal) => {
-  if (newVal) {
-    await nextTick()
-    initSortable()
-  } else {
-    destroySortable()
-  }
+// 排序模式：拖拽逻辑见 composables/useSortableReorder（与图片列表共用）
+useSortableReorder({
+  listRef: sortableRef,
+  isActive: () => props.isReorderMode,
+  getItemList: () => props.visibleHistory,
+  onReorder: (list) => {
+    if (typeof props.onReorder === 'function') props.onReorder(list)
+  },
 })
-
-const initSortable = () => {
-  if (!sortableRef.value || sortableInstance) return
-  sortableInstance = Sortable.create(sortableRef.value, {
-    animation: 200,
-    forceFallback: true,
-    delay: 500,
-    delayOnTouchOnly: true,
-    ghostClass: 'sortable-ghost',
-    chosenClass: 'sortable-chosen',
-    dragClass: 'sortable-drag',
-    fallbackClass: 'sortable-fallback',
-    fallbackTolerance: 3,
-    fallbackOnBody: true,
-    swapThreshold: 0.65,
-    onStart: () => {
-      setTimeout(() => {
-        const el = document.querySelector('.sortable-fallback')
-        if (!el) return
-        const move = (e) => {
-          el.style.left = (e.clientX - el.offsetWidth / 2) + 'px';
-          el.style.top = (e.clientY - el.offsetHeight / 2) + 'px'
-        }
-        document.addEventListener('mousemove', move)
-        document.addEventListener('mouseup', function up() {
-          document.removeEventListener('mousemove', move);
-          document.removeEventListener('mouseup', up)
-        })
-      }, 50)
-    },
-    onEnd: (evt) => {
-      if (evt.oldIndex !== evt.newIndex) {
-        const list = [...props.visibleHistory]
-        const [moved] = list.splice(evt.oldIndex, 1)
-        list.splice(evt.newIndex, 0, moved)
-        if (typeof props.onReorder === 'function') {
-          props.onReorder(list)
-        }
-      }
-    }
-  })
-}
-
-const destroySortable = () => {
-  if (sortableInstance) {
-    sortableInstance.destroy()
-    sortableInstance = null
-  }
-}
 
 // Calculate visual properties — continuous scroll strip with center-focused scale
 const CARD_STEP = 76
