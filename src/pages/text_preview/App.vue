@@ -116,14 +116,13 @@
 import {computed, nextTick, onBeforeUnmount, onMounted, ref} from 'vue'
 import {ChevronLeft, ChevronRight, GripHorizontal} from 'lucide-vue-next'
 import {listen, emit} from '@tauri-apps/api/event'
-import {getCurrentWebviewWindow} from '@tauri-apps/api/webviewWindow'
+import {useWindowDrag} from '../../composables/useWindowDrag'
 import {useI18n} from 'vue-i18n'
 import {ClipboardService, ImageClipboardService} from '../../services/ipc'
 import FormattedContent from '../../components/FormattedContent.vue'
 import {ElMessage} from 'element-plus'
 
 const {t} = useI18n()
-const currentWindow = getCurrentWebviewWindow()
 const animationState = ref('entering')
 const textContent = ref('')
 const itemId = ref(null)
@@ -156,14 +155,9 @@ const goBy = (delta) => {
 let unlisten = null
 let unlistenReplaced = null
 
-const startWindowDrag = async () => {
-  try {
-    await currentWindow.startDragging()
-  } catch (e) {
-    console.warn('tauri drag failed, falling back to ipc:', e)
-    ImageClipboardService.startTextPreviewWindowDrag()
-  }
-}
+const {startDrag: startWindowDrag} = useWindowDrag({
+  fallback: () => ImageClipboardService.startTextPreviewWindowDrag(),
+})
 
 const requestClose = () => {
   if (animationState.value === 'leaving') return

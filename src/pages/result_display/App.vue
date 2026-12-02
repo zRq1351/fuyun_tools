@@ -230,6 +230,7 @@ import {AIService, ClipboardService} from '@/services/ipc.js'
 import {handleAppError} from '@/utils/errorHandler.js'
 import {useTheme} from '../../composables/useTheme'
 import {useEventListeners} from '../../composables/useEventListeners'
+import {useWindowDrag} from '../../composables/useWindowDrag'
 
 const {t} = useI18n()
 const mode = ref('translation')
@@ -266,12 +267,7 @@ const syncWindowMaximized = async () => {
   }
 }
 
-const startWindowDrag = async () => {
-  try {
-    await currentWindow.startDragging()
-  } catch (_) {
-  }
-}
+const {startDrag: startWindowDrag} = useWindowDrag()
 
 const handleContainerMouseDown = (event) => {
   const rawTarget = event.target

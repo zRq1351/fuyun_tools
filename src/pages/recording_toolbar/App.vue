@@ -380,6 +380,7 @@ import {AISettingsService, RecordingService} from "@/services/ipc.js";
 import {parseErrorMessage} from "@/utils/errorHandler.js";
 import {GripVertical, Mic, MicOff, RotateCcw, Settings, X} from "lucide-vue-next";
 import {useAudioDevices} from './composables/useAudioDevices'
+import {useWindowDrag} from '../../composables/useWindowDrag'
 
 const {t} = useI18n()
 
@@ -585,11 +586,7 @@ const syncCapsuleLayout = async () => {
   }
 };
 
-const startWindowDrag = () => {
-  getCurrentWindow().startDragging().catch((e) => {
-    console.error("拖动窗口失败:", e);
-  });
-};
+const {startDrag: startWindowDrag} = useWindowDrag();
 
 const refresh = async () => {
   const data = await RecordingService.getState();

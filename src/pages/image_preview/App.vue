@@ -111,6 +111,7 @@ import {computed, onBeforeUnmount, onMounted, ref} from 'vue'
 import {ChevronLeft, ChevronRight, GripHorizontal} from 'lucide-vue-next'
 import {listen, emit} from '@tauri-apps/api/event'
 import {getCurrentWebviewWindow} from '@tauri-apps/api/webviewWindow'
+import {useWindowDrag} from '../../composables/useWindowDrag'
 import {buildFileUrlFromPath} from '../../utils/fileUrl'
 import {ImageClipboardService} from '../../services/ipc'
 
@@ -209,13 +210,9 @@ const handleWheel = (event) => {
   zoomScale.value = Number(next.toFixed(3))
 }
 
-const startWindowDrag = () => {
-  currentWindow.startDragging().catch((error) => {
-    ImageClipboardService.startPreviewWindowDrag().catch((fallbackError) => {
-      console.error('拖动预览窗口失败:', fallbackError || error)
-    })
-  })
-}
+const {startDrag: startWindowDrag} = useWindowDrag({
+  fallback: () => ImageClipboardService.startPreviewWindowDrag(),
+})
 
 const playOpenAnimation = () => {
   animationState.value = 'opening'

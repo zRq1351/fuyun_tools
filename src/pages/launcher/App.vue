@@ -238,6 +238,7 @@ import AppList from './components/AppList.vue'
 import CategoryManager from './components/CategoryManager.vue'
 import CommandManager from './components/CommandManager.vue'
 import {useLauncherSearch} from './composables/useLauncherSearch'
+import {useWindowDrag} from '../../composables/useWindowDrag'
 
 const {t} = useI18n()
 
@@ -250,6 +251,17 @@ const isSearching = ref(false)
 const isLoading = ref(false)
 const isRefreshing = ref(false)
 const isDragging = ref(false)
+// 拖动期间置标志位（工具栏按钮据此淡出），结束后 200ms 复位
+const {startDrag: dragWindow} = useWindowDrag({
+  onStart: () => {
+    isDragging.value = true
+  },
+  onEnd: () => {
+    setTimeout(() => {
+      isDragging.value = false
+    }, 200)
+  },
+})
 const isResizing = ref(false)
 let resizeTimer = null
 let searchDebounceTimer = null
@@ -486,18 +498,7 @@ const startDrag = async (event) => {
       event.target.closest('.clear-button')) {
     return
   }
-  try {
-    isDragging.value = true
-    const window = getCurrentWebviewWindow()
-    await window.startDragging()
-    // 拖动结束后延迟重置标志
-    setTimeout(() => {
-      isDragging.value = false
-    }, 200)
-  } catch (error) {
-    console.error('Start drag error:', error)
-    isDragging.value = false
-  }
+  await dragWindow()
 }
 
 const handleCategoryUpdated = async () => {
