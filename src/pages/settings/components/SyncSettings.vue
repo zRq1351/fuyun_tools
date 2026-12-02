@@ -138,14 +138,14 @@
             :loading="wirelessStarting"
             @click="onEnableWireless"
           >
-            WiFi 连接
+            USB 转无线
           </el-button>
           <el-button
             :disabled="mirrorLocked"
             :loading="wirelessConnecting"
             @click="onConnectWireless"
           >
-            输入 IP
+            无线配对
           </el-button>
         </div>
 
@@ -247,7 +247,7 @@
     >
       <ol class="help-list">
         <li>USB：手机开启「USB 调试」，插线后在手机上点「允许」</li>
-        <li>WiFi：手机开启「无线调试」，点「WiFi 连接」自动配对</li>
+        <li>无线：插着线点「USB 转无线」可拔线使用；纯无线点「无线配对」，按提示输入配对码</li>
         <li>中文输入：先在投屏画面里点一下手机输入框，再打字</li>
       </ol>
       <p class="help-note">
