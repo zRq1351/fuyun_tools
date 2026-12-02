@@ -102,26 +102,26 @@
               class="action-btn"
               @click.stop="openFullscreen(entry.id)"
             >
-              <FullScreen :size="12" />
+              <FullScreen :size="11" />
             </div>
             <div
               class="action-btn"
               @click.stop="downloadItem(entry.id)"
             >
-              <Download :size="12" />
+              <Download :size="11" />
             </div>
             <div
               :class="{ active: entry.pinned }"
               class="action-btn"
               @click.stop="promoteItem(entry.id)"
             >
-              <Star :size="12" />
+              <Star :size="11" />
             </div>
             <div
               class="action-btn action-delete"
               @click.stop="deleteItem(entry.id)"
             >
-              <Close :size="12" />
+              <Close :size="11" />
             </div>
           </div>
         </div>
@@ -681,7 +681,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
 .clipboard-item.selected .item-actions { opacity: 1; }
 
 .action-btn {
-  width: 24px; height: 24px; border-radius: 5px;
+  width: 20px; height: 20px; border-radius: 4px;
   background: transparent; border: none;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; color: var(--fy-text-muted);

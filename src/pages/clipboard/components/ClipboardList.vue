@@ -83,26 +83,26 @@
               class="action-btn"
               @click.stop="openWebUrl(entry.content)"
             >
-              <Link :size="12" />
+              <Link :size="11" />
             </div>
             <div
               class="action-btn"
               @click.stop="emit('preview', entry.content, entry.id)"
             >
-              <View :size="12" />
+              <View :size="11" />
             </div>
             <div
               :class="{ active: entry.pinned }"
               class="action-btn"
               @click.stop="promoteItem(entry.id)"
             >
-              <Star :size="12" />
+              <Star :size="11" />
             </div>
             <div
               class="action-btn action-delete"
               @click.stop="deleteItem(entry.id)"
             >
-              <Close :size="12" />
+              <Close :size="11" />
             </div>
           </div>
         </div>
@@ -304,10 +304,12 @@ const cardStyle = (index) => {
   const absDist = Math.abs(distFromCenter)
   const far = absDist > w * 1.2
 
-  const scaleMin = searching ? 0.88 : (moving ? 0.8 : 0.78)
-  const scaleDecay = searching ? 0.70 : 0.55
-  const opacityMin = searching ? 0.4 : 0.3
-  const opacityDecay = searching ? 1.0 : 0.85
+  // 侧卡保持基本不透明（0.94 起），只靠缩放与边框区分主次，
+  // 避免低透明度卡片与底层窗口文字叠影（用户反馈：看不清）
+  const scaleMin = searching ? 0.9 : (moving ? 0.86 : 0.88)
+  const scaleDecay = searching ? 0.7 : 0.6
+  const opacityMin = 0.94
+  const opacityDecay = searching ? 1.0 : 0.9
 
   const scale = Math.max(scaleMin, 1 - absDist / (w * scaleDecay))
   const opacity = Math.max(opacityMin, 1 - absDist / (w * opacityDecay))
@@ -777,9 +779,9 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
 }
 
 .action-btn {
-  width: 24px;
-  height: 24px;
-  border-radius: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
   background: transparent;
   border: none;
   display: flex;
