@@ -49,7 +49,7 @@ pub fn release_ctrl_key_with_fallback(enigo: &mut enigo::Enigo) -> Result<(), St
     enigo_result
 }
 
-fn release_ctrl_key_once(enigo: &mut enigo::Enigo) -> Result<(), String> {
+pub(crate) fn release_ctrl_key_once(enigo: &mut enigo::Enigo) -> Result<(), String> {
     release_ctrl_key_with_fallback(enigo)
 }
 

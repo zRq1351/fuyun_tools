@@ -10,7 +10,8 @@ use crate::core::app_state::{AppState, OverlayLifecycleRecord};
 use crate::sync::{lock_arc_mutex, Mutex};
 
 use super::window_gc::{clear_hidden_since, mark_hidden_since};
-use super::window_manager::{ensure_window_for_label, notify_window_visibility_changed, now_ms};
+use super::input_simulation::now_ms;
+use super::window_manager::{ensure_window_for_label, notify_window_visibility_changed};
 
 pub(crate) fn set_active_overlay_window(app_handle: &AppHandle, label: Option<&str>) {
     let Some(state) = app_handle.try_state::<Arc<Mutex<AppState>>>() else {

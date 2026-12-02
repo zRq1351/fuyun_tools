@@ -260,5 +260,3 @@ pub fn hide_text_preview_window(app_handle: AppHandle) {
         hide_overlay_window(&app_handle, "text_preview", &window);
     }
 }
-
-/// 设置窗口位置和大小

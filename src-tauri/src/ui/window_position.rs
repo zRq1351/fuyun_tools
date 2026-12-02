@@ -16,6 +16,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS,
 };
 
+/// 设置窗口位置和大小
 pub fn set_window_position(window: &tauri::WebviewWindow, bottom_offset: i32) {
     if let Ok(Some(monitor)) = window.current_monitor() {
         let monitor_position = monitor.position();

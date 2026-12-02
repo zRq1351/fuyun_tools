@@ -10,7 +10,7 @@ use tauri_plugin_positioner::{Position, WindowExt};
 #[cfg(target_os = "windows")]
 use windows::core::BOOL;
 #[cfg(target_os = "windows")]
-use windows::Win32::Foundation::{HWND, POINT};
+use windows::Win32::Foundation::HWND;
 #[cfg(target_os = "windows")]
 use windows::Win32::System::Threading::GetCurrentProcessId;
 #[cfg(target_os = "windows")]
@@ -49,7 +49,7 @@ pub fn destroy_window_by_label(app: &AppHandle, label: &str) {
 pub use super::window_gc::{
     get_idle_window_gc_stats, start_idle_window_gc, IdleGcEvent, IdleGcStatsSnapshot,
 };
-use super::window_gc::{clear_hidden_since, mark_hidden_since, note_window_recreate_if_after_gc};
+use super::window_gc::{clear_hidden_since, note_window_recreate_if_after_gc};
 
 pub(crate) fn notify_window_visibility_changed() {
     let (lock, cvar) = &**WINDOW_VISIBILITY_NOTIFY;
@@ -71,7 +71,7 @@ use super::window_overlay::{hide_overlay_window, set_active_overlay_window, show
 /// 清理ENIGO实例资源
 // ===== 输入模拟（实现见 ui/input_simulation.rs） =====
 pub use super::input_simulation::{cleanup_enigo_instance, force_release_ctrl_key, ForegroundWindowInfo};
-use super::input_simulation::remember_external_foreground_window;
+use super::input_simulation::{release_ctrl_key_once, remember_external_foreground_window};
 
 /// 显示剪贴板窗口
 pub fn show_clipboard_window(app_handle: AppHandle, state: Arc<Mutex<AppState>>) {
