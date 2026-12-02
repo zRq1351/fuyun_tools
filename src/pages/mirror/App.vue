@@ -28,7 +28,7 @@
           <button
             class="btn"
             :disabled="!connected"
-            title="返回"
+            :title="t('mirror.back')"
             @click="sendBack"
           >
             <svg viewBox="0 0 24 24"><path d="M15.5 4.5 8 12l7.5 7.5" /></svg>
@@ -36,7 +36,7 @@
           <button
             class="btn"
             :disabled="!connected"
-            title="主页"
+            :title="t('mirror.home')"
             @click="sendHome"
           >
             <svg viewBox="0 0 24 24"><circle
@@ -48,7 +48,7 @@
           <button
             class="btn"
             :disabled="!connected"
-            title="最近任务"
+            :title="t('mirror.recents')"
             @click="sendRecents"
           >
             <svg viewBox="0 0 24 24"><rect
@@ -62,7 +62,7 @@
           <button
             class="btn"
             :disabled="!connected"
-            title="旋转屏幕"
+            :title="t('mirror.rotate')"
             @click="sendRotate"
           >
             <svg viewBox="0 0 24 24"><path d="M4.5 9a8 8 0 0 1 14.3-2.6M19.5 15a8 8 0 0 1-14.3 2.6M18.8 3.2v3.4h-3.4M5.2 20.8v-3.4h3.4" /></svg>
@@ -73,7 +73,7 @@
             class="btn"
             :class="{ active: appMode }"
             :disabled="!connected"
-            :title="appMode ? '退出独立投屏（回到整屏）' : '独立投屏：把手机当前应用投到独立窗口，手机可自由使用'"
+            :title="appMode ? t('mirror.appModeExit') : t('mirror.appModeEnter')"
             @click="toggleAppMirror"
           >
             <svg
@@ -108,7 +108,7 @@
             class="btn"
             :class="{ active: wheelSwipeMode }"
             :disabled="!connected"
-            :title="wheelSwipeMode ? '滚轮翻页已开启（滚轮=快速滑动，短视频直接翻页）；点击恢复平滑滚动' : '滚轮翻页：滚轮模拟快速滑动手势（看短视频用）'"
+            :title="wheelSwipeMode ? t('mirror.wheelSwipeOn') : t('mirror.wheelSwipeOff')"
             @click="toggleWheelSwipe"
           >
             <svg viewBox="0 0 24 24"><path d="M12 5v14M7.5 9.5 12 5l4.5 4.5M7.5 14.5 12 19l4.5-4.5" /></svg>
@@ -117,7 +117,7 @@
             class="btn"
             :class="{ active: screenOff }"
             :disabled="!connected"
-            :title="screenOff ? '点亮手机屏幕' : '息屏投屏：关闭手机面板，投屏与控制继续'"
+            :title="screenOff ? t('mirror.screenOn') : t('mirror.screenOff')"
             @click="toggleScreenOff"
           >
             <svg
@@ -137,7 +137,7 @@
             class="btn"
             :class="{ active: clipboardSync }"
             :disabled="!connected"
-            :title="clipboardSync ? '剪贴板双向同步已开启：手机复制 → 电脑，电脑复制 → 手机；点击关闭' : '剪贴板双向同步已关闭；点击开启'"
+            :title="clipboardSync ? t('mirror.clipSyncOn') : t('mirror.clipSyncOff')"
             @click="toggleClipboardSync"
           >
             <svg viewBox="0 0 24 24"><rect
@@ -151,7 +151,7 @@
           <button
             class="btn"
             :disabled="!connected"
-            title="导出手机最近文件/图片到电脑"
+            :title="t('mirror.exportFiles')"
             @click="onExport"
           >
             <svg viewBox="0 0 24 24"><path d="M12 4v10M8 10.5 12 14.5l4-4M5 19h14" /></svg>
@@ -161,7 +161,7 @@
           <button
             v-if="!isFs"
             class="btn"
-            title="最小化"
+            :title="t('mirror.minimize')"
             @click="minimizeWindow"
           >
             <svg viewBox="0 0 24 24"><path d="M6 12h12" /></svg>
@@ -170,7 +170,7 @@
             v-if="!isFs"
             class="btn"
             :disabled="!connected"
-            title="窗口贴合画面比例（消除留白）"
+            :title="t('mirror.fitWindow')"
             @click="fitWindowToVideo"
           >
             <svg viewBox="0 0 24 24"><rect
@@ -184,7 +184,7 @@
           <button
             class="btn"
             :disabled="!connected"
-            :title="`当前：${FIT_LABELS[fitMode]} · 点击切换显示方式`"
+            :title="t('mirror.fitCurrent', {mode: fitLabels[fitMode]})"
             @click="toggleFitMode"
           >
             <svg
@@ -202,7 +202,7 @@
           </button>
           <button
             class="btn"
-            :title="isFs ? '退出全屏' : '铺满屏幕'"
+            :title="isFs ? t('mirror.exitFullscreen') : t('mirror.fillScreen')"
             @click="toggleFullscreen"
           >
             <svg
@@ -222,7 +222,7 @@
           </button>
           <button
             class="btn close"
-            title="关闭投屏"
+            :title="t('mirror.closeMirror')"
             @click="closeWindow"
           >
             <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
@@ -262,7 +262,7 @@
         v-if="dragging"
         class="drag-overlay"
       >
-        松开传输到手机
+        {{ t('mirror.dropToPhone') }}
       </div>
       <div
         v-if="toastMsg"
@@ -305,19 +305,19 @@
             class="loading-ring"
           />
           <div class="loading-text">
-            {{ connected ? '正在等待手机画面…' : '等待手机连接' }}
+            {{ connected ? t('mirror.waitingFrame') : t('mirror.waitingConnect') }}
           </div>
           <div
             v-if="!connected"
             class="loading-hint"
           >
-            在手机端打开「浮云工具 → 手机同步」，扫码或输入本机地址即可
+            {{ t('mirror.connectGuide') }}
           </div>
           <div
             v-if="connected && waitingLong"
             class="loading-hint"
           >
-            若长时间没有画面：请确认手机未锁屏、投屏授权弹窗已点「允许」，或点亮手机屏幕后再试
+            {{ t('mirror.connectHint') }}
           </div>
         </template>
       </div>
@@ -328,10 +328,10 @@
       >
         <div class="export-panel">
           <div class="export-head">
-            <span class="export-title">从手机导出文件</span>
+            <span class="export-title">{{ t('mirror.exportPanelTitle') }}</span>
             <button
               class="btn"
-              title="关闭"
+              :title="t('common.close')"
               @click="exportOpen = false"
             >
               <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
@@ -339,7 +339,7 @@
           </div>
           <div class="export-list">
             <div class="export-tip">
-              勾选文件后点「导出所选」即可保存到电脑
+              {{ t('mirror.exportHint') }}
             </div>
             <div class="export-list">
               <template v-if="!exportLoading">
@@ -352,7 +352,7 @@
                     <span
                       class="sel-all"
                       @click="toggleGroup(g)"
-                    >{{ g.allSelected ? '取消全选' : '全选' }}</span>
+                    >{{ g.allSelected ? t('mirror.unselectAll') : t('mirror.selectAll') }}</span>
                   </div>
                   <label
                     v-for="f in g.files"
@@ -371,7 +371,7 @@
                     v-if="!g.files.length"
                     class="export-empty"
                   >
-                    （无文件）
+                    {{ t('mirror.noFiles') }}
                   </div>
                 </template>
               </template>
@@ -379,14 +379,14 @@
                 v-else
                 class="export-empty"
               >
-                正在读取手机文件列表…
+                {{ t('mirror.loadingFiles') }}
               </div>
             </div>
             <div class="export-foot">
-              <span class="sel-count">已选 {{ selectedPaths.length }} 项</span>
+              <span class="sel-count">{{ t('mirror.selectedCount', {n: selectedPaths.length}) }}</span>
               <button
                 class="btn"
-                title="刷新列表"
+                :title="t('mirror.refreshList')"
                 @click="refreshExport"
               >
                 <svg viewBox="0 0 24 24"><path d="M4.5 9a8 8 0 0 1 14.3-2.6M19.5 15a8 8 0 0 1-14.3 2.6M18.8 3.2v3.4h-3.4M5.2 20.8v-3.4h3.4" /></svg>
@@ -396,7 +396,7 @@
                 :disabled="!selectedPaths.length"
                 @click="confirmExport"
               >
-                导出所选
+                {{ t('mirror.exportSelected') }}
               </button>
             </div>
           </div>
@@ -408,6 +408,7 @@
 
 <script setup>
 import { onMounted, onUnmounted, computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { invoke } from '@tauri-apps/api/core'
 import { IPC_COMMANDS } from '../../services/ipc'   
 import { getCurrentWindow } from '@tauri-apps/api/window'
@@ -417,6 +418,7 @@ import { open as openDialog } from '@tauri-apps/plugin-dialog'
 import { useTheme } from '../../composables/useTheme'
 import { initTheme } from '../../utils/themeManager'
 
+const { t } = useI18n()
 const { currentTheme: theme } = useTheme()
 let unlistenResize = null
 let unlistenDrag = null
@@ -439,7 +441,7 @@ function toggleClipboardSync() {
   clipboardSync.value = !clipboardSync.value
   localStorage.setItem('fuyun-mirror-clipboard-sync', clipboardSync.value ? '1' : '0')
   if (clipboardSync.value) syncToken = ''
-  showToast(clipboardSync.value ? '剪贴板同步已开启' : '剪贴板同步已关闭', 1800)
+  showToast(clipboardSync.value ? t('mirror.toastClipOn') : t('mirror.toastClipOff'), 1800)
   syncPollSchedule()
 }
 
@@ -451,7 +453,7 @@ async function pollClipboardToPhone() {
     if (!text || text === syncToken || text.length > 200000) return
     syncToken = text
     sendControl({ kind: 'set-clipboard', paste: false, sequence: Date.now(), text })
-    showToast('已同步到手机剪贴板', 1200)
+    showToast(t('mirror.toastClipSynced'), 1200)
   } finally {
     clipPolling = false
   }
@@ -472,12 +474,16 @@ const errorMsg = ref('')
 const frameReady = ref(false)
 const waitingLong = ref(false)
 let frameWaitTimer = null
-const statusText = ref('未连接')
+const statusText = ref(t('mirror.notConnected'))
 const isFs = ref(false)
 // 画面铺放方式：contain = 适应窗口（保持比例、可能留边），cover = 铺满（裁剪边缘）
 // 'contain' 适应（完整显示，可能留边）| 'cover' 铺满（裁边）| 'fill' 拉伸（变形，不留边）
 const FIT_MODES = ['contain', 'cover', 'fill']
-const FIT_LABELS = {contain: '适应窗口', cover: '铺满（裁边）', fill: '拉伸（变形）'}
+const fitLabels = computed(() => ({
+  contain: t('mirror.fitContain'),
+  cover: t('mirror.fitCover'),
+  fill: t('mirror.fitFill'),
+}))
 const fitMode = ref(
   FIT_MODES.includes(localStorage.getItem('fuyun-mirror-fit'))
     ? localStorage.getItem('fuyun-mirror-fit')
@@ -903,12 +909,12 @@ function showToast(msg, ms = 3000) {
 async function pushFile(path) {
   if (!connected.value) return
   const name = path.split(/[\\/]/).pop() || path
-  showToast(`正在传输 ${name} …`, 10000)
+  showToast(t('mirror.toastTransferring', {name}), 10000)
   try {
     const r = await invoke(IPC_COMMANDS.MIRROR_PUSH_FILE, { path })
-    showToast(`已传输到手机：${r.dest}`)
+    showToast(t('mirror.toastTransferred', {path: r.dest}))
   } catch (err) {
-    showToast(`传输失败：${String(err)}`, 5000)
+    showToast(t('mirror.toastTransferFailed', {error: String(err)}), 5000)
   }
 }
 
@@ -924,7 +930,7 @@ async function refreshExport() {
     const r = await invoke(IPC_COMMANDS.MIRROR_LIST_PHONE_FILES)
     phoneFiles.value = r.files || []
   } catch (err) {
-    showToast(`读取手机文件列表失败：${String(err)}`, 5000)
+    showToast(t('mirror.toastListFailed', {error: String(err)}), 5000)
     phoneFiles.value = []
   } finally {
     exportLoading.value = false
@@ -963,9 +969,9 @@ function fmtSize(n) {
 async function confirmExport() {
   if (!selectedPaths.value.length) return
   try {
-    const dir = await openDialog({ directory: true, title: '选择导出保存位置' })
+    const dir = await openDialog({ directory: true, title: t('mirror.exportSaveTitle') })
     if (!dir) return
-    showToast(`正在导出 ${selectedPaths.value.length} 个文件…`, 20000)
+    showToast(t('mirror.toastExporting', {n: selectedPaths.value.length}), 20000)
     const r = await invoke(IPC_COMMANDS.MIRROR_PULL_FILES, {
       paths: selectedPaths.value,
       saveDir: dir,
@@ -974,13 +980,13 @@ async function confirmExport() {
     const failed = r.failed || 0
     showToast(
       failed > 0
-        ? `导出完成：成功 ${n} 个，失败 ${failed} 个（保存于 ${r.saveDir}）`
-        : `已导出 ${n} 个文件到 ${r.saveDir}`,
+        ? t('mirror.toastExportPartial', {ok: n, failed, dir: r.saveDir})
+        : t('mirror.toastExportDone', {n, dir: r.saveDir}),
       6000,
     )
     exportOpen.value = false
   } catch (err) {
-    showToast(`导出失败：${String(err)}`, 5000)
+    showToast(t('mirror.toastExportFailed', {error: String(err)}), 5000)
   }
 }
 
@@ -1061,9 +1067,9 @@ function toggleFitMode() {
   lastFitKey = ''
   applyFit()
   const tips = {
-    contain: '适应窗口：完整显示，比例不符时留边',
-    cover: '铺满：填满窗口，边缘会被裁掉',
-    fill: '拉伸：填满窗口，画面比例会变形',
+    contain: t('mirror.tipContain'),
+    cover: t('mirror.tipCover'),
+    fill: t('mirror.tipFill'),
   }
   showToast(tips[next])
 }
@@ -1163,7 +1169,7 @@ function handleText(text) {
   try { msg = JSON.parse(text) } catch { return }
   switch (msg.type) {
     case 'device':
-      statusText.value = `已连接 ${msg.name}`
+      statusText.value = t('mirror.connectedTo', {name: msg.name})
       break
     case 'codec':
       // h264 确认，等待 session/config
@@ -1177,7 +1183,7 @@ function handleText(text) {
     }
     case 'stopped':
       connected.value = false
-      statusText.value = '已断开'
+      statusText.value = t('mirror.disconnected')
       if (!stopped && !externalSwitch) {
         // 控制链路断开/流结束/外部停止（如设备切换）：自动重建会话（用户无感恢复）
         // externalSwitch：窗口自身正在切换会话（独立投屏），广播由切换流程自己处理
@@ -1189,7 +1195,7 @@ function handleText(text) {
         ) {
           recoverSession()
         } else {
-          errorMsg.value = '投屏会话已结束（设备断开或被停止）'
+          errorMsg.value = t('mirror.sessionEnded')
         }
       }
       break
@@ -1200,10 +1206,10 @@ function handleText(text) {
         if (clipboardSync.value && deviceText !== syncToken) {
           syncToken = deviceText
           invoke(IPC_COMMANDS.MIRROR_CLIPBOARD_WRITE, {text: deviceText})
-            .then(() => showToast('已从手机同步到电脑剪贴板', 1600))
-            .catch(() => showToast(`手机剪贴板：${deviceText.slice(0, 40)}`, 2500))
+            .then(() => showToast(t('mirror.toastClipFromPhone'), 1600))
+            .catch(() => showToast(t('mirror.toastPhoneClipboard', {text: deviceText.slice(0, 40)}), 2500))
         } else if (!clipboardSync.value) {
-          showToast(`手机剪贴板：${deviceText.slice(0, 40)}`, 2500)
+          showToast(t('mirror.toastPhoneClipboard', {text: deviceText.slice(0, 40)}), 2500)
         }
       }
       break
@@ -1254,10 +1260,10 @@ async function switchSession(args) {
     currentSerial = info.serial || null
     appMode.value = info.appPackage || null
     connectWebSocket(info.relayPort)
-    showToast(info.appPackage ? `独立投屏已开启：${info.appPackage}（手机可自由使用）` : '已回到整屏投屏', 3000)
+    showToast(info.appPackage ? t('mirror.toastAppModeOn', {pkg: info.appPackage}) : t('mirror.toastAppModeBack'), 3000)
   } catch (e) {
-    errorMsg.value = `切换失败：${String(e)}`
-    statusText.value = '未连接'
+    errorMsg.value = t('mirror.toastSwitchFailed', {error: String(e)})
+    statusText.value = t('mirror.notConnected')
   } finally {
     externalSwitch = false
   }
@@ -1274,7 +1280,7 @@ async function toggleAppMirror() {
       await switchSession({serial: fg.serial, appPackage: fg.package})
     }
   } catch (e) {
-    showToast(`独立投屏失败：${String(e)}`, 4000)
+    showToast(t('mirror.toastAppModeFailed', {error: String(e)}), 4000)
   }
 }
 
@@ -1284,7 +1290,7 @@ function toggleScreenOff() {
   const next = !screenOff.value
   sendControl({kind: 'screen-power', on: !next})
   screenOff.value = next
-  showToast(next ? '已息屏：手机面板关闭，投屏与控制继续' : '手机屏幕已点亮', 3000)
+  showToast(next ? t('mirror.toastScreenOff') : t('mirror.toastScreenOn'), 3000)
 }
 
 // 滚轮翻页模式：滚轮事件转为触摸快滑（fling），短视频 App 直接吸附翻页
@@ -1296,8 +1302,8 @@ function toggleWheelSwipe() {
   wheelSwipeMode.value = !wheelSwipeMode.value
   localStorage.setItem('fuyun-mirror-wheel-swipe', wheelSwipeMode.value ? '1' : '0')
   showToast(wheelSwipeMode.value
-    ? '滚轮翻页已开启：滚轮=快速滑动，短视频直接翻到下一个'
-    : '滚轮翻页已关闭：滚轮恢复平滑滚动', 3000)
+    ? t('mirror.toastWheelOn')
+    : t('mirror.toastWheelOff'), 3000)
 }
 
 // 把滚轮增量合成一次触摸快滑：down → 数个 move（~70ms）→ up，速度足以触发 fling
@@ -1335,12 +1341,12 @@ async function recoverSession() {
   if (stopped || recovering) return
   const now = Date.now()
   if (now - lastRecoverAt < 30000) {
-    errorMsg.value = '投屏连接中断，自动恢复间隔中（可手动停止后重新开启投屏）'
+    errorMsg.value = t('mirror.toastConnectionLost')
     return
   }
   lastRecoverAt = now
   recovering = true
-  showToast('投屏连接中断，正在自动恢复…', 4000)
+  showToast(t('mirror.toastConnectionLostShort'), 4000)
   try {
     if (ws) { try { ws.close() } catch { /* ignore */ } ws = null }
     if (decoder) { try { decoder.close() } catch { /* ignore */ } decoder = null }
@@ -1352,7 +1358,7 @@ async function recoverSession() {
     appMode.value = info.appPackage || null
     connectWebSocket(info.relayPort)
   } catch (e) {
-    errorMsg.value = `自动恢复失败：${String(e)}（请手动停止后重新开启投屏）`
+    errorMsg.value = t('mirror.toastRecoverFailed', {error: String(e)})
   } finally {
     recovering = false
   }
@@ -1386,7 +1392,7 @@ function connectWebSocket(port) {
     if (frameWaitTimer) clearTimeout(frameWaitTimer)
     // 8 秒仍无画面 → 给出排查提示（设备可能锁屏/授权未点）
     frameWaitTimer = later(() => { waitingLong.value = true }, 8000)
-    statusText.value = '已连接'
+    statusText.value = t('mirror.connected')
     refocusKbd() // 为 IME 组合输入聚焦捕获框
     // 会话重建（切换设备/独立投屏/自动恢复）后保持息屏状态
     if (screenOff.value) sendControl({kind: 'screen-power', on: false})
@@ -1404,8 +1410,8 @@ function connectWebSocket(port) {
     frameReady.value = false
     waitingLong.value = false
     if (frameWaitTimer) { clearTimeout(frameWaitTimer); frameWaitTimer = null }
-    if (!stopped) errorMsg.value = '与投屏服务的连接已断开'
-    statusText.value = '未连接'
+    if (!stopped) errorMsg.value = t('mirror.errorServiceLost')
+    statusText.value = t('mirror.notConnected')
   }
   ws.onerror = () => {}
 }
@@ -1447,7 +1453,7 @@ onMounted(async () => {
   } catch (e) {
     stopped = true
     errorMsg.value = String(e)
-    statusText.value = '启动失败'
+    statusText.value = t('mirror.startFailed')
   }
 })
 
