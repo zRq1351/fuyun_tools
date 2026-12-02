@@ -2,10 +2,15 @@
 //!
 //! 从 `utils/image_clipboard.rs` 拆出，逻辑未改动。
 
+use std::time::UNIX_EPOCH;
+
 use base64::engine::general_purpose::STANDARD as BASE64_STANDARD;
 use base64::Engine;
+use image::ImageEncoder;
 
 use crate::core::error_codes::AppErrorKind;
+
+use super::image_clipboard::{IMAGE_CHUNK_SIZE, IMAGE_PNG_BASE64_CACHE, LARGE_IMAGE_THRESHOLD};
 
 pub(crate) fn rgba_to_lossless_webp_bytes(rgba: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
     let mut encoded = Vec::new();

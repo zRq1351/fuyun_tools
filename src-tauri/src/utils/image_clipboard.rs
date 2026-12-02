@@ -5,7 +5,7 @@ use crate::utils::utils_helpers::atomic_write_with_backup;
 use base64::engine::general_purpose::STANDARD as BASE64_STANDARD;
 use base64::Engine;
 use image::imageops::FilterType;
-use image::{DynamicImage, ImageEncoder, RgbaImage};
+use image::{DynamicImage, RgbaImage};
 use lru::LruCache;
 use parking_lot::Mutex as ParkingMutex;
 use serde::{Deserialize, Serialize};
@@ -48,14 +48,14 @@ fn calculate_initial_memory_budget() -> usize {
 }
 
 // 内存管理优化常量
-const IMAGE_CHUNK_SIZE: usize = 1024 * 1024; // 1MB 分块大小
+pub(crate) const IMAGE_CHUNK_SIZE: usize = 1024 * 1024; // 1MB 分块大小
 const MEMORY_MONITOR_INTERVAL_MS: u64 = 5000; // 内存监控间隔
 const DYNAMIC_MEMORY_BUDGET_MIN: usize = 128 * 1024 * 1024; // 最小内存预算 128MB
 const DYNAMIC_MEMORY_BUDGET_MAX: usize = 512 * 1024 * 1024; // 最大内存预算 512MB
-const LARGE_IMAGE_THRESHOLD: usize = 10 * 1024 * 1024; // 大图片阈值 10MB
+pub(crate) const LARGE_IMAGE_THRESHOLD: usize = 10 * 1024 * 1024; // 大图片阈值 10MB
 static IMAGE_FILL_VERIFY_MODE: std::sync::atomic::AtomicU8 =
     std::sync::atomic::AtomicU8::new(IMAGE_FILL_VERIFY_MODE_STRICT);
-static IMAGE_PNG_BASE64_CACHE: LazyLock<ParkingMutex<LruCache<String, (u64, String)>>> =
+pub(crate) static IMAGE_PNG_BASE64_CACHE: LazyLock<ParkingMutex<LruCache<String, (u64, String)>>> =
     LazyLock::new(|| {
         ParkingMutex::new(LruCache::new(
             NonZeroUsize::new(IMAGE_PNG_BASE64_CACHE_CAPACITY).unwrap_or(NonZeroUsize::MIN),
@@ -2350,9 +2350,8 @@ fn persist_generated_image_to_path(
 
 // ===== blob 读写与编码（实现见 image_blob_io.rs） =====
 use super::image_blob_io::{
-    cleanup_image_blob_files, cleanup_image_blob_files_async, read_file_change_stamp,
-    read_image_blob, read_image_png_base64, read_large_image_blob_chunked,
-    rgba_to_lossless_webp_bytes, rgba_to_png_base64, rgba_to_png_bytes,
+    cleanup_image_blob_files, cleanup_image_blob_files_async, read_image_blob,
+    read_image_png_base64, rgba_to_lossless_webp_bytes, rgba_to_png_base64,
     rgba_to_png_bytes_for_storage,
 };
 
