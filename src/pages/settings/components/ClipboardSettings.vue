@@ -35,7 +35,8 @@
             </div>
           </el-form-item>
         </div>
-        <div class="group-grid cols-2">
+        <!-- 快捷键录入需要整行：输入框 + 按钮组，两列会挤 -->
+        <div class="group-grid">
           <el-form-item :label="$t('settings.clipboard.openTextWindow')">
             <el-input
               :model-value="textDisplayValue"
@@ -647,18 +648,7 @@ onUnmounted(() => {
   background: transparent;
 }
 
-.group-grid {
-  display: grid;
-  column-gap: 14px;
-}
-
-.group-grid.cols-2 {
-  grid-template-columns: repeat(2, minmax(260px, 1fr));
-}
-
-.group-grid.cols-3 {
-  grid-template-columns: repeat(3, minmax(180px, 1fr));
-}
+/* 分组网格的列数与格内形态统一由 settings.css 的 .group-grid 规则提供，此处不再重复定义 */
 
 .setting-group :deep(.el-input-group__append) {
   display: flex;
@@ -716,10 +706,4 @@ onUnmounted(() => {
   letter-spacing: 1px;
 }
 
-@media (max-width: 900px) {
-  .group-grid.cols-2,
-  .group-grid.cols-3 {
-    grid-template-columns: 1fr;
-  }
-}
 </style>

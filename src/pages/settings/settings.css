@@ -496,16 +496,69 @@ body {
   padding-top: 10px;
 }
 
-/* 强制单列：行式设置项（.el-form-item 自身是「标签 minmax(0,1fr) / 控件 ≤320px」两列网格）
-   需要整行宽度。若放开成两列，标签列会被压到只剩几个像素，中文会一字一行。
-   组件里的 cols-2 / cols-3 是旧卡片式布局的遗留，实际不生效——**不要删这段**。
-   TODO(第二批)：改成分组卡片式两列，而不是靠 !important 压制。 */
-.group-grid,
-.group-grid.cols-2,
-.group-grid.cols-3 {
+/* ---------- 分组网格 ----------
+   组内表单项本身是「行式」的两列网格（标签 minmax(0,1fr) + 控件 ≤320px），必须占满整行；
+   要并排就只能把格内改成「上下堆叠」形态（标签在上、控件在下），否则标签列会被挤成一字一行。
+   列数用 auto-fit：窗口变窄自动退回单列，不需要媒体查询。 */
+.group-grid {
   display: grid;
-  grid-template-columns: 1fr !important;
-  column-gap: 0 !important;
+  grid-template-columns: 1fr;
+  column-gap: 0;
+}
+
+.group-grid.cols-2,
+.group-grid.cols-3,
+.quality-grid,
+.switch-row {
+  display: grid;
+  column-gap: 24px;
+}
+
+/* 下限取 200/170：设置页内容区实际约 620px，125%/150% 缩放下会更窄，
+   下限太大（280+）会直接退回单列，等于没做 */
+.group-grid.cols-2,
+.quality-grid,
+.switch-row {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.group-grid.cols-3 {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+/* 格内堆叠：标签一行，控件与说明在下面 */
+.group-grid.cols-2 > .el-form-item,
+.group-grid.cols-3 > .el-form-item,
+.quality-grid > .el-form-item,
+.switch-row > .el-form-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: none;
+}
+
+.group-grid.cols-2 > .el-form-item > .el-form-item__label,
+.group-grid.cols-3 > .el-form-item > .el-form-item__label,
+.quality-grid > .el-form-item > .el-form-item__label,
+.switch-row > .el-form-item > .el-form-item__label {
+  font-size: 12.5px;
+  color: var(--fy-text-secondary);
+}
+
+/* 控件左对齐（行式原本靠右，两列时会贴到隔壁格） */
+.group-grid.cols-2 > .el-form-item > .el-form-item__content,
+.group-grid.cols-3 > .el-form-item > .el-form-item__content,
+.quality-grid > .el-form-item > .el-form-item__content,
+.switch-row > .el-form-item > .el-form-item__content {
+  justify-content: flex-start;
+}
+
+/* 两列时下拉框不要撑满格子 */
+.group-grid.cols-2 > .el-form-item .el-select,
+.group-grid.cols-3 > .el-form-item .el-select {
+  max-width: 240px;
 }
 
 .setting-group {

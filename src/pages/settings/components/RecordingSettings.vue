@@ -292,24 +292,10 @@ onMounted(async () => {
   margin-bottom: 10px;
 }
 
-.group-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(260px, 1fr));
-  column-gap: 14px;
-}
-
-.quality-grid {
-  grid-template-columns: repeat(2, minmax(220px, 1fr));
-}
+/* 分组网格的列数与格内形态统一由 settings.css 的 .group-grid / .quality-grid / .switch-row 提供 */
 
 .setting-group :deep(.el-form-item) {
   margin-bottom: 10px;
-}
-
-.switch-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(260px, 1fr));
-  column-gap: 14px;
 }
 
 .setting-group :deep(.el-input-group__append) {
@@ -327,12 +313,4 @@ onMounted(async () => {
   color: var(--fy-danger) !important;
 }
 
-@media (max-width: 900px) {
-  .group-grid,
-  .quality-grid,
-  .switch-row {
-    grid-template-columns: 1fr;
-  }
-
-}
 </style>
