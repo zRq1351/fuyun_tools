@@ -159,9 +159,7 @@ pub fn is_fast_fill_verify_mode_enabled() -> bool {
 pub use super::image_preview_generator::{
     get_async_preview, init_preview_generator_with_app_handle, is_preview_ready,
 };
-pub(crate) use super::image_preview_generator::{
-    PendingImageData, PreviewGenerationTask, PREVIEW_GENERATOR,
-};
+pub(crate) use super::image_preview_generator::{submit_preview_task, PendingImageData};
 
 struct PersistTask {
     item_id: String,
@@ -939,16 +937,7 @@ impl ImageClipboardManager {
 
         let rgba_arc = Arc::new(rgba);
         if new_item_compact.is_some() {
-            let preview_task = PreviewGenerationTask {
-                item_id: id.clone(),
-                rgba: rgba_arc.clone(),
-                width,
-                height,
-            };
-            let generator = PREVIEW_GENERATOR
-                .lock()
-                .unwrap_or_else(|never| match never {});
-            generator.submit_task(preview_task);
+            submit_preview_task(id.clone(), rgba_arc.clone(), width, height);
             log::debug!("已提交异步预览生成任务: {} ({}x{})", id, width, height);
         }
         {

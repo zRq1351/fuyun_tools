@@ -42,6 +42,19 @@ pub fn get_async_preview(item_id: &str) -> Option<(u32, u32, String)> {
     None
 }
 
+/// 提交一张图去生成预览（主文件 add_image 路径调用）
+pub(crate) fn submit_preview_task(item_id: String, rgba: Arc<Vec<u8>>, width: u32, height: u32) {
+    let generator = PREVIEW_GENERATOR
+        .lock()
+        .unwrap_or_else(|never| match never {});
+    generator.submit_task(PreviewGenerationTask {
+        item_id,
+        rgba,
+        width,
+        height,
+    });
+}
+
 /// 检查预览是否已就绪（全局访问）
 pub fn is_preview_ready(item_id: &str) -> bool {
     get_async_preview(item_id).is_some()
@@ -55,7 +68,7 @@ pub(crate) struct PendingImageData {
 }
 
 /// 预览生成任务
-pub(crate) struct PreviewGenerationTask {
+struct PreviewGenerationTask {
     item_id: String,
     rgba: Arc<Vec<u8>>,
     width: u32,
@@ -70,7 +83,7 @@ struct PreviewPersistTask {
 }
 
 /// 异步预览生成器
-pub(crate) static PREVIEW_GENERATOR: LazyLock<Arc<Mutex<PreviewGenerator>>> =
+static PREVIEW_GENERATOR: LazyLock<Arc<Mutex<PreviewGenerator>>> =
     LazyLock::new(|| Arc::new(Mutex::new(PreviewGenerator::new(None))));
 
 /// 带 AppHandle 的预览生成器初始化
@@ -165,7 +178,7 @@ impl PreviewGenerator {
         }
     }
 
-    pub(crate) fn submit_task(&self, task: PreviewGenerationTask) {
+    fn submit_task(&self, task: PreviewGenerationTask) {
         if let Err(e) = self.task_tx.try_send(task) {
             log::warn!("提交预览生成任务失败: {}", e);
         }
