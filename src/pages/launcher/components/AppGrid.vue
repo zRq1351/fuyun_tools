@@ -803,7 +803,7 @@ onBeforeUnmount(() => {
 }
 
 .app-source-badge {
-  font-size: 9px;
+  font-size: 11px;
   padding: 1px 5px;
   border-radius: 6px;
   flex-shrink: 0;

@@ -693,7 +693,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   white-space: normal;
   background: var(--fy-glass-bg);
   border: 1px solid var(--fy-glass-border);
-  border-radius: 14px;
+  border-radius: var(--fy-radius-lg);
   padding: 0;
   cursor: pointer;
   user-select: none;

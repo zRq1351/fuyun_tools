@@ -82,7 +82,7 @@
   box-sizing: border-box;
   border-radius: 999px;
   background: var(--fy-bg-surface);
-  border: 1px solid var(--fy-border);
+  border: 1px solid var(--fy-border-hover);
   user-select: none;
   cursor: pointer;
   background-clip: padding-box;

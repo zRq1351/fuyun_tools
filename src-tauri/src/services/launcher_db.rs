@@ -1,11 +1,8 @@
-use sqlx::sqlite::{
-    SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqlitePoolOptions, SqliteSynchronous,
-};
+use sqlx::sqlite::{SqlitePool, SqlitePoolOptions};
 use sqlx::{Acquire, Row, Sqlite, SqliteConnection};
 use std::collections::HashMap;
 use std::fs;
 use std::path::PathBuf;
-use std::time::Duration;
 use tokio::sync::OnceCell;
 
 static LAUNCHER_DB_POOL: OnceCell<SqlitePool> = OnceCell::const_new();
@@ -19,15 +16,6 @@ fn get_launcher_db_path() -> PathBuf {
     path
 }
 
-fn db_options(db_path: &PathBuf) -> SqliteConnectOptions {
-    SqliteConnectOptions::new()
-        .filename(db_path)
-        .create_if_missing(true)
-        .journal_mode(SqliteJournalMode::Wal)
-        .synchronous(SqliteSynchronous::Normal)
-        .busy_timeout(Duration::from_millis(1200))
-}
-
 async fn get_launcher_db_pool() -> Result<&'static SqlitePool, String> {
     LAUNCHER_DB_POOL
         .get_or_try_init(|| async {
@@ -38,7 +26,7 @@ async fn get_launcher_db_pool() -> Result<&'static SqlitePool, String> {
             }
             let pool = SqlitePoolOptions::new()
                 .max_connections(3)
-                .connect_with(db_options(&db_path))
+                .connect_with(crate::utils::db_utils::create_db_options(&db_path))
                 .await
                 .map_err(|e| format!("打开启动器数据库连接池失败: {}", e))?;
 

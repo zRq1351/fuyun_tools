@@ -1127,6 +1127,10 @@ onBeforeUnmount(() => {
   backdrop-filter: var(--fy-backdrop-blur);
   -webkit-backdrop-filter: var(--fy-backdrop-blur);
   border: 1px solid var(--fy-container-border);
+  /* 窗口是 transparent + decorations(false) + shadow(false)：圆角只能靠 CSS，
+     clip-path 顺便把子元素的直角压进圆角里（启动器同款做法） */
+  border-radius: var(--fy-radius-lg);
+  clip-path: inset(0 round var(--fy-radius-lg));
   box-shadow: var(--fy-shadow-lg);
   overflow: visible;
   outline: none;

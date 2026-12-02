@@ -1,14 +1,12 @@
 use super::db_utils::{
-    fill_temp_position_table, fill_temp_text_table, reset_temp_position_table,
+    create_db_options, fill_temp_position_table, fill_temp_text_table, reset_temp_position_table,
     reset_temp_text_table,
 };
 use crate::core::error_codes::AppErrorKind;
 use crate::utils::image_clipboard::{
     ImageHistoryData, ImageHistoryItem, ImageHistoryPageData, ImageHistoryPageItem,
 };
-use sqlx::sqlite::{
-    SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqlitePoolOptions, SqliteSynchronous,
-};
+use sqlx::sqlite::{SqlitePool, SqlitePoolOptions};
 use sqlx::{Row, SqliteConnection};
 use std::collections::{HashMap, HashSet};
 use std::env;
@@ -65,15 +63,6 @@ fn get_image_store_db_path() -> PathBuf {
     db_path.pop();
     db_path.push("image_history.db");
     db_path
-}
-
-fn image_store_options(db_path: &PathBuf) -> SqliteConnectOptions {
-    SqliteConnectOptions::new()
-        .filename(db_path)
-        .create_if_missing(true)
-        .journal_mode(SqliteJournalMode::Wal)
-        .synchronous(SqliteSynchronous::Normal)
-        .busy_timeout(Duration::from_millis(1200))
 }
 
 async fn exec(conn: &mut SqliteConnection, sql: &str) -> Result<(), String> {
@@ -220,7 +209,7 @@ async fn get_pool() -> Result<Arc<SqlitePool>, String> {
 
     let pool = SqlitePoolOptions::new()
         .max_connections(3)
-        .connect_with(image_store_options(&db_path))
+        .connect_with(create_db_options(&db_path))
         .await
         .map_err(|e| {
             AppErrorKind::ImageStorePoolFailed.to_frontend_json_with_details(format!("{}", e))

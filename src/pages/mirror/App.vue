@@ -1775,7 +1775,7 @@ window.addEventListener('pagehide', cleanup)
 .device {
   display: none;
   padding: 8px;
-  border-radius: 22px;
+  border-radius: 16px;
   background: #05070a;
   border: 1px solid var(--panel-border);
   box-shadow:

@@ -661,7 +661,8 @@ body {
   height: 100%;
   gap: 8px;
   min-height: 0;
-  border-radius: 10px;
+  /* 与 #app 的 8px 对齐，避免外层裁剪出双层圆角 */
+  border-radius: 8px;
   padding: 12px;
   box-sizing: border-box;
 }
