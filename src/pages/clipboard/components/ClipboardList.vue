@@ -83,26 +83,26 @@
               class="action-btn"
               @click.stop="openWebUrl(entry.content)"
             >
-              <Link :size="9" />
+              <Link :size="12" />
             </div>
             <div
               class="action-btn"
               @click.stop="emit('preview', entry.content, entry.id)"
             >
-              <View :size="9" />
+              <View :size="12" />
             </div>
             <div
               :class="{ active: entry.pinned }"
               class="action-btn"
               @click.stop="promoteItem(entry.id)"
             >
-              <Star :size="9" />
+              <Star :size="12" />
             </div>
             <div
               class="action-btn action-delete"
               @click.stop="deleteItem(entry.id)"
             >
-              <Close :size="9" />
+              <Close :size="12" />
             </div>
           </div>
         </div>
@@ -777,13 +777,9 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
 }
 
 .action-btn {
-  width: 16px;
-  height: 16px;
-  /* 扩大实际点击区域至 24x24，视觉尺寸不变 */
-  padding: 4px;
-  margin: -4px;
-  background-clip: content-box;
-  border-radius: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
   background: transparent;
   border: none;
   display: flex;
