@@ -3,7 +3,8 @@
 use enigo::Key;
 use serde::{Deserialize, Serialize};
 /// 剪贴板窗口与任务栏之间的额外安全边距（像素）
-pub const CLIPBOARD_WINDOW_BOTTOM_EXTRA_MARGIN: i32 = 8;
+/// 0 = 偏移拖到最小时窗口完全贴合任务栏顶部（用户要求无间隙）
+pub const CLIPBOARD_WINDOW_BOTTOM_EXTRA_MARGIN: i32 = 0;
 /// 默认切换快捷键（根据操作系统自动适配）
 pub const DEFAULT_TOGGLE_SHORTCUT: &str = if cfg!(target_os = "macos") {
     "Cmd+Shift+z"
