@@ -12,7 +12,11 @@ use crate::core::error_codes::AppErrorKind;
 
 use super::image_clipboard::{IMAGE_CHUNK_SIZE, IMAGE_PNG_BASE64_CACHE, LARGE_IMAGE_THRESHOLD};
 
-pub(crate) fn rgba_to_lossless_webp_bytes(rgba: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
+pub(crate) fn rgba_to_lossless_webp_bytes(
+    rgba: &[u8],
+    width: u32,
+    height: u32,
+) -> Result<Vec<u8>, String> {
     let mut encoded = Vec::new();
     image::codecs::webp::WebPEncoder::new_lossless(&mut encoded)
         .write_image(rgba, width, height, image::ColorType::Rgba8.into())
@@ -20,7 +24,11 @@ pub(crate) fn rgba_to_lossless_webp_bytes(rgba: &[u8], width: u32, height: u32) 
     Ok(encoded)
 }
 
-pub(crate) fn rgba_to_png_bytes_for_storage(rgba: &[u8], width: u32, height: u32) -> Result<Vec<u8>, String> {
+pub(crate) fn rgba_to_png_bytes_for_storage(
+    rgba: &[u8],
+    width: u32,
+    height: u32,
+) -> Result<Vec<u8>, String> {
     let mut encoded = Vec::new();
     image::codecs::png::PngEncoder::new_with_quality(
         &mut encoded,
@@ -82,7 +90,11 @@ pub(crate) fn read_image_blob(path: &str, width: u32, height: u32) -> Result<Vec
 }
 
 /// 分块读取大图片文件，减少内存峰值使用
-pub(crate) fn read_large_image_blob_chunked(path: &str, width: u32, height: u32) -> Result<Vec<u8>, String> {
+pub(crate) fn read_large_image_blob_chunked(
+    path: &str,
+    width: u32,
+    height: u32,
+) -> Result<Vec<u8>, String> {
     use std::io::Read;
 
     let file = std::fs::File::open(path)
