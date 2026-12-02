@@ -81,12 +81,14 @@
             <div
               v-if="isWebUrl(entry.content)"
               class="action-btn"
+              title="打开链接"
               @click.stop="openWebUrl(entry.content)"
             >
               <Link :size="11" />
             </div>
             <div
               class="action-btn"
+              title="查看原文"
               @click.stop="emit('preview', entry.content, entry.id)"
             >
               <View :size="11" />
@@ -94,12 +96,14 @@
             <div
               :class="{ active: entry.pinned }"
               class="action-btn"
+              :title="entry.pinned ? '取消置顶' : '置顶'"
               @click.stop="promoteItem(entry.id)"
             >
               <Star :size="11" />
             </div>
             <div
               class="action-btn action-delete"
+              title="删除"
               @click.stop="deleteItem(entry.id)"
             >
               <Close :size="11" />
@@ -768,18 +772,24 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   flex-shrink: 0;
 }
 
+/* 动作按钮组：底座 + 淡入上浮，让按钮群醒目且有点击感 */
 .item-actions {
   display: flex;
   align-items: center;
-  gap: 1px;
+  gap: 3px;
   flex-shrink: 0;
+  padding: 3px;
+  border-radius: 7px;
+  background: var(--fy-bg-hover);
   opacity: 0;
-  transition: opacity 0.1s;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  transform: translateY(1px);
 }
 
 .clipboard-item:hover .item-actions,
 .clipboard-item.selected .item-actions {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .action-btn {

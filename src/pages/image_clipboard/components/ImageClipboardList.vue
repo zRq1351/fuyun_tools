@@ -100,12 +100,14 @@
           <div class="item-actions">
             <div
               class="action-btn"
+              title="查看原图"
               @click.stop="openFullscreen(entry.id)"
             >
               <FullScreen :size="11" />
             </div>
             <div
               class="action-btn"
+              title="保存图片"
               @click.stop="downloadItem(entry.id)"
             >
               <Download :size="11" />
@@ -113,12 +115,14 @@
             <div
               :class="{ active: entry.pinned }"
               class="action-btn"
+              :title="entry.pinned ? '取消置顶' : '置顶'"
               @click.stop="promoteItem(entry.id)"
             >
               <Star :size="11" />
             </div>
             <div
               class="action-btn action-delete"
+              title="删除"
               @click.stop="deleteItem(entry.id)"
             >
               <Close :size="11" />
@@ -631,7 +635,7 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
 .clipboard-item.pinned { border-top: 2px solid var(--fy-warning); }
 
 .clipboard-item.selected {
-  background: var(--fy-accent-bg);
+  background: var(--fy-glass-bg);
   border-color: var(--fy-border-active);
   box-shadow: 0 4px 28px rgba(108, 140, 255, 0.2), 0 8px 32px rgba(0, 0, 0, 0.12);
 }
@@ -672,13 +676,16 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
 
 .item-pinned-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fy-warning); flex-shrink: 0; }
 
+/* 动作按钮组：底座 + 淡入上浮，让按钮群醒目且有点击感 */
 .item-actions {
-  display: flex; align-items: center; gap: 1px; flex-shrink: 0;
-  opacity: 0; transition: opacity 0.1s;
+  display: flex; align-items: center; gap: 3px; flex-shrink: 0;
+  padding: 3px; border-radius: 7px; background: var(--fy-bg-hover);
+  opacity: 0; transition: opacity 0.14s ease, transform 0.14s ease;
+  transform: translateY(1px);
 }
 
 .clipboard-item:hover .item-actions,
-.clipboard-item.selected .item-actions { opacity: 1; }
+.clipboard-item.selected .item-actions { opacity: 1; transform: translateY(0); }
 
 .action-btn {
   width: 20px; height: 20px; border-radius: 4px;
