@@ -402,11 +402,6 @@ const validatePrompt = (item) => {
   margin-top: 4px;
 }
 
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-
 .form-actions {
   margin-top: 8px;
 }

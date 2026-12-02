@@ -681,7 +681,6 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 720px;
 }
 
 /* 顶部：标题 + 开关 */

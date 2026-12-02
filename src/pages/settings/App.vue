@@ -227,7 +227,7 @@
 </template>
 
 <script setup>
-import {computed, onBeforeUnmount, onMounted, reactive, ref} from 'vue'
+import {computed, defineAsyncComponent, onBeforeUnmount, onMounted, reactive, ref} from 'vue'
 import {ElLoading, ElMessage, ElMessageBox} from 'element-plus'
 import {useI18n} from 'vue-i18n'
 import {
@@ -241,17 +241,18 @@ import {useLocale} from '@/composables/useLocale.js'
 import {openUrl} from '@tauri-apps/plugin-opener'
 import {listen} from '@tauri-apps/api/event'
 import {AISettingsService} from '@/services/ipc.js'
-import ClipboardSettings from './components/ClipboardSettings.vue'
-import ScreenshotSettings from './components/ScreenshotSettings.vue'
-import RecordingSettings from './components/RecordingSettings.vue'
-import SelectionSettings from './components/SelectionSettings.vue'
-import LauncherSettings from './components/LauncherSettings.vue'
-import DocumentManagerSettings from './components/DocumentManagerSettings.vue'
-import AISettings from './components/AISettings.vue'
-import BackupSettings from './components/BackupSettings.vue'
-import SyncSettings from './components/SyncSettings.vue'
-import AboutSettings from './components/AboutSettings.vue'
-import DeveloperSettings from '@dev/DeveloperSettings'
+// 设置面板按 tab 懒加载：一次只渲染一个，没必要首屏解析全部 11 个
+const ClipboardSettings = defineAsyncComponent(() => import('./components/ClipboardSettings.vue'))
+const ScreenshotSettings = defineAsyncComponent(() => import('./components/ScreenshotSettings.vue'))
+const RecordingSettings = defineAsyncComponent(() => import('./components/RecordingSettings.vue'))
+const SelectionSettings = defineAsyncComponent(() => import('./components/SelectionSettings.vue'))
+const LauncherSettings = defineAsyncComponent(() => import('./components/LauncherSettings.vue'))
+const DocumentManagerSettings = defineAsyncComponent(() => import('./components/DocumentManagerSettings.vue'))
+const AISettings = defineAsyncComponent(() => import('./components/AISettings.vue'))
+const BackupSettings = defineAsyncComponent(() => import('./components/BackupSettings.vue'))
+const SyncSettings = defineAsyncComponent(() => import('./components/SyncSettings.vue'))
+const AboutSettings = defineAsyncComponent(() => import('./components/AboutSettings.vue'))
+const DeveloperSettings = defineAsyncComponent(() => import('@dev/DeveloperSettings'))
 import {useUpdater} from './composables/useUpdater'
 import {useSettingsNav} from './composables/useSettingsNav'
 import {useSettingsPersistence} from './composables/useSettingsPersistence'

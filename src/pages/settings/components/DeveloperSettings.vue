@@ -419,11 +419,6 @@ onUnmounted(() => {
   margin-top: 16px;
 }
 
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-
 .metrics-card {
   width: 100%;
   padding: 10px 12px;

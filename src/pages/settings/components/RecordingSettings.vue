@@ -266,13 +266,7 @@ onMounted(async () => {
   margin-top: 4px;
 }
 
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-
 .compact-card :deep(.el-card__body) {
-  max-width: 860px;
   display: flex;
   flex-direction: column;
   gap: 8px;

@@ -634,12 +634,6 @@ onUnmounted(() => {
   color: var(--fy-text-primary);
 }
 
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--fy-text-primary);
-}
-
 .setting-group {
   border: none;
   border-radius: 0;

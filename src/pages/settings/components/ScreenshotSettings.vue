@@ -132,15 +132,6 @@ const resetScreenshotRecording = () => {
   margin-top: 4px;
 }
 
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.compact-card :deep(.el-card__body) {
-  max-width: 560px;
-}
-
 .compact-card :deep(.el-input-group__append) {
   display: flex;
   flex-wrap: nowrap;

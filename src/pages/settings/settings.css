@@ -394,6 +394,78 @@ body {
   background: transparent;
 }
 
+/* ---------- 面板语法统一 ----------
+   Backup 用 el-card.section-card、Sync 用自建 .panel、About 用 .about-section + h3，
+   统一到 .setting-section-card 的「扁平区块 + 发丝线标题」观感。
+   选择器带 .content-main 提高特异性，压过组件 scoped 规则（同为 0,2,0 时加载顺序不可靠）。 */
+.content .content-main .section-card {
+  border: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.content .content-main .section-card .el-card__header {
+  padding: 0 0 8px;
+  border-bottom: var(--set-hairline);
+  background: transparent;
+  margin-bottom: 0;
+}
+
+.content .content-main .section-card .el-card__body {
+  padding: 0;
+  background: transparent;
+}
+
+/* Backup 的标题是 .card-header > span，字号继承自表头容器 */
+.content .content-main .section-card .el-card__header .card-header {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--fy-text-primary);
+}
+
+.content .content-main .panel {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.content .content-main .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  padding: 0 0 8px;
+  border-bottom: var(--set-hairline);
+  margin-bottom: 8px;
+}
+
+.content .content-main .panel-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--fy-text-primary);
+}
+
+.content .content-main .about-section {
+  margin: 0 0 18px;
+}
+
+.content .content-main .about-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0 0 8px;
+  border-bottom: var(--set-hairline);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--fy-text-primary);
+}
+
 /* 行式设置项：左标签（可带说明）/ 右控件 */
 .content .el-form-item {
   display: grid;

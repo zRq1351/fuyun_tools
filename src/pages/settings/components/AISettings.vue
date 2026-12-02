@@ -125,11 +125,6 @@ onMounted(() => loadAiProviders())
   margin-top: 16px;
 }
 
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-
 .provider-option-row {
   width: 100%;
   display: flex;

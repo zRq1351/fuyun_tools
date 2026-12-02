@@ -164,11 +164,6 @@ const resetLauncherShortcut = () => {
   margin-top: 4px;
 }
 
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-}
-
 .recording :deep(.el-input__inner) {
   color: var(--fy-danger) !important;
 }
