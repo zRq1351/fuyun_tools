@@ -88,41 +88,30 @@ pub fn resolve_adb(app: Option<&tauri::AppHandle>) -> Result<PathBuf, String> {
 }
 
 pub fn run_adb(adb: &std::path::Path, args: &[&str], timeout: Duration) -> Result<String, String> {
-    let adb = adb.to_path_buf();
     let args_msg = format!("adb {}", args.join(" "));
-    let args: Vec<String> = args.iter().map(|s| s.to_string()).collect();
-    let (tx, rx) = std::sync::mpsc::channel();
-    std::thread::spawn(move || {
-        let mut cmd = Command::new(&adb);
-        cmd.args(&args)
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped());
-        hide_console(&mut cmd);
-        let output = cmd.output();
-        let _ = tx.send(output);
-    });
-    let output = rx
-        .recv_timeout(timeout)
-        .map_err(|_| {
-            log::error!("[mirror] {} 超时", args_msg);
-            format!("{} 超时", args_msg)
-        })?
-        .map_err(|e| {
-            log::error!("[mirror] 启动 adb 失败: {}", e);
-            format!("启动 adb 失败: {}", e)
-        })?;
+    let mut cmd = Command::new(adb);
+    cmd.args(args);
+    hide_console(&mut cmd);
+    // 带超时执行：超时会 kill 子进程并回收。
+    // 旧实现是「读线程里 cmd.output() + recv_timeout」，超时只是不再等待，
+    // adb.exe 仍在后台跑，反复点刷新会累积孤儿进程（还会锁住安装目录）。
+    let output = crate::utils::process_io::run_captured_timeout(cmd, timeout).map_err(|e| {
+        let msg = format!("{} {}", args_msg, e);
+        log::error!("[mirror] {}", msg);
+        msg
+    })?;
 
     if !output.status.success() {
         let msg = format!(
             "{} 失败({}): {}",
             args_msg,
             output.status,
-            String::from_utf8_lossy(&output.stderr).trim()
+            output.stderr.trim()
         );
         log::error!("[mirror] {}", msg);
         return Err(msg);
     }
-    Ok(String::from_utf8_lossy(&output.stdout).to_string())
+    Ok(output.stdout)
 }
 
 /// 读取设备硬件序列号（ro.serialno）。同一台手机无线连接返回的值与 USB 序列号一致，

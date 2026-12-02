@@ -355,16 +355,23 @@ fn resolve_history_sort(sort_by: Option<String>, sort_order: Option<String>) -> 
 
 /// 同步包装：在非 async 调用方阻塞等待一个异步数据库操作。
 ///
-/// - 已进入 tokio 运行时上下文（`Handle::try_current` 成功，如 tauri 命令线程）：阻塞在该 handle 上；
+/// - 已进入 tokio 运行时线程（`Handle::try_current` 成功）：经 `block_in_place` 让出 worker
+///   后再阻塞，避免 tokio「runtime 内 block_on」panic（配 `panic=abort` 会整进程闪退）；
 /// - 否则退回 `tauri::async_runtime::block_on`。
 ///
-/// # 禁区
-/// **禁止**在 async 执行上下文（async fn / tokio worker）中调用——两种分支都会 panic
-/// （tokio 明确不允许在运行时内阻塞当前线程）。仅限同步调用方（独立线程 / main 同步栈）使用。
-/// 新代码优先直接 `await` 异步接口，而不是经本函数同步化。
+/// # 注意
+/// 第一分支依赖 multi-thread 运行时（Tauri 的 async_runtime 即 multi-thread）。
+/// 仍**不推荐**在 async fn 里调用本函数——会白占一个 worker；新代码请直接 `await` 异步接口，
+/// 或把工作放进独立线程（`std::thread`）后调用本函数。
 fn block_on_result<T>(future: impl Future<Output = Result<T, String>>) -> Result<T, String> {
     if let Ok(handle) = tokio::runtime::Handle::try_current() {
-        return handle.block_on(future);
+        static WARNED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        if !WARNED.swap(true, std::sync::atomic::Ordering::Relaxed) {
+            log::warn!(
+                "同步数据库包装在 async 上下文被调用，已用 block_in_place 兜底；建议改用 await 接口"
+            );
+        }
+        return tokio::task::block_in_place(|| handle.block_on(future));
     }
     tauri::async_runtime::block_on(future)
 }

@@ -23,6 +23,9 @@ const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 const VIDEO_IO_RETRY_DELAYS_MS: [u64; 5] = [60, 120, 240, 480, 800];
 
+/// 音频校验超时：正常文件 1 秒内结束；超时视为校验失败，避免收尾链卡死
+const AUDIO_VALIDATE_TIMEOUT: Duration = Duration::from_secs(20);
+
 /// 片头黑帧探测窗口（秒）：只解码开头一小段，开销可忽略
 const BLACK_LEAD_DETECT_WINDOW_S: f64 = 2.0;
 
@@ -518,41 +521,31 @@ pub(crate) fn validate_audio_file_with_ffmpeg(
 ) -> bool {
     let mut cmd = Command::new(ffmpeg_path);
     suppress_console_window(&mut cmd);
-    match cmd
-        .arg("-hide_banner")
+    cmd.arg("-hide_banner")
         .arg("-loglevel")
         .arg("error")
         .arg("-i")
         .arg(audio_path)
         .arg("-f")
         .arg("null")
-        .arg("-")
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::piped())
-        .spawn()
-    {
-        Ok(child) => match child.wait_with_output() {
-            Ok(output) => {
-                if !output.status.success() {
-                    let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
-                    log::warn!(
-                        "音频文件验证失败: {:?}, exit={}, stderr={}",
-                        audio_path.file_name().unwrap_or_default(),
-                        output.status,
-                        stderr
-                    );
-                    return false;
-                }
-                true
+        .arg("-");
+    // 必须带超时：本函数在「停止录制」收尾链上，损坏/半截 wav 会让 ffmpeg 长时间读盘，
+    // 旧实现用 wait_with_output() 无超时，用户表现为「点停止没反应」。
+    match crate::utils::process_io::run_captured_timeout(cmd, AUDIO_VALIDATE_TIMEOUT) {
+        Ok(output) => {
+            if !output.status.success() {
+                log::warn!(
+                    "音频文件验证失败: {:?}, exit={}, stderr={}",
+                    audio_path.file_name().unwrap_or_default(),
+                    output.status,
+                    output.stderr.trim()
+                );
+                return false;
             }
-            Err(e) => {
-                log::warn!("音频文件验证执行失败: {:?}, {}", audio_path, e);
-                false
-            }
-        },
+            true
+        }
         Err(e) => {
-            log::warn!("启动音频文件验证失败: {}", e);
+            log::warn!("音频文件验证执行失败: {:?}, {}", audio_path, e);
             false
         }
     }

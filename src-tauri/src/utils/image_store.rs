@@ -244,9 +244,20 @@ async fn get_pool() -> Result<Arc<SqlitePool>, String> {
     }
 }
 
+/// 同步包装：在非 async 调用方阻塞等待一个异步图片库操作。
+///
+/// - 已进入 tokio 运行时线程（`Handle::try_current` 成功）：经 `block_in_place` 让出 worker
+///   后再阻塞，避免 tokio「runtime 内 block_on」panic（配 `panic=abort` 会整进程闪退）；
+/// - 否则退回 `tauri::async_runtime::block_on`。
+///
+/// 新代码请直接 `await` 异步接口；确有同步需求时优先放在独立线程里调用。
 fn block_on_result<T>(future: impl Future<Output = Result<T, String>>) -> Result<T, String> {
     if let Ok(handle) = tokio::runtime::Handle::try_current() {
-        return handle.block_on(future);
+        static WARNED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+        if !WARNED.swap(true, std::sync::atomic::Ordering::Relaxed) {
+            log::warn!("图片库同步包装在 async 上下文被调用，已用 block_in_place 兜底；建议改用 await");
+        }
+        return tokio::task::block_in_place(|| handle.block_on(future));
     }
     tauri::async_runtime::block_on(future)
 }
