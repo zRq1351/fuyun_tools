@@ -344,6 +344,20 @@ fn record_device_history(
     save_history(app, &devices)
 }
 
+/// 按手机 IP 查设备历史里的真实机型（无线设备 serial 形如 `ip:port`）。
+/// 供同步面板把「已配对设备」的型号代号（如 23113RKC6C）替换成市场名（如「小米14」）。
+/// 返回空串表示该设备未通过 adb 连接过，无从得知机型。
+pub fn model_for_ip(app: &AppHandle, ip: &str) -> Option<String> {
+    if ip.is_empty() {
+        return None;
+    }
+    let prefix = format!("{}:", ip);
+    load_history(app)
+        .into_iter()
+        .find(|d| d.serial.starts_with(&prefix) && !d.model.is_empty())
+        .map(|d| d.model)
+}
+
 /// 设备历史列表（含当前在线标记），供前端设备选择 UI。
 #[tauri::command]
 pub async fn mirror_device_history(app: AppHandle) -> Result<serde_json::Value, String> {

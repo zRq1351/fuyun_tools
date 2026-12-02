@@ -30,7 +30,9 @@ pub fn stop_sync(app: AppHandle) -> Result<(), String> {
 
 /// 获取同步状态
 #[tauri::command]
-pub fn get_sync_status() -> SyncStatus {
+pub fn get_sync_status(app: AppHandle) -> SyncStatus {
+    // 顺手把「型号代号」纠正成真实机型（有 adb 设备历史时）
+    super::refresh_paired_device_name(&app);
     status()
 }
 

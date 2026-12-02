@@ -320,6 +320,30 @@ pub fn status() -> SyncStatus {
     status_snapshot(shared())
 }
 
+/// 已配对设备名若是手机 UA 解析出的型号代号（如 23113RKC6C），
+/// 且该 IP 在投屏设备历史里有真实机型（如「小米14」），就用机型替换并落盘。
+/// 好处：已配对的老设备不用重新配对也能自动纠正名字。
+pub fn refresh_paired_device_name(app: &AppHandle) {
+    let state = shared();
+    if lock(&state.token).is_none() {
+        return;
+    }
+    let Some(ip) = lock(&state.last_peer_ip).clone() else {
+        return;
+    };
+    let Some(model) = crate::features::mirror::commands::model_for_ip(app, &ip) else {
+        return;
+    };
+    if lock(&state.paired_device).as_deref() == Some(model.as_str()) {
+        return;
+    }
+    *lock(&state.paired_device) = Some(model.clone());
+    if let Err(e) = save_paired_device(app, &model) {
+        log::warn!("更新配对设备机型失败: {}", e);
+    }
+    log::info!("已配对设备名已更新为真实机型: {}", model);
+}
+
 fn status_snapshot(state: &SyncState) -> SyncStatus {
     let now = pairing::now_ms();
     let running = state.running.load(Ordering::SeqCst);
