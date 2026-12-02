@@ -266,7 +266,6 @@ import {computed, nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ArrowLeftBold, ArrowRightBold, Check, Loading} from '@element-plus/icons-vue'
 import {ElMessage} from 'element-plus'
-import {listen} from '@tauri-apps/api/event'
 import {AIService, ClipboardService, ImageClipboardService, WindowService} from '../../services/ipc'
 import {handleAppError} from '../../utils/errorHandler'
 import ClipboardToolbar from './components/ClipboardToolbar.vue'
@@ -274,6 +273,7 @@ import ClipboardList from './components/ClipboardList.vue'
 import {useClipboardHistory} from './composables/useClipboardHistory'
 import {useCategoryManager} from './composables/useCategoryManager'
 import {useWindowOffset} from './composables/useWindowOffset'
+import {useEventListeners} from '../../composables/useEventListeners'
 import {useContextMenuState} from '../shared/useContextMenuState'
 import {runCategoryAssignment} from '../shared/categoryActions'
 
@@ -329,8 +329,9 @@ const handlePreview = async (content, id) => {
 
 // 全屏预览的上一张/下一张由本窗口按「当前卡片列表」现算邻居，保证与卡片展示顺序一致
 const previewingItemId = ref('')
-let unlistenPreviewNav = null
 let previewNavQueue = Promise.resolve()
+// 事件监听统一由 composable 托管（卸载自动清理，卸载后补注册会立即释放）
+const {listenEvent} = useEventListeners()
 
 // 全屏「下一张」到已加载末尾时拉取下一页（与卡片分页行为一致），失败则保持当前条
 const ensureNextPageForPreviewNav = async () => {
@@ -395,12 +396,6 @@ const doPreviewNavigate = async (event) => {
 }
 
   const isUpdatingCategory = ref(false)
-let unlistenShowWindow = null
-let unlistenHistoryPayloadUpdated = null
-let unlistenHistoryItemUpdated = null
-let unlistenTextItemPromoted = null
-let unlistenTextItemReplaced = null
-let unlistenWritebackResult = null
 let writebackErrorMsg = null
 let windowBlurHandler = null
 let isPageReloading = false
@@ -585,15 +580,15 @@ const syncWindowPayload = (payload = {}) => {
 
 const init = async () => {
   try {
-    unlistenShowWindow = await listen('show-window', (event) => {
+    await listenEvent('show-window', (event) => {
       void showWindow(event.payload)
     })
-    unlistenHistoryPayloadUpdated = await listen('clipboard-history-payload-updated', (event) => {
+    await listenEvent('clipboard-history-payload-updated', (event) => {
 
 
       syncHistoryIncremental()
     })
-    unlistenHistoryItemUpdated = await listen('clipboard-history-item-updated', (event) => {
+    await listenEvent('clipboard-history-item-updated', (event) => {
       const payload = event?.payload || {}
       const latestItem = typeof payload.latest_item === 'string' ? payload.latest_item : ''
       const latestItemId = typeof payload.latest_item_id === 'string' ? payload.latest_item_id : ''
@@ -602,11 +597,11 @@ const init = async () => {
       }
       insertLocalIncomingContent(latestItem, latestItemId, Boolean(payload.is_pinned))
     })
-    unlistenTextItemPromoted = await listen('text-item-promoted', (event) => {
+    await listenEvent('text-item-promoted', (event) => {
       const id = event?.payload?.id
       promoteLocalById(id)
     })
-    unlistenTextItemReplaced = await listen('text-item-replaced', (event) => {
+    await listenEvent('text-item-replaced', (event) => {
       const payload = event?.payload || {}
       if (payload.old_id && payload.new_id) {
         replaceLocalById(payload.old_id, payload.new_id, payload.new_content)
@@ -615,7 +610,7 @@ const init = async () => {
         }
       }
     })
-    unlistenWritebackResult = await listen('writeback-result', (event) => {
+    await listenEvent('writeback-result', (event) => {
       const payload = event.payload || {}
       if (payload.source !== '文本') return
 
@@ -634,7 +629,7 @@ const init = async () => {
       }
     })
 
-    unlistenPreviewNav = await listen('text-preview-navigate', (event) => {
+    await listenEvent('text-preview-navigate', (event) => {
       void handlePreviewNavigate(event)
     })
 
@@ -1037,34 +1032,6 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  if (unlistenShowWindow) {
-    unlistenShowWindow()
-    unlistenShowWindow = null
-  }
-  if (unlistenHistoryPayloadUpdated) {
-    unlistenHistoryPayloadUpdated()
-    unlistenHistoryPayloadUpdated = null
-  }
-  if (unlistenHistoryItemUpdated) {
-    unlistenHistoryItemUpdated()
-    unlistenHistoryItemUpdated = null
-  }
-  if (unlistenTextItemPromoted) {
-    unlistenTextItemPromoted()
-    unlistenTextItemPromoted = null
-  }
-  if (unlistenTextItemReplaced) {
-    unlistenTextItemReplaced()
-    unlistenTextItemReplaced = null
-  }
-  if (unlistenWritebackResult) {
-    unlistenWritebackResult()
-    unlistenWritebackResult = null
-  }
-  if (unlistenPreviewNav) {
-    unlistenPreviewNav()
-    unlistenPreviewNav = null
-  }
   if (windowBlurHandler) {
     window.removeEventListener('blur', windowBlurHandler)
     windowBlurHandler = null
