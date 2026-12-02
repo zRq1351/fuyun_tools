@@ -182,6 +182,12 @@
       "aboutDesc": "Version info & usage guide"
     },
     "clipboard": {
+      "openLink": "Open link",
+      "viewOriginal": "View text",
+      "viewImage": "View image",
+      "saveImage": "Save image",
+      "pin": "Pin",
+      "unpin": "Unpin",
       "shortcut": "Shortcuts",
       "textEnabled": "Text Clipboard",
       "textDisabledHint": "When disabled, text clipboard & hotkeys are not monitored",

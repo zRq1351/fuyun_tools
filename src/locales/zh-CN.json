@@ -182,6 +182,12 @@
       "aboutDesc": "查看版本信息与使用说明"
     },
     "clipboard": {
+      "openLink": "打开链接",
+      "viewOriginal": "查看原文",
+      "viewImage": "查看原图",
+      "saveImage": "保存图片",
+      "pin": "置顶",
+      "unpin": "取消置顶",
       "shortcut": "快捷键",
       "textEnabled": "文字剪贴板功能",
       "textDisabledHint": "停用后不再监听文字剪贴板与快捷键",

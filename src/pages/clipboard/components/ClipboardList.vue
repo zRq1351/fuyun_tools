@@ -78,36 +78,44 @@
             class="item-pinned-dot"
           />
           <div class="item-actions">
-            <div
+            <button
               v-if="isWebUrl(entry.content)"
+              type="button"
               class="action-btn"
-              title="打开链接"
+              :aria-label="t('clipboard.openLink')"
+              :title="t('clipboard.openLink')"
               @click.stop="openWebUrl(entry.content)"
             >
               <Link :size="11" />
-            </div>
-            <div
+            </button>
+            <button
+              type="button"
               class="action-btn"
-              title="查看原文"
+              :aria-label="t('clipboard.viewOriginal')"
+              :title="t('clipboard.viewOriginal')"
               @click.stop="emit('preview', entry.content, entry.id)"
             >
               <FullScreen :size="11" />
-            </div>
-            <div
+            </button>
+            <button
+              type="button"
               :class="{ active: entry.pinned }"
               class="action-btn"
-              :title="entry.pinned ? '取消置顶' : '置顶'"
+              :aria-label="entry.pinned ? t('clipboard.unpin') : t('clipboard.pin')"
+              :title="entry.pinned ? t('clipboard.unpin') : t('clipboard.pin')"
               @click.stop="promoteItem(entry.id)"
             >
               <Star :size="11" />
-            </div>
-            <div
+            </button>
+            <button
+              type="button"
               class="action-btn action-delete"
-              title="删除"
+              :aria-label="t('common.delete')"
+              :title="t('common.delete')"
               @click.stop="deleteItem(entry.id)"
             >
               <Close :size="11" />
-            </div>
+            </button>
           </div>
         </div>
         <div class="item-body">
@@ -147,7 +155,7 @@
         class="load-more-text"
         @click="emit('load-more-intent')"
       >
-        {{ isLoadingMore ? $t('clipboard.loading') : $t('clipboard.loadMore') }}
+        {{ isLoadingMore ? t('clipboard.loading') : t('clipboard.loadMore') }}
       </span>
     </div>
   </div>
@@ -792,9 +800,13 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   transform: translateY(0);
 }
 
+/* 操作按钮：真 <button>，20 → 24px 热区；reset 掉原生按钮外观 */
 .action-btn {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  box-sizing: border-box;
+  appearance: none;
   border-radius: 4px;
   background: transparent;
   border: none;
@@ -804,6 +816,12 @@ defineExpose({contentRef, jumpToStart, jumpToEnd})
   cursor: pointer;
   color: var(--fy-text-muted);
   transition: all 0.1s ease;
+}
+
+.action-btn:focus-visible {
+  outline: 2px solid var(--fy-accent);
+  outline-offset: 1px;
+  color: var(--fy-text-primary);
 }
 
 .action-btn:hover {
