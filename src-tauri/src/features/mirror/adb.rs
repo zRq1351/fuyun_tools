@@ -141,6 +141,25 @@ pub fn device_serialno(adb: &std::path::Path, serial: &str) -> Result<String, St
     }
 }
 
+/// 读取设备真实机型名，用于历史列表展示（serial 是一串字符，用户无法分辨是哪台手机）。
+/// 依次尝试：市场名（ro.product.marketname，小米/华为/荣耀等）→ 机型（ro.product.model）→ 代号（ro.product.device）。
+pub fn device_model(adb: &std::path::Path, serial: &str) -> Option<String> {
+    for prop in [
+        "ro.product.marketname",
+        "ro.product.model",
+        "ro.product.device",
+    ] {
+        let args = ["-s", serial, "shell", "getprop", prop];
+        if let Ok(out) = run_adb(adb, &args, Duration::from_secs(4)) {
+            let value = out.trim().to_string();
+            if !value.is_empty() && value != "unknown" {
+                return Some(value);
+            }
+        }
+    }
+    None
+}
+
 /// 列出处于 device 状态的序列号。
 pub fn list_device_serials(adb: &std::path::Path) -> Result<Vec<String>, String> {
     let out = run_adb(adb, &["devices"], Duration::from_secs(5))?;

@@ -122,6 +122,8 @@ pub async fn mirror_start(
         log::error!("[mirror] {}", e);
         e
     })?;
+    // 读取机型用的 adb 副本（adb_path 本身会移入会话线程）
+    let adb_for_model = adb_path.clone();
 
     let hub = Hub::new();
     // 会话启动是阻塞流程（adb + 握手），放线程池
@@ -160,10 +162,17 @@ pub async fn mirror_start(
     let app_for_history = app.clone();
     let name_for_history = device_name.clone();
     let serial_for_history = session_serial.clone();
+    let adb_for_history = adb_for_model.clone();
     drop(tauri::async_runtime::spawn_blocking(move || {
-        if let Err(e) =
-            record_device_history(&app_for_history, &name_for_history, &serial_for_history)
-        {
+        // 真实机型（如「小米14」）；读不到时留空，展示名自动回退到手机上报名
+        let model_for_history =
+            adb::device_model(&adb_for_history, &serial_for_history).unwrap_or_default();
+        if let Err(e) = record_device_history(
+            &app_for_history,
+            &name_for_history,
+            &serial_for_history,
+            &model_for_history,
+        ) {
             log::warn!("[mirror] 设备历史记录失败: {}", e);
         }
     }));
@@ -242,6 +251,9 @@ struct HistoryDevice {
     /// 最近一次连接方式："usb" / "wireless"。旧记录缺省时按 serial 推断。
     #[serde(default)]
     conn_type: String,
+    /// 真实机型（ro.product.marketname / ro.product.model）。旧记录缺省为空。
+    #[serde(default)]
+    model: String,
 }
 
 impl HistoryDevice {
@@ -259,6 +271,17 @@ impl HistoryDevice {
             Self::derive_conn_type(&self.serial)
         } else {
             &self.conn_type
+        }
+    }
+
+    /// 展示名：优先真实机型 → 手机上报名 → serial（都拿不到时才退化成那串字符）。
+    fn display_name(&self) -> &str {
+        if !self.model.is_empty() {
+            &self.model
+        } else if !self.name.is_empty() {
+            &self.name
+        } else {
+            &self.serial
         }
     }
 }
@@ -288,7 +311,12 @@ fn save_history(app: &AppHandle, devices: &[HistoryDevice]) -> Result<(), String
     std::fs::write(&path, json).map_err(|e| e.to_string())
 }
 
-fn record_device_history(app: &AppHandle, name: &str, serial: &str) -> Result<(), String> {
+fn record_device_history(
+    app: &AppHandle,
+    name: &str,
+    serial: &str,
+    model: &str,
+) -> Result<(), String> {
     let now_ms = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
@@ -299,12 +327,17 @@ fn record_device_history(app: &AppHandle, name: &str, serial: &str) -> Result<()
         d.name = name.to_string();
         d.last_used_ms = now_ms;
         d.conn_type = conn_type.to_string();
+        // 机型只在拿到时覆盖，避免 adb 偶发失败把已有机型清空
+        if !model.is_empty() {
+            d.model = model.to_string();
+        }
     } else {
         devices.push(HistoryDevice {
             serial: serial.to_string(),
             name: name.to_string(),
             last_used_ms: now_ms,
             conn_type: conn_type.to_string(),
+            model: model.to_string(),
         });
     }
     devices.sort_by_key(|d| std::cmp::Reverse(d.last_used_ms));
@@ -318,18 +351,49 @@ pub async fn mirror_device_history(app: AppHandle) -> Result<serde_json::Value, 
     let app2 = app.clone();
     let (history, online) =
         tauri::async_runtime::spawn_blocking(move || -> (Vec<HistoryDevice>, Vec<String>) {
-            let h = load_history(&app2);
+            let mut h = load_history(&app2);
             let online = adb::list_device_serials(&adb_path).unwrap_or_default();
+            // 旧记录没有机型：对在线设备补读一次并落盘，之后不必重复查询
+            let mut changed = false;
+            for d in h.iter_mut() {
+                if d.model.is_empty() && online.iter().any(|s| s == &d.serial) {
+                    if let Some(m) = adb::device_model(&adb_path, &d.serial) {
+                        d.model = m;
+                        changed = true;
+                    }
+                }
+            }
+            if changed {
+                let _ = save_history(&app2, &h);
+            }
             (h, online)
         })
         .await
         .map_err(|e| e.to_string())?;
+
+    // 同机型多台（如两台小米14）时追加 serial 尾号，避免列表里分不清
+    let mut name_counts: std::collections::HashMap<String, usize> =
+        std::collections::HashMap::new();
+    for d in history.iter() {
+        *name_counts.entry(d.display_name().to_string()).or_default() += 1;
+    }
+
     let items: Vec<serde_json::Value> = history
         .into_iter()
         .map(|d| {
+            let base = d.display_name().to_string();
+            let duplicated = name_counts.get(base.as_str()).copied().unwrap_or(0) > 1;
+            let serial_tail: String = d.serial.chars().rev().take(4).collect::<Vec<_>>()
+                .into_iter().rev().collect();
+            let shown = if duplicated && !serial_tail.is_empty() {
+                format!("{} · …{}", base, serial_tail)
+            } else {
+                base
+            };
             serde_json::json!({
                 "serial": d.serial,
-                "name": d.name,
+                "name": shown,
+                "model": d.model,
                 "lastUsedMs": d.last_used_ms,
                 "connType": d.conn_type_or_derived(),
                 "wireless": d.serial.contains(':'),
