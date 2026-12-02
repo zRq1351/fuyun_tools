@@ -2,7 +2,6 @@
   <div class="sync-page">
     <div class="master">
       <div class="master-copy">
-        <div class="master-title">手机连接</div>
         <div class="master-desc">{{ $t('settings.sync.moduleHint') }}</div>
       </div>
       <el-switch
