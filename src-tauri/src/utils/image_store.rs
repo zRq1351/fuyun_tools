@@ -244,7 +244,9 @@ fn block_on_result<T>(future: impl Future<Output = Result<T, String>>) -> Result
     if let Ok(handle) = tokio::runtime::Handle::try_current() {
         static WARNED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
         if !WARNED.swap(true, std::sync::atomic::Ordering::Relaxed) {
-            log::warn!("图片库同步包装在 async 上下文被调用，已用 block_in_place 兜底；建议改用 await");
+            log::warn!(
+                "图片库同步包装在 async 上下文被调用，已用 block_in_place 兜底；建议改用 await"
+            );
         }
         return tokio::task::block_in_place(|| handle.block_on(future));
     }
