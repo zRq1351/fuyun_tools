@@ -13,4 +13,5 @@ pub mod commands_vc_runtime;
 pub mod commands_writeback;
 pub mod hotkey_utils;
 pub mod tray_menu;
+pub mod window_gc;
 pub mod window_manager;
