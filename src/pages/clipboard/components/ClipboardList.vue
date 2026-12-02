@@ -262,7 +262,11 @@ const destroySortable = () => {
 }
 
 // Calculate visual properties — continuous scroll strip with center-focused scale
-const CARD_STEP = 76
+// 并列式布局：卡片间距 = 卡宽 + 24px，相邻卡片零重叠。
+// 之前的层叠式（76px 间距、重叠 224px）在「静止玻璃态」下反复出现文字叠影，
+// 拖动时实色、松开变玻璃的分支差异让问题时有时无，无法稳定复现修复。
+// 并列后每张卡都完整可见，从布局上杜绝叠影。
+const CARD_STEP = CARD_WIDTH + 24
 const VISIBLE_PAD = 6  // extra cards rendered on each side of viewport
 
 const stackItems = computed(() =>
