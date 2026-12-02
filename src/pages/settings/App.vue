@@ -175,7 +175,10 @@
                 />
               </div>
             </div>
-            <aside class="content-aside">
+            <aside
+              v-if="currentSection.key !== 'sync'"
+              class="content-aside"
+            >
               <div class="aside-title">
                 {{ $t('settings.asideTitle') }}
               </div>

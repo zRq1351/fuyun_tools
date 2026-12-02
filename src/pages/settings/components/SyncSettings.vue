@@ -1,8 +1,12 @@
 <template>
   <div class="sync-page">
-    <div class="master">
-      <div class="master-copy">
-        <div class="master-desc">{{ $t('settings.sync.moduleHint') }}</div>
+    <div class="bar">
+      <div class="bar-state">
+        <span
+          class="dot"
+          :class="{ on: form.phoneEnabled }"
+        />
+        {{ form.phoneEnabled ? '已开启' : '已关闭' }}
       </div>
       <el-switch
         :model-value="form.phoneEnabled"
@@ -11,373 +15,243 @@
       />
     </div>
 
-    <div
-      v-if="!form.phoneEnabled"
-      class="master-off"
-    >
-      {{ $t('settings.sync.moduleDisabledHint') }}
-    </div>
 
-    <template v-else>
-      <div class="glance">
-        <div class="glance-item">
-          <span class="g-label">手机</span>
-          <span class="g-value">
-            <span
-              class="dot"
-              :class="{ on: status.deviceOnline }"
-            />
-            {{ status.paired ? (status.deviceName || '已配对') : '未配对' }}
-          </span>
-        </div>
-        <div class="glance-item">
-          <span class="g-label">adb</span>
-          <span
-            class="g-value"
-            :class="{ muted: !adbStatus.connected }"
-          >{{ adbStatus.connected ? adbStatus.serial : '未连接' }}</span>
-        </div>
-        <button
-          class="link-btn"
-          :disabled="linkRefreshing"
-          @click="refreshLinkStatus"
-        >
-          刷新
-        </button>
-      </div>
-
-      <section class="card">
-        <header class="card-head">
-          <h3>设备</h3>
-          <div class="card-actions">
-            <button
-              class="link-btn"
-              @click="showPairBox = true"
-            >
-              授权新手机
-            </button>
-            <button
-              class="link-btn"
-              @click="syncHelpOpen = true"
-            >
-              使用帮助
-            </button>
-          </div>
+    <template v-if="form.phoneEnabled">
+      <section class="panel">
+        <header class="panel-head">
+          <span class="panel-title">设备</span>
+          <el-button
+            size="small"
+            circle
+            title="配对与授权说明"
+            @click="syncHelpOpen = true"
+          >
+            ?
+          </el-button>
         </header>
 
         <div
           v-if="status.paired"
-          class="device"
+          class="dev"
         >
-          <span class="device-avatar">
-            <svg viewBox="0 0 24 24"><rect
-              x="7"
-              y="2.5"
-              width="10"
-              height="19"
-              rx="2.5"
-            /><path d="M10.5 19h3" /></svg>
-          </span>
-          <div class="device-main">
-            <div class="device-name">
-              {{ status.deviceName || '已配对的手机' }}
-              <span
-                class="dot"
-                :class="{ on: status.deviceOnline }"
-              />
-            </div>
-            <div class="device-sub">
-              {{ status.deviceIp || '地址未知' }}
-              <template v-if="status.lastSeenMs">
-                · 最近 {{ lastSeenLabel(status.lastSeenMs) }}
-              </template>
-            </div>
-          </div>
-          <div class="device-side">
+          <div class="dev-line">
             <span
-              class="pill"
-              :class="{ ok: status.mirrorAuthorized }"
-            >{{ status.mirrorAuthorized ? '投屏已授权' : '投屏未授权' }}</span>
-            <button
-              class="link-btn danger"
+              class="dot"
+              :class="{ on: status.deviceOnline }"
+            />
+            <strong>{{ status.deviceName || '已配对手机' }}</strong>
+            <span class="muted">{{ status.deviceIp || '地址未知' }}</span>
+          </div>
+          <div class="dev-actions">
+            <el-button
+              size="small"
+              @click="showPairBox = true"
+            >
+              重新授权
+            </el-button>
+            <el-button
+              size="small"
               @click="onUnpair"
             >
-              吊销
-            </button>
+              解除绑定
+            </el-button>
           </div>
         </div>
+
         <div
           v-else
-          class="card-empty"
+          class="dev-empty"
         >
-          还没有手机获得授权，点右上角「授权新手机」扫码即可
+          <el-button
+            type="primary"
+            @click="showPairBox = true"
+          >
+            扫码授权手机
+          </el-button>
         </div>
 
         <div
           v-if="status.running && (!status.paired || showPairBox)"
-          class="pair"
+          class="qr"
         >
           <img
             v-if="pairQr"
-            class="pair-qr"
             :src="pairQr"
             alt="授权二维码"
           >
-          <div class="pair-info">
-            <div class="pair-code">{{ status.pairingCode || '------' }}</div>
-            <div class="pair-hint">
+          <div class="qr-side">
+            <div class="qr-code">{{ status.pairingCode || '------' }}</div>
+            <div class="qr-meta">
               <span v-if="status.pairingCode && status.pairingExpiresInSecs > 0">
                 {{ $t('settings.sync.expiresIn', {secs: status.pairingExpiresInSecs}) }}
               </span>
               <span v-else>{{ $t('settings.sync.codeExpired') }}</span>
-              <button
-                class="link-btn"
+              <el-button
+                link
+                size="small"
                 @click="onRegenerate"
               >
                 换一个
-              </button>
-            </div>
-            <div
-              v-if="address"
-              class="pair-addr"
-            >
-              <code>{{ address }}</code>
-              <button
-                class="link-btn"
-                @click="copyAddress"
-              >
-                复制
-              </button>
+              </el-button>
             </div>
           </div>
         </div>
-
-        <p class="card-note">
-          扫码一次完成授权；投屏需在手机 App 内打开「投屏」开关，文本剪贴板互通在投屏窗口工具栏开启。
-        </p>
       </section>
 
-      <section class="card">
-        <header class="card-head">
-          <h3>投屏</h3>
-          <div class="card-actions">
+      <section class="panel">
+        <header class="panel-head">
+          <span class="panel-title">投屏</span>
+          <div class="head-right">
             <span
-              class="pill"
-              :class="{ ok: mirrorSession.running }"
-            >{{ mirrorSession.running ? '投屏中' : '未投屏' }}</span>
-            <button
-              class="link-btn"
+              v-if="mirrorSession.running"
+              class="pill ok"
+            >运行中</span>
+            <el-button
+              size="small"
+              circle
+              title="投屏连接说明"
               @click="mirrorHelpOpen = true"
             >
-              使用帮助
-            </button>
+              ?
+            </el-button>
           </div>
         </header>
 
         <div
           v-if="mirrorLocked"
-          class="card-warn"
+          class="warn"
         >
-          投屏已被手机端关闭 — 请在手机 App「设备能力」中打开「投屏」开关
+          手机端已关闭投屏开关
         </div>
 
-        <div class="rows">
-          <div class="row">
-            <div class="row-main">
-              <div class="row-title">
-                USB 投屏
-              </div>
-              <div class="row-desc">
-                数据线连接，延迟最低
-              </div>
-            </div>
-            <div class="row-actions">
-              <el-button
-                size="small"
-                type="primary"
-                :disabled="mirrorLocked"
-                :loading="mirrorStarting"
-                @click="onStartMirror"
-              >
-                连接
-              </el-button>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="row-main">
-              <div class="row-title">
-                WiFi 投屏
-              </div>
-              <div class="row-desc">
-                同一局域网，需手机开启无线调试
-              </div>
-            </div>
-            <div class="row-actions">
-              <el-button
-                size="small"
-                :disabled="mirrorLocked"
-                :loading="wirelessStarting"
-                @click="onEnableWireless"
-              >
-                一键切换
-              </el-button>
-              <el-button
-                size="small"
-                :disabled="mirrorLocked"
-                :loading="wirelessConnecting"
-                @click="onConnectWireless"
-              >
-                输入 IP
-              </el-button>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="row-main">
-              <div class="row-title">
-                画质
-              </div>
-              <div class="row-desc">
-                {{ qualityHint }}
-              </div>
-            </div>
-            <div class="row-actions">
-              <el-radio-group
-                v-model="qualityMode"
-                size="small"
-                @change="onQualityChange"
-              >
-                <el-radio-button value="smooth">
-                  流畅
-                </el-radio-button>
-                <el-radio-button value="balanced">
-                  均衡
-                </el-radio-button>
-                <el-radio-button value="hd">
-                  高清
-                </el-radio-button>
-                <el-radio-button value="native">
-                  原生
-                </el-radio-button>
-              </el-radio-group>
-            </div>
-          </div>
-
-          <div
-            v-if="mirrorSession.running"
-            class="row"
+        <div class="big-actions">
+          <el-button
+            type="primary"
+            :disabled="mirrorLocked"
+            :loading="mirrorStarting"
+            @click="onStartMirror"
           >
-            <div class="row-main">
-              <div class="row-title">
-                当前会话
-              </div>
-              <div class="row-desc">
-                {{ mirrorSession.deviceName || '设备' }} · 运行中
-              </div>
-            </div>
-            <div class="row-actions">
-              <el-button
-                size="small"
-                type="danger"
-                plain
-                :loading="mirrorStopping"
-                @click="onStopMirror"
-              >
-                停止投屏
-              </el-button>
-            </div>
-          </div>
+            USB 连接
+          </el-button>
+          <el-button
+            :disabled="mirrorLocked"
+            :loading="wirelessStarting"
+            @click="onEnableWireless"
+          >
+            WiFi 连接
+          </el-button>
+          <el-button
+            :disabled="mirrorLocked"
+            :loading="wirelessConnecting"
+            @click="onConnectWireless"
+          >
+            输入 IP
+          </el-button>
+        </div>
+
+        <div class="quality">
+          <span
+            class="q-label"
+            :title="qualityHint"
+          >画质</span>
+          <el-radio-group
+            v-model="qualityMode"
+            size="small"
+            @change="onQualityChange"
+          >
+            <el-radio-button value="smooth">
+              流畅
+            </el-radio-button>
+            <el-radio-button value="balanced">
+              均衡
+            </el-radio-button>
+            <el-radio-button value="hd">
+              高清
+            </el-radio-button>
+            <el-radio-button value="native">
+              原生
+            </el-radio-button>
+          </el-radio-group>
+        </div>
+
+        <div
+          v-if="mirrorSession.running"
+          class="session"
+        >
+          <span class="muted">{{ mirrorSession.deviceName || '设备' }} 正在投屏</span>
+          <el-button
+            size="small"
+            type="danger"
+            plain
+            :loading="mirrorStopping"
+            @click="onStopMirror"
+          >
+            停止
+          </el-button>
         </div>
 
         <div
           v-if="deviceHistory.length"
           class="history"
         >
-          <div class="history-head">
-            历史设备
-          </div>
-          <div
+          <span class="muted">最近</span>
+          <button
             v-for="d in deviceHistory"
             :key="d.serial"
-            class="history-row"
+            class="chip"
+            :title="d.serial"
+            @click="onReconnectDevice(d)"
           >
-            <span
-              class="h-name"
-              :title="d.serial"
-            >{{ d.name }}</span>
-            <span class="h-conn">{{ connLabel(d) }}</span>
-            <span class="h-time">{{ lastUsedLabel(d.lastUsedMs) }}</span>
-            <span
-              v-if="d.online"
-              class="dot on"
-            />
-            <button
-              class="link-btn"
-              :disabled="reconnecting === d.serial"
-              @click="onReconnectDevice(d)"
-            >
-              {{ reconnecting === d.serial ? '连接中' : '连接' }}
-            </button>
-          </div>
+            {{ d.name }}
+          </button>
         </div>
       </section>
 
-      <div class="service-line">
-        <span class="service-state">
+      <div class="service">
+        <span class="muted">
           <span
             class="dot"
             :class="{ on: status.running }"
           />
-          连接服务 {{ status.running ? '运行中' : '已停止' }}
-          <template v-if="status.running">· {{ status.pcName }}:{{ status.port }}</template>
+          服务 {{ status.running ? '运行中' : '已停止' }} · {{ status.port }}
         </span>
-        <span
+        <el-button
           v-if="address"
-          class="service-addr"
+          link
+          size="small"
+          @click="copyAddress"
         >
-          <code>{{ address }}</code>
-          <button
-            class="link-btn"
-            @click="copyAddress"
-          >
-            复制
-          </button>
-        </span>
+          复制地址
+        </el-button>
       </div>
     </template>
 
     <el-dialog
       v-model="syncHelpOpen"
-      title="手机连接 · 使用说明"
-      width="520px"
+      title="设备配对"
+      width="480px"
       append-to-body
     >
       <ol class="help-list">
-        <li>打开上方「手机连接」开关，页面会显示授权二维码与 6 位配对码</li>
         <li>手机安装「浮云剪贴板」，与电脑连同一个 Wi-Fi</li>
-        <li>手机打开 App 自动发现电脑（找不到可手动输入下方地址）</li>
-        <li>扫码即完成授权；也可手动输入 6 位配对码</li>
-        <li>授权后即可在「投屏」卡片里连接；剪贴板互通在投屏窗口工具栏开启</li>
+        <li>点击「扫码授权手机」，用手机扫描二维码</li>
+        <li>扫不到时，在手机 App 里手动输入地址与 6 位配对码</li>
       </ol>
     </el-dialog>
 
     <el-dialog
       v-model="mirrorHelpOpen"
-      title="投屏 · 使用说明"
-      width="520px"
+      title="投屏连接"
+      width="480px"
       append-to-body
     >
       <ol class="help-list">
-        <li>手机「设置 → 关于手机」连续点击「版本号」7 次，开启开发者模式</li>
-        <li>进入「设置 → 系统 → 开发者选项」</li>
-        <li>USB 投屏：打开「USB 调试」，插上数据线，在手机弹窗点「允许」</li>
-        <li>WiFi 投屏（Android 11+）：打开「无线调试」；或先插线用「一键切换」</li>
-        <li>独立投屏（Android 10+）：在投屏窗口工具栏点「独立投屏」，手机可继续做别的事</li>
-        <li>中文输入：先在投屏画面上点击手机输入框，键盘弹出后再打字</li>
+        <li>USB：手机开启「USB 调试」，插线后在手机上点「允许」</li>
+        <li>WiFi：手机开启「无线调试」，点「WiFi 连接」自动配对</li>
+        <li>中文输入：先在投屏画面里点一下手机输入框，再打字</li>
       </ol>
       <p class="help-note">
-        投屏画面仅经 USB 或局域网传输，不经过任何服务器。
+        画面只经 USB 或局域网传输，不经过服务器。
       </p>
     </el-dialog>
   </div>
@@ -792,179 +666,195 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* ============ 手机连接页 ============ */
 .sync-page {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
+  max-width: 720px;
 }
 
-.master {
+/* 顶部：标题 + 开关 */
+.bar {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--fy-border-light);
 }
 
-.master-title {
-  font-size: 14px;
+.bar-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--fy-text-muted);
+}
+
+/* 面板 */
+.panel {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--fy-border-light);
+  border-radius: 10px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  margin-bottom: 10px;
+}
+
+.panel-title {
+  font-size: 13px;
   font-weight: 600;
   color: var(--fy-text-primary);
 }
 
-.master-desc {
-  margin-top: 4px;
-  max-width: 540px;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--fy-text-muted);
-}
-
-.master-off {
-  padding: 12px 14px;
-  border: 1px solid var(--fy-border-light);
-  border-radius: 6px;
-  font-size: 12.5px;
-  color: var(--fy-text-muted);
-}
-
-.glance {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 12.5px;
-  color: var(--fy-text-secondary);
-}
-
-.glance-item {
+.head-right {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
 }
 
-.g-label {
-  font-size: 12px;
-  color: var(--fy-text-muted);
-}
-
-.g-value {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--fy-text-primary);
-}
-
-.g-value.muted {
-  color: var(--fy-text-muted);
-}
-
-.glance .link-btn {
-  margin-left: auto;
-}
-
-.card {
-  padding: 2px 16px 14px;
-  border: 1px solid var(--fy-border-light);
-  border-radius: 8px;
-}
-
-.card-head {
+/* 设备 */
+.dev {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 40px;
-  border-bottom: 1px solid var(--fy-border-light);
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-.card-head h3 {
-  margin: 0;
+.dev-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
   font-size: 13px;
-  font-weight: 600;
   color: var(--fy-text-primary);
 }
 
-.card-actions {
+.dev-line strong {
+  font-weight: 600;
+}
+
+.dev-actions {
   display: inline-flex;
-  align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.card-empty,
-.card-note {
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--fy-text-muted);
+.dev-empty {
+  padding: 6px 0 2px;
 }
 
-.card-empty {
-  padding: 18px 0 8px;
-}
-
-.card-note {
-  margin: 12px 0 0;
-}
-
-.card-warn {
-  margin: 10px 0 2px;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 12.5px;
-  color: #d9863a;
-  background: rgba(217, 134, 58, 0.1);
-}
-
-.device {
+/* 二维码 */
+.qr {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 0 6px;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fy-border-light);
 }
 
-.device-avatar {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
+.qr img {
+  width: 116px;
+  height: 116px;
   flex: none;
-  border: 1px solid var(--fy-border-light);
-  border-radius: 8px;
-  color: var(--fy-text-secondary);
+  border-radius: 6px;
+  background: #fff;
 }
 
-.device-avatar svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-}
-
-.device-main {
-  flex: 1;
+.qr-side {
   min-width: 0;
 }
 
-.device-name {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 500;
+.qr-code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 22px;
+  letter-spacing: 6px;
   color: var(--fy-text-primary);
 }
 
-.device-sub {
-  margin-top: 2px;
+.qr-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
   font-size: 12px;
   color: var(--fy-text-muted);
 }
 
-.device-side {
-  display: inline-flex;
+/* 投屏动作 */
+.big-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.big-actions .el-button {
+  min-width: 108px;
+  margin-left: 0;
+}
+
+.quality {
+  display: flex;
   align-items: center;
   gap: 12px;
+  margin-top: 14px;
+}
+
+.q-label {
+  font-size: 12.5px;
+  color: var(--fy-text-muted);
+  cursor: help;
+}
+
+.session,
+.history {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fy-border-light);
+  font-size: 12.5px;
+}
+
+.history {
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 2px 10px;
+  border: 1px solid var(--fy-border-light);
+  border-radius: 999px;
+  background: none;
+  font-size: 12px;
+  color: var(--fy-text-secondary);
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--fy-text-primary);
+  border-color: var(--fy-text-muted);
+}
+
+/* 服务行 */
+.service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+/* 通用 */
+.muted {
+  color: var(--fy-text-muted);
+  font-size: 12px;
 }
 
 .dot {
@@ -980,12 +870,11 @@ onUnmounted(() => {
 }
 
 .pill {
-  padding: 2px 8px;
-  border: 1px solid var(--fy-border-light);
+  padding: 1px 8px;
   border-radius: 4px;
   font-size: 11.5px;
   color: var(--fy-text-muted);
-  white-space: nowrap;
+  border: 1px solid var(--fy-border-light);
 }
 
 .pill.ok {
@@ -993,187 +882,22 @@ onUnmounted(() => {
   border-color: rgba(63, 191, 114, 0.35);
 }
 
-.link-btn {
-  padding: 0;
-  border: none;
-  background: none;
+.warn {
+  margin-bottom: 10px;
   font-size: 12.5px;
-  color: var(--fy-text-secondary);
-  cursor: pointer;
-}
-
-.link-btn:hover {
-  color: var(--fy-text-primary);
-}
-
-.link-btn:disabled {
-  cursor: default;
-  opacity: 0.5;
-}
-
-.link-btn.danger:hover {
-  color: #e05b5b;
-}
-
-.pair {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 12px;
-  padding: 12px;
-  border: 1px solid var(--fy-border-light);
-  border-radius: 8px;
-}
-
-.pair-qr {
-  width: 120px;
-  height: 120px;
-  flex: none;
-  border-radius: 6px;
-  background: #fff;
-}
-
-.pair-info {
-  min-width: 0;
-}
-
-.pair-code {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 22px;
-  letter-spacing: 6px;
-  color: var(--fy-text-primary);
-}
-
-.pair-hint {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--fy-text-muted);
-}
-
-.pair-addr {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--fy-text-muted);
-}
-
-.pair-addr code {
-  font-size: 12px;
-  color: var(--fy-text-secondary);
-}
-
-.rows {
-  display: flex;
-  flex-direction: column;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--fy-border-light);
-}
-
-.row:last-child {
-  border-bottom: none;
-}
-
-.row-title {
-  font-size: 13px;
-  color: var(--fy-text-primary);
-}
-
-.row-desc {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--fy-text-muted);
-}
-
-.row-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-}
-
-.history {
-  margin-top: 6px;
-  padding-top: 10px;
-  border-top: 1px solid var(--fy-border-light);
-}
-
-.history-head {
-  margin-bottom: 6px;
-  font-size: 12px;
-  color: var(--fy-text-muted);
-}
-
-.history-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 0;
-  font-size: 12.5px;
-}
-
-.h-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--fy-text-primary);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.h-conn,
-.h-time {
-  color: var(--fy-text-muted);
-}
-
-.service-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-top: 2px;
-  font-size: 12px;
-  color: var(--fy-text-muted);
-}
-
-.service-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.service-addr {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.service-addr code {
-  font-size: 11.5px;
-  color: var(--fy-text-muted);
+  color: #d9863a;
 }
 
 .help-list {
   margin: 0;
   padding-left: 18px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 2;
   color: var(--fy-text-secondary);
 }
 
 .help-note {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-size: 12px;
   color: var(--fy-text-muted);
 }
