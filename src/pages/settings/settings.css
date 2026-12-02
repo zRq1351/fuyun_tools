@@ -496,8 +496,17 @@ body {
   padding-top: 10px;
 }
 
-/* 网格列数由各分页自己的 scoped 样式定义（ClipboardSettings / RecordingSettings），
-   这里不要再做全局覆盖——曾经的 `1fr !important` 把所有 cols-2/cols-3 压成单列 */
+/* 强制单列：行式设置项（.el-form-item 自身是「标签 minmax(0,1fr) / 控件 ≤320px」两列网格）
+   需要整行宽度。若放开成两列，标签列会被压到只剩几个像素，中文会一字一行。
+   组件里的 cols-2 / cols-3 是旧卡片式布局的遗留，实际不生效——**不要删这段**。
+   TODO(第二批)：改成分组卡片式两列，而不是靠 !important 压制。 */
+.group-grid,
+.group-grid.cols-2,
+.group-grid.cols-3 {
+  display: grid;
+  grid-template-columns: 1fr !important;
+  column-gap: 0 !important;
+}
 
 .setting-group {
   border: none;
