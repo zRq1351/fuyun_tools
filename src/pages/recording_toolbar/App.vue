@@ -405,7 +405,6 @@ const recordRegionWidth = ref(1280);
 const recordRegionHeight = ref(720);
 const regionSelectionReady = ref(false);
 let isPickingRegion = false;
-let componentUnmounted = false;
 // 进入区域选择前的目标模式，取消选区时回退（#16）
 const targetModeBeforeRegionPick = ref('screen');
 const inlineNotice = ref("");
@@ -452,7 +451,6 @@ const captureToolbar = ref(true);
 
 const state = reactive({state: "idle", sessionId: null, elapsedMs: 0});
 let unlistenTauriFns = [];
-let unlistenVisibility = null;
 let keepSettingsOpenUntilTs = 0;
 let autoCollapseAfterStartPending = false;
 let lastElapsedUiSyncAt = 0;
@@ -827,10 +825,23 @@ const toggleRecordingState = async () => {
       const {signal} = countdownAbortController;
       window.addEventListener('keydown', onKey, {signal});
       countdownCancelled = false;
+      // Tauri v2 无可用的窗口可见性事件，倒计时期间轮询 isVisible()：
+      // 窗口被隐藏（快捷键/关闭按钮）时取消开始，避免录制在无 UI 状态下进行
+      const countdownWindow = getCurrentWindow();
+      let lastVisibilityCheckAt = 0;
       for (let i = 3; i >= 1; i--) {
         countdownValue.value = i;
         for (let _ = 0; _ < 50; _++) {
           if (countdownCancelled) break;
+          if (Date.now() - lastVisibilityCheckAt >= 200) {
+            lastVisibilityCheckAt = Date.now();
+            try {
+              if ((await countdownWindow.isVisible()) === false) {
+                countdownCancelled = true;
+                break;
+              }
+            } catch (_e) { /* ignore */ }
+          }
           await new Promise((r) => setTimeout(r, 20));
         }
         if (countdownCancelled) break;
@@ -1225,24 +1236,6 @@ onMounted(async () => {
     }),
   ]);
 
-  // 倒计时期间窗口被隐藏（快捷键/关闭按钮）时取消开始，避免录制在无 UI 状态下进行
-  getCurrentWindow()
-      .onVisibilityChanged(({ visible }) => {
-        if (!visible && countdownActive.value) {
-          countdownCancelled = true;
-        }
-      })
-      .then((fn) => {
-        if (componentUnmounted) {
-          fn();
-          return;
-        }
-        unlistenVisibility = fn;
-      })
-      .catch((err) => {
-        console.error("注册窗口可见性监听失败:", err);
-      });
-
   // 统一收集全部 unlisten，避免遗漏导致监听泄漏
   unlistenTauriFns = listenerResults
     .filter((r) => r.status === "fulfilled")
@@ -1303,7 +1296,6 @@ watch(currentRecordingState, (next) => {
 });
 
 onBeforeUnmount(() => {
-  componentUnmounted = true;
   countdownCancelled = true;
   if (countdownAbortController) {
     countdownAbortController.abort();
@@ -1323,7 +1315,6 @@ onBeforeUnmount(() => {
     try { fn(); } catch (_e) { /* ignore */ }
   }
   unlistenTauriFns = [];
-  if (unlistenVisibility) unlistenVisibility();
 });
 </script>
 
