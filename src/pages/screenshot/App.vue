@@ -1358,64 +1358,6 @@ function handleScreenshotReset() {
   longshotViewOffset.y = 0
 }
 
-function handleScreenshotData(event) {
-  if (event.detail && (event.detail.png_base64 || event.detail.image_path)) {
-    longshotResultActive.value = false
-    longshotRawPngBase64.value = ''
-    sourceImagePath.value = String(event.detail.image_path || '')
-    longshotViewScale.value = 1
-    longshotViewOffset.x = 0
-    longshotViewOffset.y = 0
-    const sessionId = Number(event.detail.session_id) || 0
-    if (sessionId > 0) {
-      activeSessionId.value = sessionId
-      payloadSessionId.value = sessionId
-    }
-    isCaptureReady.value = false
-    screenshotSessionRequested.value = true
-    hasScreenshotPayload.value = true
-    if (screenshotFallbackTimer.value) {
-      window.clearTimeout(screenshotFallbackTimer.value)
-      screenshotFallbackTimer.value = null
-    }
-    captureOriginX.value = Number(event.detail.origin_x) || 0
-    captureOriginY.value = Number(event.detail.origin_y) || 0
-    fetchWindows()
-    if (event.detail.png_base64) {
-      loadImageFromBase64(event.detail.png_base64)
-    } else if (event.detail.image_path) {
-      loadImageFromPath(event.detail.image_path)
-    }
-  }
-}
-
-function handleStartRegionSelect(event) {
-  const sessionId = Number(event?.detail?.session_id) || 0
-  regionSelectMode.value = String(event?.detail?.mode || 'screenshot')
-  if (sessionId > 0) {
-    fallbackRequestedSessionIds.delete(sessionId)
-    activeSessionId.value = sessionId
-    screenshotSessionRequested.value = true
-    hasScreenshotPayload.value = payloadSessionId.value === sessionId
-  } else {
-    fallbackRequestedWithoutSession.value = false
-    screenshotSessionRequested.value = true
-  }
-  scheduleScreenshotFallback()
-  state.value = 'idle'
-  currentTool.value = 'select'
-  rect.width = 0
-  rect.height = 0
-  regionConfirmAnchor.ready = false
-  manualLongshotSessionId.value = 0
-  manualLongshotRunning.value = false
-  longshotResultActive.value = false
-  longshotRawPngBase64.value = ''
-  manualLongshotHint.value = regionSelectMode.value === 'manual_longshot'
-      ? t('screenshot.longshotManualHint')
-      : ''
-}
-
 function buildBackendExportRequest(outputPath) {
   return {
     sourceImagePath: sourceImagePath.value,
