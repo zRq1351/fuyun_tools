@@ -1,4 +1,5 @@
 pub mod audio_device;
+pub mod audio_pipeline;
 pub mod error_codes;
 pub mod events;
 pub mod ffmpeg_ops;
