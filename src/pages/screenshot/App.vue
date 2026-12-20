@@ -655,6 +655,7 @@ import {useManualLongshot} from './composables/useManualLongshot'
 import {useColorPicker} from './composables/useColorPicker'
 import {useHistory} from './composables/useHistory'
 import {usePixelSource} from './composables/usePixelSource'
+import {useScreenshotSession} from './composables/useScreenshotSession'
 
 const {t} = useI18n()
 
@@ -687,10 +688,7 @@ const activeSessionId = ref(0)
 const payloadSessionId = ref(0)
 const regionSelectMode = ref('screenshot')
 const screenshotRequestInFlight = ref(false)
-let screenshotRequestPromise = null
 const fallbackRequestedSessionIds = new Set()
-let fallbackRequestedWithoutSession = false
-let screenshotFallbackTimer = null
 const manualLongshotSessionId = ref(0)
 const manualLongshotRunning = ref(false)
 const longshotResultActive = ref(false)
@@ -881,7 +879,8 @@ const {
   SHAPE_TOOLS,
   getCroppedCanvas,
   buildBackendExportRequest,
-  requestScreenshot,
+  // requestScreenshot 由 useScreenshotSession 后置初始化，用包装延迟解引用
+  requestScreenshot: (...a) => requestScreenshot(...a),
   showCaptureError,
   saveToHistory: (...a) => saveToHistory(...a),
   // 像素函数由 usePixelSource 后置初始化，用包装延迟解引用
@@ -1001,6 +1000,31 @@ const {
   longshotResultActive,
   get getLongshotImageViewportRect() { return getLongshotImageViewportRect },
   get sceneToImagePoint() { return sceneToImagePoint }
+})
+
+// ===== 截图会话请求与回退（实现见 composables/useScreenshotSession.js） =====
+const {
+  screenshotRequestPromise,
+  fallbackRequestedWithoutSession,
+  screenshotFallbackTimer,
+  requestScreenshot,
+  scheduleScreenshotFallback
+} = useScreenshotSession({
+  hasScreenshotPayload,
+  screenshotSessionRequested,
+  activeSessionId,
+  sourceImagePath,
+  captureOriginX,
+  captureOriginY,
+  longshotResultActive,
+  longshotRawPngBase64,
+  longshotViewScale,
+  longshotViewOffset,
+  fallbackRequestedSessionIds,
+  screenshotRequestInFlight,
+  fetchWindows,
+  loadImageFromBase64,
+  loadImageFromPath
 })
 
 async function applyCropToSelection() {
@@ -1245,9 +1269,9 @@ onUnmounted(() => {
     unlistenSessionReady()
     unlistenSessionReady = null
   }
-  if (screenshotFallbackTimer) {
-    window.clearTimeout(screenshotFallbackTimer)
-    screenshotFallbackTimer = null
+  if (screenshotFallbackTimer.value) {
+    window.clearTimeout(screenshotFallbackTimer.value)
+    screenshotFallbackTimer.value = null
   }
   if (manualLongshotAvailabilityRefreshTimer) {
     window.clearTimeout(manualLongshotAvailabilityRefreshTimer)
@@ -1311,9 +1335,9 @@ function handleScreenshotReset() {
   screenshotBitmap.value = null
   screenshotPixelCtx.value = null
   screenshotRequestInFlight.value = false
-  screenshotRequestPromise = null
+  screenshotRequestPromise.value = null
   fallbackRequestedSessionIds.clear()
-  fallbackRequestedWithoutSession = false
+  fallbackRequestedWithoutSession.value = false
   manualLongshotSessionId.value = 0
   manualLongshotRunning.value = false
   manualLongshotPhase.value = 'idle'
@@ -1334,79 +1358,6 @@ function handleScreenshotReset() {
   longshotViewOffset.y = 0
 }
 
-function scheduleScreenshotFallback() {
-  if (!screenshotSessionRequested.value || hasScreenshotPayload.value) return
-  if (screenshotFallbackTimer) {
-    window.clearTimeout(screenshotFallbackTimer)
-  }
-  const scheduledSessionId = activeSessionId.value
-  screenshotFallbackTimer = window.setTimeout(async () => {
-    screenshotFallbackTimer = null
-    if (scheduledSessionId > 0 && activeSessionId.value !== scheduledSessionId) {
-      return
-    }
-    if (screenshotSessionRequested.value && !hasScreenshotPayload.value) {
-      if (scheduledSessionId > 0) {
-        if (fallbackRequestedSessionIds.has(scheduledSessionId)) {
-          return
-        }
-        fallbackRequestedSessionIds.add(scheduledSessionId)
-      } else {
-        if (fallbackRequestedWithoutSession) {
-          return
-        }
-        fallbackRequestedWithoutSession = true
-      }
-      const success = await requestScreenshot()
-      if (!success) {
-        if (scheduledSessionId > 0) {
-          fallbackRequestedSessionIds.delete(scheduledSessionId)
-        } else {
-          fallbackRequestedWithoutSession = false
-        }
-      }
-    }
-  }, 120)
-}
-
-async function requestScreenshot() {
-  if (screenshotRequestPromise) {
-    return await screenshotRequestPromise
-  }
-  screenshotRequestInFlight.value = true
-  screenshotRequestPromise = (async () => {
-    try {
-      const result = await invoke(IPC_COMMANDS.START_SCREENSHOT)
-      if (result.success && (result.image_path || result.png_base64)) {
-        longshotResultActive.value = false
-        longshotRawPngBase64.value = ''
-        longshotViewScale.value = 1
-        longshotViewOffset.x = 0
-        longshotViewOffset.y = 0
-        sourceImagePath.value = String(result.image_path || '')
-        hasScreenshotPayload.value = true
-        captureOriginX.value = Number(result.origin_x) || 0
-        captureOriginY.value = Number(result.origin_y) || 0
-        await fetchWindows()
-        if (result.png_base64) {
-          loadImageFromBase64(result.png_base64)
-        } else if (result.image_path) {
-          loadImageFromPath(result.image_path)
-        }
-        return true
-      }
-      return false
-    } catch (error) {
-      console.error('请求截图失败:', error)
-      return false
-    } finally {
-      screenshotRequestInFlight.value = false
-      screenshotRequestPromise = null
-    }
-  })()
-  return await screenshotRequestPromise
-}
-
 function handleScreenshotData(event) {
   if (event.detail && (event.detail.png_base64 || event.detail.image_path)) {
     longshotResultActive.value = false
@@ -1423,9 +1374,9 @@ function handleScreenshotData(event) {
     isCaptureReady.value = false
     screenshotSessionRequested.value = true
     hasScreenshotPayload.value = true
-    if (screenshotFallbackTimer) {
-      window.clearTimeout(screenshotFallbackTimer)
-      screenshotFallbackTimer = null
+    if (screenshotFallbackTimer.value) {
+      window.clearTimeout(screenshotFallbackTimer.value)
+      screenshotFallbackTimer.value = null
     }
     captureOriginX.value = Number(event.detail.origin_x) || 0
     captureOriginY.value = Number(event.detail.origin_y) || 0
@@ -1447,7 +1398,7 @@ function handleStartRegionSelect(event) {
     screenshotSessionRequested.value = true
     hasScreenshotPayload.value = payloadSessionId.value === sessionId
   } else {
-    fallbackRequestedWithoutSession = false
+    fallbackRequestedWithoutSession.value = false
     screenshotSessionRequested.value = true
   }
   scheduleScreenshotFallback()
