@@ -675,6 +675,8 @@ let currentDrawingSnapshot = null
 // 历史记录
 let activeRasterCommand = null
 const regionConfirmAnchor = reactive({x: 0, y: 0, ready: false})
+// overlayDirty 提前创建：useScreenshotCapture(861) 与 useHistory 都引用，避免 TDZ
+const overlayDirty = ref(false)
 
 const captureOriginX = ref(0)
 const captureOriginY = ref(0)
@@ -950,7 +952,6 @@ const {
 const {
   history,
   historyIndex,
-  overlayDirty,
   overlayCommandLog,
   vectorCommandLog,
   detectOverlayDirty,
@@ -964,6 +965,7 @@ const {
   redo,
   restoreFromHistory
 } = useHistory({
+  overlayDirty,
   get canvas() { return canvas },
   get cloneTextItem() { return cloneTextItem },
   get cloneShapeItem() { return cloneShapeItem },

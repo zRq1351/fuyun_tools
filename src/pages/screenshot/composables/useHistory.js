@@ -7,6 +7,7 @@ import {ref} from 'vue'
 
 export function useHistory(deps) {
     const {
+        overlayDirty,
         canvas,
         cloneTextItem,
         cloneShapeItem,
@@ -17,7 +18,6 @@ export function useHistory(deps) {
 
     const history = ref([])
     const historyIndex = ref(-1)
-    const overlayDirty = ref(false)
     const overlayCommandLog = ref([])
     const vectorCommandLog = ref([])
 
@@ -197,7 +197,6 @@ export function useHistory(deps) {
     return {
         history,
         historyIndex,
-        overlayDirty,
         overlayCommandLog,
         vectorCommandLog,
         detectOverlayDirty,
